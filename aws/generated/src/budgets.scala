@@ -1,0 +1,57 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object budgets:
+  /** Manages a budgets budget resource. Budgets use the cost visualization provided by Cost Explorer to show you the status of your budgets, to provide forecasts of your estimated costs, and to track your AWS usage, including your free tier usage. For more detailed documentation about each argument, refer to the [AWS official documentation](http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-type-budget.html). */
+  inline def Budget(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.budgets.BudgetArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.budgets.BudgetArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.budgets.Budget(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Provides a budget action resource. Budget actions are cost savings controls that run either automatically on your behalf or by using a workflow approval process. */
+  inline def BudgetAction(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.budgets.BudgetActionArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.budgets.BudgetActionArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.budgets.BudgetAction(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object BudgetsFunctions:
+    /** Data source for managing an AWS Web Services Budgets Budget. */
+    inline def getBudget(args: Endofunction[com.pulumi.aws.budgets.inputs.GetBudgetArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.budgets.outputs.GetBudgetResult] =
+      val argsBuilder = com.pulumi.aws.budgets.inputs.GetBudgetArgs.builder
+      com.pulumi.aws.budgets.BudgetsFunctions.getBudget(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Data source for managing an AWS Web Services Budgets Budget. */
+    inline def getBudgetPlain(args: Endofunction[com.pulumi.aws.budgets.inputs.GetBudgetPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.budgets.outputs.GetBudgetResult] =
+      val argsBuilder = com.pulumi.aws.budgets.inputs.GetBudgetPlainArgs.builder
+      com.pulumi.aws.budgets.BudgetsFunctions.getBudgetPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)

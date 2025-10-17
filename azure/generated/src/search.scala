@@ -1,0 +1,53 @@
+package org.ukiba.ko_pulumi
+package azure
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object search:
+  object SearchFunctions:
+    /** Manages a Search Service. */
+    inline def getService(args: Endofunction[com.pulumi.azure.search.inputs.GetServiceArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.search.outputs.GetServiceResult] =
+      val argsBuilder = com.pulumi.azure.search.inputs.GetServiceArgs.builder
+      com.pulumi.azure.search.SearchFunctions.getService(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Manages a Search Service. */
+    inline def getServicePlain(args: Endofunction[com.pulumi.azure.search.inputs.GetServicePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.search.outputs.GetServiceResult] =
+      val argsBuilder = com.pulumi.azure.search.inputs.GetServicePlainArgs.builder
+      com.pulumi.azure.search.SearchFunctions.getServicePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /** Manages a Search Service. */
+  inline def Service(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.search.ServiceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.search.ServiceArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.search.Service(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages the Shared Private Link Service for an Azure Search Service. */
+  inline def SharedPrivateLinkService(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.search.SharedPrivateLinkServiceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.search.SharedPrivateLinkServiceArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.search.SharedPrivateLinkService(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

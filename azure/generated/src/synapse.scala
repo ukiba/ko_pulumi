@@ -1,0 +1,268 @@
+package org.ukiba.ko_pulumi
+package azure
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object synapse:
+  /** Allows you to Manages a Synapse Firewall Rule. */
+  inline def FirewallRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.FirewallRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.FirewallRuleArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.FirewallRule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Azure Integration Runtime. */
+  inline def IntegrationRuntimeAzure(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.IntegrationRuntimeAzureArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.IntegrationRuntimeAzureArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.IntegrationRuntimeAzure(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Self-hosted Integration Runtime. */
+  inline def IntegrationRuntimeSelfHosted(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.IntegrationRuntimeSelfHostedArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.IntegrationRuntimeSelfHostedArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.IntegrationRuntimeSelfHosted(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Linked Service. */
+  inline def LinkedService(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.LinkedServiceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.LinkedServiceArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.LinkedService(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Managed Private Endpoint. */
+  inline def ManagedPrivateEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.ManagedPrivateEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.ManagedPrivateEndpointArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.ManagedPrivateEndpoint(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Private Link Hub. */
+  inline def PrivateLinkHub(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.PrivateLinkHubArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.PrivateLinkHubArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.synapse.PrivateLinkHub(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Role Assignment. */
+  inline def RoleAssignment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.RoleAssignmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.RoleAssignmentArgs.builder
+    com.pulumi.azure.synapse.RoleAssignment(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Spark Pool. */
+  inline def SparkPool(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SparkPoolArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.SparkPoolArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.synapse.SparkPool(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse SQL Pool. */
+  inline def SqlPool(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.SqlPoolArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.synapse.SqlPool(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse SQL Pool Extended Auditing Policy. */
+  inline def SqlPoolExtendedAuditingPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolExtendedAuditingPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.SqlPoolExtendedAuditingPolicyArgs.builder
+    com.pulumi.azure.synapse.SqlPoolExtendedAuditingPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Security Alert Policy for a Synapse SQL Pool. */
+  inline def SqlPoolSecurityAlertPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolSecurityAlertPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.SqlPoolSecurityAlertPolicyArgs.builder
+    com.pulumi.azure.synapse.SqlPoolSecurityAlertPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages the Vulnerability Assessment for a Synapse SQL Pool. */
+  inline def SqlPoolVulnerabilityAssessment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessmentArgs.builder
+    com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessment(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse SQL Pool Vulnerability Assessment Rule Baseline. */
+  inline def SqlPoolVulnerabilityAssessmentBaseline(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessmentBaselineArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessmentBaselineArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.SqlPoolVulnerabilityAssessmentBaseline(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse SQL Pool Workload Classifier. */
+  inline def SqlPoolWorkloadClassifier(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolWorkloadClassifierArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.SqlPoolWorkloadClassifierArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.SqlPoolWorkloadClassifier(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse SQL Pool Workload Group. */
+  inline def SqlPoolWorkloadGroup(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.SqlPoolWorkloadGroupArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.SqlPoolWorkloadGroupArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.synapse.SqlPoolWorkloadGroup(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object SynapseFunctions:
+    /** Use this data source to access information about an existing Synapse Workspace. */
+    inline def getWorkspace(args: Endofunction[com.pulumi.azure.synapse.inputs.GetWorkspaceArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.synapse.outputs.GetWorkspaceResult] =
+      val argsBuilder = com.pulumi.azure.synapse.inputs.GetWorkspaceArgs.builder
+      com.pulumi.azure.synapse.SynapseFunctions.getWorkspace(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Synapse Workspace. */
+    inline def getWorkspacePlain(args: Endofunction[com.pulumi.azure.synapse.inputs.GetWorkspacePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.synapse.outputs.GetWorkspaceResult] =
+      val argsBuilder = com.pulumi.azure.synapse.inputs.GetWorkspacePlainArgs.builder
+      com.pulumi.azure.synapse.SynapseFunctions.getWorkspacePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /** Manages a Synapse Workspace. */
+  inline def Workspace(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.synapse.WorkspaceArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.synapse.Workspace(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an Azure Active Directory Administrator setting for a Synapse Workspace */
+  inline def WorkspaceAadAdmin(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceAadAdminArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceAadAdminArgs.builder
+    com.pulumi.azure.synapse.WorkspaceAadAdmin(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Synapse Workspace Extended Auditing Policy. */
+  inline def WorkspaceExtendedAuditingPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceExtendedAuditingPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceExtendedAuditingPolicyArgs.builder
+    com.pulumi.azure.synapse.WorkspaceExtendedAuditingPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages Synapse Workspace keys
+   * 
+   * &gt; **Note:** Keys that are actively protecting a workspace cannot be deleted. When the keys resource is deleted, if the key is inactive it will be deleted, if it is active it will not be deleted.
+   */
+  inline def WorkspaceKey(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceKeyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceKeyArgs.builder
+    com.pulumi.azure.synapse.WorkspaceKey(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Security Alert Policy for a Synapse Workspace. */
+  inline def WorkspaceSecurityAlertPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceSecurityAlertPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceSecurityAlertPolicyArgs.builder
+    com.pulumi.azure.synapse.WorkspaceSecurityAlertPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an Azure Active Directory SQL Administrator setting for a Synapse Workspace */
+  inline def WorkspaceSqlAadAdmin(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceSqlAadAdminArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceSqlAadAdminArgs.builder
+    com.pulumi.azure.synapse.WorkspaceSqlAadAdmin(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages the Vulnerability Assessment for a Synapse Workspace. */
+  inline def WorkspaceVulnerabilityAssessment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.synapse.WorkspaceVulnerabilityAssessmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.azure.synapse.WorkspaceVulnerabilityAssessmentArgs.builder
+    com.pulumi.azure.synapse.WorkspaceVulnerabilityAssessment(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

@@ -1,0 +1,31 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.resources.CustomResourceOptions
+
+object cloud9:
+  /** Provides a Cloud9 EC2 Development Environment. */
+  inline def EnvironmentEC2(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.cloud9.EnvironmentEC2Args.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.cloud9.EnvironmentEC2Args.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.cloud9.EnvironmentEC2(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Provides an environment member to an AWS Cloud9 development environment. */
+  inline def EnvironmentMembership(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.cloud9.EnvironmentMembershipArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.cloud9.EnvironmentMembershipArgs.builder
+    com.pulumi.aws.cloud9.EnvironmentMembership(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

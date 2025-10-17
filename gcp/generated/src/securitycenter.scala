@@ -1,0 +1,1608 @@
+package org.ukiba.ko_pulumi
+package gcp
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object securitycenter:
+  /**
+   * Represents an instance of an Event Threat Detection custom module, including
+   * its full module name, display name, enablement state, andlast updated time.
+   * You can create a custom module at the organization level only.
+   * 
+   * To get more information about EventThreatDetectionCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.eventThreatDetectionSettings.customModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Event Threat Detection](https://cloud.google.com/security-command-center/docs/custom-modules-etd-overview)
+   */
+  inline def EventThreatDetectionCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.EventThreatDetectionCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.EventThreatDetectionCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.EventThreatDetectionCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about FolderCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/folders.securityHealthAnalyticsSettings.customModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def FolderCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.FolderCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.FolderCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.FolderCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) notification configs. A
+   * notification config is a Cloud SCC resource that contains the
+   * configuration to send notifications for create/update events of
+   * findings, assets and etc.
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about FolderNotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/folders.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def FolderNotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.FolderNotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.FolderNotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.FolderNotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * to a BigQuery instance.
+   * 
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about FolderSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/folders.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def FolderSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.FolderSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.FolderSccBigQueryExportArgs.builder
+    com.pulumi.gcp.securitycenter.FolderSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents a Data Fusion instance.
+   * 
+   * To get more information about Instance, see:
+   * 
+   * * [API documentation](https://cloud.google.com/data-fusion/docs/reference/rest/v1beta1/projects.locations.instances)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/data-fusion/docs/)
+   */
+  inline def InstanceIamBinding(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.InstanceIamBindingArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.gcp.securitycenter.InstanceIamBindingArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.gcp.securitycenter.InstanceIamBinding(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents a Data Fusion instance.
+   * 
+   * To get more information about Instance, see:
+   * 
+   * * [API documentation](https://cloud.google.com/data-fusion/docs/reference/rest/v1beta1/projects.locations.instances)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/data-fusion/docs/)
+   */
+  inline def InstanceIamMember(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.InstanceIamMemberArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.gcp.securitycenter.InstanceIamMemberArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.gcp.securitycenter.InstanceIamMember(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents a Data Fusion instance.
+   * 
+   * To get more information about Instance, see:
+   * 
+   * * [API documentation](https://cloud.google.com/data-fusion/docs/reference/rest/v1beta1/projects.locations.instances)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/data-fusion/docs/)
+   */
+  inline def InstanceIamPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.InstanceIamPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.gcp.securitycenter.InstanceIamPolicyArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.gcp.securitycenter.InstanceIamPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about FolderSecurityHealthAnalyticsCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/security-center-management/rest/v1/folders.locations.securityHealthAnalyticsCustomModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def ManagementFolderSecurityHealthAnalyticsCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ManagementFolderSecurityHealthAnalyticsCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ManagementFolderSecurityHealthAnalyticsCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.ManagementFolderSecurityHealthAnalyticsCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of an Event Threat Detection custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization level only.
+   * 
+   * To get more information about OrganizationEventThreatDetectionCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/security-center-management/rest/v1/organizations.locations.eventThreatDetectionCustomModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Event Threat Detection](https://cloud.google.com/security-command-center/docs/custom-modules-etd-overview)
+   */
+  inline def ManagementOrganizationEventThreatDetectionCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ManagementOrganizationEventThreatDetectionCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ManagementOrganizationEventThreatDetectionCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.ManagementOrganizationEventThreatDetectionCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about OrganizationSecurityHealthAnalyticsCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/security-center-management/rest/v1/organizations.locations.securityHealthAnalyticsCustomModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def ManagementOrganizationSecurityHealthAnalyticsCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ManagementOrganizationSecurityHealthAnalyticsCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ManagementOrganizationSecurityHealthAnalyticsCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.ManagementOrganizationSecurityHealthAnalyticsCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about ProjectSecurityHealthAnalyticsCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/security-center-management/rest/v1/projects.locations.securityHealthAnalyticsCustomModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def ManagementProjectSecurityHealthAnalyticsCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ManagementProjectSecurityHealthAnalyticsCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ManagementProjectSecurityHealthAnalyticsCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.ManagementProjectSecurityHealthAnalyticsCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Mute Findings is a volume management feature in Security Command Center
+   * that lets you manually or programmatically hide irrelevant findings,
+   * and create filters to automatically silence existing and future
+   * findings based on criteria you specify.
+   * 
+   * To get more information about MuteConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.muteConfigs)
+   */
+  inline def MuteConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.MuteConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.MuteConfigArgs.builder
+    com.pulumi.gcp.securitycenter.MuteConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) notification configs. A
+   * notification config is a Cloud SCC resource that contains the
+   * configuration to send notifications for create/update events of
+   * findings, assets and etc.
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about NotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def NotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.NotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.NotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.NotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Generates and retrieves the email and member string of the Security Command Center Notification Service Account (`gcp-sa-scc-notification.iam.gserviceaccount.com`).
+   * 
+   * &gt; **Note:** Once created, this resource cannot be updated or destroyed. These
+   * actions are a no-op.
+   * 
+   * &gt; **Note:** This resource can be used to provision the Security Command Center Notification Service Account in IAM before configuring notification configs or applying IAM policy bindings to Pub/Sub topics, avoiding &#34;permission denied&#34; errors when using automated pipelines.
+   * 
+   * To get more information about Security Command Center Notification Service Accounts, see:
+   * 
+   * * [API documentation](https://cloud.google.com/service-usage/docs/reference/rest/v1beta1/services/generateServiceIdentity)
+   */
+  inline def NotificationServiceAccount(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.NotificationServiceAccountArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.NotificationServiceAccountArgs.builder
+    com.pulumi.gcp.securitycenter.NotificationServiceAccount(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about OrganizationCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.securityHealthAnalyticsSettings.customModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def OrganizationCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.OrganizationCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.OrganizationCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.OrganizationCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about OrganizationSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def OrganizationSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.OrganizationSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.OrganizationSccBigQueryExportArgs.builder
+    com.pulumi.gcp.securitycenter.OrganizationSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Represents an instance of a Security Health Analytics custom module, including
+   * its full module name, display name, enablement state, and last updated time.
+   * You can create a custom module at the organization, folder, or project level.
+   * Custom modules that you create at the organization or folder level are inherited
+   * by the child folders and projects.
+   * 
+   * To get more information about ProjectCustomModule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/projects.securityHealthAnalyticsSettings.customModules)
+   * * How-to Guides
+   *     * [Overview of custom modules for Security Health Analytics](https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview)
+   */
+  inline def ProjectCustomModule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ProjectCustomModuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ProjectCustomModuleArgs.builder
+    com.pulumi.gcp.securitycenter.ProjectCustomModule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) notification configs. A
+   * notification config is a Cloud SCC resource that contains the
+   * configuration to send notifications for create/update events of
+   * findings, assets and etc.
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about ProjectNotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/projects.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def ProjectNotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ProjectNotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ProjectNotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.ProjectNotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about ProjectSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/projects.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def ProjectSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.ProjectSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.ProjectSccBigQueryExportArgs.builder
+    com.pulumi.gcp.securitycenter.ProjectSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object SecuritycenterFunctions:
+    /** Retrieves the current IAM policy data for source */
+    inline def getSourceIamPolicy(args: Endofunction[com.pulumi.gcp.securitycenter.inputs.GetSourceIamPolicyArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.securitycenter.outputs.GetSourceIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.securitycenter.inputs.GetSourceIamPolicyArgs.builder
+      com.pulumi.gcp.securitycenter.SecuritycenterFunctions.getSourceIamPolicy(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Retrieves the current IAM policy data for source */
+    inline def getSourceIamPolicyPlain(args: Endofunction[com.pulumi.gcp.securitycenter.inputs.GetSourceIamPolicyPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.securitycenter.outputs.GetSourceIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.securitycenter.inputs.GetSourceIamPolicyPlainArgs.builder
+      com.pulumi.gcp.securitycenter.SecuritycenterFunctions.getSourceIamPolicyPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Retrieves the current IAM policy data for organizationsource */
+    inline def getV2OrganizationSourceIamPolicy(args: Endofunction[com.pulumi.gcp.securitycenter.inputs.GetV2OrganizationSourceIamPolicyArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.securitycenter.outputs.GetV2OrganizationSourceIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.securitycenter.inputs.GetV2OrganizationSourceIamPolicyArgs.builder
+      com.pulumi.gcp.securitycenter.SecuritycenterFunctions.getV2OrganizationSourceIamPolicy(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Retrieves the current IAM policy data for organizationsource */
+    inline def getV2OrganizationSourceIamPolicyPlain(args: Endofunction[com.pulumi.gcp.securitycenter.inputs.GetV2OrganizationSourceIamPolicyPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.securitycenter.outputs.GetV2OrganizationSourceIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.securitycenter.inputs.GetV2OrganizationSourceIamPolicyPlainArgs.builder
+      com.pulumi.gcp.securitycenter.SecuritycenterFunctions.getV2OrganizationSourceIamPolicyPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /**
+   * A Cloud Security Command Center&#39;s (Cloud SCC) finding source. A finding
+   * source is an entity or a mechanism that can produce a finding. A source is
+   * like a container of findings that come from the same scanner, logger,
+   * monitor, etc.
+   * 
+   * To get more information about Source, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.sources)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def Source(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.SourceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.SourceArgs.builder
+    com.pulumi.gcp.securitycenter.Source(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center&#39;s (Cloud SCC) finding source. A finding
+   * source is an entity or a mechanism that can produce a finding. A source is
+   * like a container of findings that come from the same scanner, logger,
+   * monitor, etc.
+   * 
+   * To get more information about Source, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.sources)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def SourceIamBinding(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.SourceIamBindingArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.SourceIamBindingArgs.builder
+    com.pulumi.gcp.securitycenter.SourceIamBinding(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center&#39;s (Cloud SCC) finding source. A finding
+   * source is an entity or a mechanism that can produce a finding. A source is
+   * like a container of findings that come from the same scanner, logger,
+   * monitor, etc.
+   * 
+   * To get more information about Source, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.sources)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def SourceIamMember(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.SourceIamMemberArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.SourceIamMemberArgs.builder
+    com.pulumi.gcp.securitycenter.SourceIamMember(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center&#39;s (Cloud SCC) finding source. A finding
+   * source is an entity or a mechanism that can produce a finding. A source is
+   * like a container of findings that come from the same scanner, logger,
+   * monitor, etc.
+   * 
+   * To get more information about Source, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.sources)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def SourceIamPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.SourceIamPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.SourceIamPolicyArgs.builder
+    com.pulumi.gcp.securitycenter.SourceIamPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Mute Findings is a volume management feature in Security Command Center
+   * that lets you manually or programmatically hide irrelevant findings,
+   * and create filters to automatically silence existing and future
+   * findings based on criteria you specify.
+   * 
+   * To get more information about FolderMuteConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/folders.muteConfigs)
+   */
+  inline def V2FolderMuteConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2FolderMuteConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2FolderMuteConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2FolderMuteConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * This is a continuous export that exports findings to a Pub/Sub topic.
+   * 
+   * To get more information about FolderNotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/folders.locations.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def V2FolderNotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2FolderNotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2FolderNotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2FolderNotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about FolderSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/folders.locations.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def V2FolderSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2FolderSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2FolderSccBigQueryExportArgs.builder
+    com.pulumi.gcp.securitycenter.V2FolderSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Mute Findings is a volume management feature in Security Command Center
+   * that lets you manually or programmatically hide irrelevant findings,
+   * and create filters to automatically silence existing and future
+   * findings based on criteria you specify.
+   * 
+   * To get more information about OrganizationMuteConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/organizations.muteConfigs)
+   */
+  inline def V2OrganizationMuteConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationMuteConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationMuteConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationMuteConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * This is a continuous export that exports findings to a Pub/Sub topic.
+   * 
+   * To get more information about OrganizationNotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/organizations.locations.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def V2OrganizationNotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationNotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationNotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationNotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about OrganizationSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/organizations.locations.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def V2OrganizationSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExportArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * &gt; **Warning:** `gcp.securitycenter.V2OrganizationSccBigQueryExports` is deprecated and will be removed in a future major release. Use `gcp.securitycenter.V2OrganizationSccBigQueryExport` instead.
+   * 
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about OrganizationSccBigQueryExports, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/organizations.locations.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def V2OrganizationSccBigQueryExports(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExportsArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExportsArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.gcp.securitycenter.V2OrganizationSccBigQueryExports(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center&#39;s (Cloud SCC) finding source. A finding
+   * source is an entity or a mechanism that can produce a finding. A source is
+   * like a container of findings that come from the same scanner, logger,
+   * monitor, etc.
+   * 
+   * To get more information about OrganizationSource, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/organizations.sources)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def V2OrganizationSource(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSourceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSourceArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationSource(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   * 
+   * full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   * ---
+   * 
+   * # IAM policy for Security Command Center (SCC) v2 API OrganizationSource
+   * 
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * organizations/{{organization}}/sources/{{source}}
+   * * {{organization}}/{{source}}
+   * * {{source}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Security Command Center (SCC) v2 API organizationsource IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_member.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_binding.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:securitycenter/v2OrganizationSourceIamBinding:V2OrganizationSourceIamBinding editor organizations/{{organization}}/sources/{{source}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def V2OrganizationSourceIamBinding(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   * 
+   * full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   * ---
+   * 
+   * # IAM policy for Security Command Center (SCC) v2 API OrganizationSource
+   * 
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * organizations/{{organization}}/sources/{{source}}
+   * * {{organization}}/{{source}}
+   * * {{source}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Security Command Center (SCC) v2 API organizationsource IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_member.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_binding.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:securitycenter/v2OrganizationSourceIamMember:V2OrganizationSourceIamMember editor organizations/{{organization}}/sources/{{source}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def V2OrganizationSourceIamMember(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   * 
+   * full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   * ---
+   * 
+   * # IAM policy for Security Command Center (SCC) v2 API OrganizationSource
+   * 
+   * Three different resources help you manage your IAM policy for Security Command Center (SCC) v2 API OrganizationSource. Each of these resources serves a different use case:
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Authoritative. Sets the IAM policy for the organizationsource and replaces any existing policy already attached.
+   * * `gcp.securitycenter.V2OrganizationSourceIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the organizationsource are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.securitycenter.V2OrganizationSourceIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the organizationsource are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.securitycenter.V2OrganizationSourceIamPolicy`: Retrieves the IAM policy for the organizationsource
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamPolicy` **cannot** be used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamBinding` and `gcp.securitycenter.V2OrganizationSourceIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.securitycenter.V2OrganizationSourceIamBinding` resources **can be** used in conjunction with `gcp.securitycenter.V2OrganizationSourceIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/viewer")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new V2OrganizationSourceIamPolicy("policy", V2OrganizationSourceIamPolicyArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBinding;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new V2OrganizationSourceIamBinding("binding", V2OrganizationSourceIamBindingArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.securitycenter.V2OrganizationSourceIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMember;
+   * import com.pulumi.gcp.securitycenter.V2OrganizationSourceIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new V2OrganizationSourceIamMember("member", V2OrganizationSourceIamMemberArgs.builder()
+   *             .source(customSource.get("name"))
+   *             .role("roles/viewer")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * organizations/{{organization}}/sources/{{source}}
+   * * {{organization}}/{{source}}
+   * * {{source}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Security Command Center (SCC) v2 API organizationsource IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_member.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_scc_v2_organization_source_iam_binding.editor &#34;organizations/{{organization}}/sources/{{source}} roles/viewer&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:securitycenter/v2OrganizationSourceIamPolicy:V2OrganizationSourceIamPolicy editor organizations/{{organization}}/sources/{{source}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def V2OrganizationSourceIamPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicyArgs.builder
+    com.pulumi.gcp.securitycenter.V2OrganizationSourceIamPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Mute Findings is a volume management feature in Security Command Center
+   * that lets you manually or programmatically hide irrelevant findings,
+   * and create filters to automatically silence existing and future
+   * findings based on criteria you specify.
+   * 
+   * To get more information about ProjectMuteConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/projects.muteConfigs)
+   */
+  inline def V2ProjectMuteConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2ProjectMuteConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2ProjectMuteConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2ProjectMuteConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * This is a continuous export that exports findings to a Pub/Sub topic.
+   * 
+   * To get more information about ProjectNotificationConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/projects.locations.notificationConfigs)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs)
+   */
+  inline def V2ProjectNotificationConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2ProjectNotificationConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2ProjectNotificationConfigArgs.builder
+    com.pulumi.gcp.securitycenter.V2ProjectNotificationConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A Cloud Security Command Center (Cloud SCC) Big Query Export Config.
+   * It represents exporting Security Command Center data, including assets, findings, and security marks
+   * using gcloud scc bqexports
+   * &gt; **Note:** In order to use Cloud SCC resources, your organization must be enrolled
+   * in [SCC Standard/Premium](https://cloud.google.com/security-command-center/docs/quickstart-security-command-center).
+   * Without doing so, you may run into errors during resource creation.
+   * 
+   * To get more information about ProjectSccBigQueryExport, see:
+   * 
+   * * [API documentation](https://cloud.google.com/security-command-center/docs/reference/rest/v2/projects.locations.bigQueryExports)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query)
+   */
+  inline def V2ProjectSccBigQueryExport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.securitycenter.V2ProjectSccBigQueryExportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.securitycenter.V2ProjectSccBigQueryExportArgs.builder
+    com.pulumi.gcp.securitycenter.V2ProjectSccBigQueryExport(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

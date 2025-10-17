@@ -1,0 +1,18 @@
+package org.ukiba.ko_pulumi
+package gcp
+
+import com.pulumi.resources.CustomResourceOptions
+
+object gcp:
+  /**
+   * The provider type for the google-beta package. By default, resources use package-wide configuration
+   * settings, however an explicit `Provider` instance may be created and passed during resource
+   * construction to achieve fine-grained programmatic control over provider settings. See the
+   * [documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.
+   */
+  inline def Provider(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.ProviderArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.ProviderArgs.builder
+    com.pulumi.gcp.Provider(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

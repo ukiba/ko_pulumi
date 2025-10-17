@@ -1,0 +1,199 @@
+package org.ukiba.ko_pulumi
+package azure
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object lb:
+  /**
+   * Manages a Load Balancer Backend Address Pool.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration Attached
+   */
+  inline def BackendAddressPool(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.BackendAddressPoolArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.BackendAddressPoolArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.BackendAddressPool(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Backend Address within a Backend Address Pool.
+   * 
+   * &gt; **Note:** Backend Addresses can only be added to a `Standard` SKU Load Balancer.
+   */
+  inline def BackendAddressPoolAddress(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.BackendAddressPoolAddressArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.BackendAddressPoolAddressArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.BackendAddressPoolAddress(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object LbFunctions:
+    /** Use this data source to access information about an existing Load Balancer&#39;s Backend Address Pool. */
+    inline def getBackendAddressPool(args: Endofunction[com.pulumi.azure.lb.inputs.GetBackendAddressPoolArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.lb.outputs.GetBackendAddressPoolResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetBackendAddressPoolArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getBackendAddressPool(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Load Balancer&#39;s Backend Address Pool. */
+    inline def getBackendAddressPoolPlain(args: Endofunction[com.pulumi.azure.lb.inputs.GetBackendAddressPoolPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.lb.outputs.GetBackendAddressPoolResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetBackendAddressPoolPlainArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getBackendAddressPoolPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to access information about an existing Load Balancer */
+    inline def getLB(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.lb.outputs.GetLBResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLB(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Load Balancer */
+    inline def getLBPlain(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.lb.outputs.GetLBResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBPlainArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLBPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to access information about an existing Load Balancer Outbound Rule. */
+    inline def getLBOutboundRule(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBOutboundRuleArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.lb.outputs.GetLBOutboundRuleResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBOutboundRuleArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLBOutboundRule(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Load Balancer Outbound Rule. */
+    inline def getLBOutboundRulePlain(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBOutboundRulePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.lb.outputs.GetLBOutboundRuleResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBOutboundRulePlainArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLBOutboundRulePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to access information about an existing Load Balancer Rule. */
+    inline def getLBRule(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBRuleArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.lb.outputs.GetLBRuleResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBRuleArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLBRule(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Load Balancer Rule. */
+    inline def getLBRulePlain(args: Endofunction[com.pulumi.azure.lb.inputs.GetLBRulePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.lb.outputs.GetLBRuleResult] =
+      val argsBuilder = com.pulumi.azure.lb.inputs.GetLBRulePlainArgs.builder
+      com.pulumi.azure.lb.LbFunctions.getLBRulePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /** Manages a Load Balancer Resource. */
+  inline def LoadBalancer(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.LoadBalancerArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.LoadBalancerArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.lb.LoadBalancer(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Load Balancer NAT pool.
+   * 
+   * &gt; **Note:** This resource cannot be used with with virtual machines, instead use the `azure.lb.NatRule` resource.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration Attached
+   */
+  inline def NatPool(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.NatPoolArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.NatPoolArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.NatPool(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Load Balancer NAT Rule.
+   * 
+   * &gt; **Note:** To target a Virtual Machine Scale Set, set `frontendPortStart`, `frontendPortEnd` and `backendAddressPoolId` to create an Inbound NAT rule v2. The legacy `azure.lb.NatPool` resource maps to Inbound NAT rule v1, which Azure has scheduled for retirement on September 30, 2027.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration Attached
+   */
+  inline def NatRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.NatRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.NatRuleArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.NatRule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Load Balancer Outbound Rule.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration and a Backend Address Pool Attached.
+   */
+  inline def OutboundRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.OutboundRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.OutboundRuleArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.OutboundRule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a LoadBalancer Probe Resource.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration Attached
+   */
+  inline def Probe(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.ProbeArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.ProbeArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.Probe(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Load Balancer Rule.
+   * 
+   * &gt; **Note:** When using this resource, the Load Balancer needs to have a FrontEnd IP Configuration Attached
+   */
+  inline def Rule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.lb.RuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.lb.RuleArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.lb.Rule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

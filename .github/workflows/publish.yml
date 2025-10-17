@@ -1,0 +1,82 @@
+# Publishes the checked modules to GitHub Packages.
+# Each module has its own version (see `publishVersion` in build.mill),
+# so check only the modules whose version has not been published yet.
+# 1. GitHub Packages answers HTTP 409 to a version already published, which fails the run.
+#    mill uploads the files of all checked modules in one interleaved deploy,
+#    so the files of the other checked modules can be uploaded before the failure.
+# 1. To publish a module again, raise `versionSuffix` in build.mill, which changes the version of every module.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      core:
+        type: boolean
+        default: false
+      aws:
+        type: boolean
+        default: false
+      gcp:
+        type: boolean
+        default: false
+      azure:
+        type: boolean
+        default: false
+      cloudflare:
+        type: boolean
+        default: false
+      postgresql:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Maven Central answers 429 when the IP address that GitHub runners share exceeds its limits
+      # (https://central.sonatype.org/faq/429-shared-egress/), so the downloads are cached.
+      # 1. The key leaves out the `val pulumi…Version` lines, and the cache leaves out the com/pulumi jars they select,
+      #    so one cache entry serves every provider update. The aws jar alone is 59 MB.
+      # 1. The cache keeps the JDK archive besides the unpacked JDK: coursier downloads the archive again without it.
+      # 1. GitHub removes a cache entry that no run has restored for 7 days.
+      - name: Compute the cache key
+        id: cache-key
+        run: echo "hash=$(grep -v '^val pulumi' build.mill | cat - mill | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/mill/download
+            ~/.cache/coursier
+            !~/.cache/coursier/v1/https/repo1.maven.org/maven2/com/pulumi
+          key: mill-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}
+
+      # mill downloads the JDK that `mill-jvm-version` in build.mill names and builds on it.
+      # On 2026-12-05, downloading Temurin 25.0.5 for x64 Linux took 2.3 seconds on ubuntu-latest.
+      # When glibc is older than 2.43, the mill script starts mill's JVM launcher on the runner's preinstalled `java`.
+      - name: Publish
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+          MILL_MAVEN_USERNAME: ${{ github.actor }}
+          MILL_MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY_URI: https://maven.pkg.github.com/${{ github.repository }}
+        run: |
+          modules=$(jq -r '[to_entries[] | select(.value == true) | .key] | join(",")' <<< "$INPUTS")
+          if [ -z "$modules" ]; then
+            echo "::error::No module is checked. Run the workflow again with the modules to publish checked."
+            exit 1
+          fi
+          if [[ $modules == *,* ]]; then
+            selector="{$modules}.publishArtifacts"
+          else
+            selector="$modules.publishArtifacts"  # mill fails to parse a brace group with one name
+          fi
+          ./mill mill.javalib.MavenPublishModule/ \
+              --publishArtifacts "$selector" \
+              --releaseUri "$REPOSITORY_URI" \
+              --snapshotUri "$REPOSITORY_URI"

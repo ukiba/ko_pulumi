@@ -1,0 +1,248 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object ebs:
+  /**
+   * Provides a resource to manage the default customer master key (CMK) that your AWS account uses to encrypt EBS volumes.
+   * 
+   * Your AWS account has an AWS-managed default CMK that is used for encrypting an EBS volume when no CMK is specified in the API call that creates the volume.
+   * By using the `aws.ebs.DefaultKmsKey` resource, you can specify a customer-managed CMK to use in place of the AWS-managed default CMK.
+   * 
+   * &gt; **NOTE:** Creating an `aws.ebs.DefaultKmsKey` resource does not enable default EBS encryption. Use the `aws.ebs.EncryptionByDefault` to enable default EBS encryption.
+   * 
+   * &gt; **NOTE:** Destroying this resource will reset the default CMK to the account&#39;s AWS-managed default CMK for EBS.
+   */
+  inline def DefaultKmsKey(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.DefaultKmsKeyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ebs.DefaultKmsKeyArgs.builder
+    com.pulumi.aws.ebs.DefaultKmsKey(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object EbsFunctions:
+    /** Use this data source to get the default EBS encryption KMS key in the current region. */
+    inline def getDefaultKmsKey(args: Endofunction[com.pulumi.aws.ebs.inputs.GetDefaultKmsKeyArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetDefaultKmsKeyResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetDefaultKmsKeyArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getDefaultKmsKey(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to get the default EBS encryption KMS key in the current region. */
+    inline def getDefaultKmsKeyPlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetDefaultKmsKeyPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetDefaultKmsKeyResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetDefaultKmsKeyPlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getDefaultKmsKeyPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * `aws.ebs.getEbsVolumes` provides identifying information for EBS volumes matching given criteria.
+     * 
+     * This data source can be useful for getting a list of volume IDs with (for example) matching tags.
+     */
+    inline def getEbsVolumes(args: Endofunction[com.pulumi.aws.ebs.inputs.GetEbsVolumesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetEbsVolumesResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetEbsVolumesArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getEbsVolumes(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * `aws.ebs.getEbsVolumes` provides identifying information for EBS volumes matching given criteria.
+     * 
+     * This data source can be useful for getting a list of volume IDs with (for example) matching tags.
+     */
+    inline def getEbsVolumesPlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetEbsVolumesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetEbsVolumesResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetEbsVolumesPlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getEbsVolumesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Provides a way to check whether default EBS encryption is enabled for your AWS account in the current AWS region. */
+    inline def getEncryptionByDefault(args: Endofunction[com.pulumi.aws.ebs.inputs.GetEncryptionByDefaultArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetEncryptionByDefaultResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetEncryptionByDefaultArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getEncryptionByDefault(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Provides a way to check whether default EBS encryption is enabled for your AWS account in the current AWS region. */
+    inline def getEncryptionByDefaultPlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetEncryptionByDefaultPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetEncryptionByDefaultResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetEncryptionByDefaultPlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getEncryptionByDefaultPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to get information about an EBS Snapshot for use when provisioning EBS Volumes */
+    inline def getSnapshot(args: Endofunction[com.pulumi.aws.ebs.inputs.GetSnapshotArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetSnapshotResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetSnapshotArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getSnapshot(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to get information about an EBS Snapshot for use when provisioning EBS Volumes */
+    inline def getSnapshotPlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetSnapshotPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetSnapshotResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetSnapshotPlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getSnapshotPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to get a list of EBS Snapshot IDs matching the specified
+     * criteria.
+     */
+    inline def getSnapshotIds(args: Endofunction[com.pulumi.aws.ebs.inputs.GetSnapshotIdsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetSnapshotIdsResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetSnapshotIdsArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getSnapshotIds(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to get a list of EBS Snapshot IDs matching the specified
+     * criteria.
+     */
+    inline def getSnapshotIdsPlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetSnapshotIdsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetSnapshotIdsResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetSnapshotIdsPlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getSnapshotIdsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to get information about an EBS volume for use in other
+     * resources.
+     */
+    inline def getVolume(args: Endofunction[com.pulumi.aws.ebs.inputs.GetVolumeArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ebs.outputs.GetVolumeResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetVolumeArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getVolume(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to get information about an EBS volume for use in other
+     * resources.
+     */
+    inline def getVolumePlain(args: Endofunction[com.pulumi.aws.ebs.inputs.GetVolumePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ebs.outputs.GetVolumeResult] =
+      val argsBuilder = com.pulumi.aws.ebs.inputs.GetVolumePlainArgs.builder
+      com.pulumi.aws.ebs.EbsFunctions.getVolumePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /**
+   * Provides a resource to manage whether default EBS encryption is enabled for your AWS account in the current AWS region. To manage the default KMS key for the region, see the `aws.ebs.DefaultKmsKey` resource.
+   * 
+   * &gt; **NOTE:** Removing this resource disables default EBS encryption.
+   */
+  inline def EncryptionByDefault(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.EncryptionByDefaultArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ebs.EncryptionByDefaultArgs.builder
+    com.pulumi.aws.ebs.EncryptionByDefault(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Resource for managing an EBS (Elastic Block Storage) Fast Snapshot Restore. */
+  inline def FastSnapshotRestore(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.FastSnapshotRestoreArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ebs.FastSnapshotRestoreArgs.builder
+    com.pulumi.aws.ebs.FastSnapshotRestore(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Creates a Snapshot of an EBS Volume. */
+  inline def Snapshot(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.SnapshotArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ebs.SnapshotArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ebs.Snapshot(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Provides a resource to manage the state of the &#34;Block public access for snapshots&#34; setting on region level.
+   * 
+   * &gt; **NOTE:** Removing this Terraform resource disables blocking.
+   */
+  inline def SnapshotBlockPublicAccess(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.SnapshotBlockPublicAccessArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ebs.SnapshotBlockPublicAccessArgs.builder
+    com.pulumi.aws.ebs.SnapshotBlockPublicAccess(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Creates a Snapshot of a snapshot. */
+  inline def SnapshotCopy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.SnapshotCopyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ebs.SnapshotCopyArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ebs.SnapshotCopy(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Imports a disk image from S3 as a Snapshot. */
+  inline def SnapshotImport(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.SnapshotImportArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ebs.SnapshotImportArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ebs.SnapshotImport(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a single EBS volume. */
+  inline def Volume(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.VolumeArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ebs.VolumeArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ebs.Volume(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Creates a copy of an existing Amazon EBS volume. */
+  inline def VolumeCopy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ebs.VolumeCopyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ebs.VolumeCopyArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ebs.VolumeCopy(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

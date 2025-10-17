@@ -1,0 +1,76 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object controltower:
+  /** Resource for managing an AWS Control Tower Baseline. */
+  inline def Baseline(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.controltower.BaselineArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.controltower.BaselineArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.controltower.Baseline(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Allows the application of pre-defined controls to organizational units. For more information on usage, please see the
+   * [AWS Control Tower User Guide](https://docs.aws.amazon.com/controltower/latest/userguide/enable-guardrails.html).
+   */
+  inline def ControlTowerControl(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.controltower.ControlTowerControlArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.controltower.ControlTowerControlArgs.builder
+    com.pulumi.aws.controltower.ControlTowerControl(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object ControltowerFunctions:
+    /** List of Control Tower controls applied to an OU. */
+    inline def getControls(args: Endofunction[com.pulumi.aws.controltower.inputs.GetControlsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.controltower.outputs.GetControlsResult] =
+      val argsBuilder = com.pulumi.aws.controltower.inputs.GetControlsArgs.builder
+      com.pulumi.aws.controltower.ControltowerFunctions.getControls(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** List of Control Tower controls applied to an OU. */
+    inline def getControlsPlain(args: Endofunction[com.pulumi.aws.controltower.inputs.GetControlsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.controltower.outputs.GetControlsResult] =
+      val argsBuilder = com.pulumi.aws.controltower.inputs.GetControlsPlainArgs.builder
+      com.pulumi.aws.controltower.ControltowerFunctions.getControlsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /**
+   * Creates a new landing zone using Control Tower. For more information on usage, please see the
+   * [AWS Control Tower Landing Zone User Guide](https://docs.aws.amazon.com/controltower/latest/userguide/how-control-tower-works.html).
+   * 
+   * ## Import
+   * 
+   * Using `pulumi import`, import a Control Tower Landing Zone using the `id`. For example:
+   * 
+   * ```sh
+   * \$ pulumi import aws:controltower/landingZone:LandingZone example 1A2B3C4D5E6F7G8H
+   * ```
+   */
+  inline def LandingZone(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.controltower.LandingZoneArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.controltower.LandingZoneArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.controltower.LandingZone(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

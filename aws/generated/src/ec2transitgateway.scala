@@ -1,0 +1,593 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object ec2transitgateway:
+  /** Manages an EC2 Transit Gateway Connect. */
+  inline def Connect(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.ConnectArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.ConnectArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.Connect(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Connect Peer. */
+  inline def ConnectPeer(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.ConnectPeerArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.ConnectPeerArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.ConnectPeer(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Resource for managing an AWS EC2 Transit Gateway Default Route Table Association. */
+  inline def DefaultRouteTableAssociation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.DefaultRouteTableAssociationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.DefaultRouteTableAssociationArgs.builder
+    com.pulumi.aws.ec2transitgateway.DefaultRouteTableAssociation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Resource for managing an AWS EC2 Transit Gateway Default Route Table Propagation. */
+  inline def DefaultRouteTablePropagation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.DefaultRouteTablePropagationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.DefaultRouteTablePropagationArgs.builder
+    com.pulumi.aws.ec2transitgateway.DefaultRouteTablePropagation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object Ec2transitgatewayFunctions:
+    /** Get information on an EC2 Transit Gateway&#39;s attachment to a resource. */
+    inline def getAttachment(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getAttachment(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway&#39;s attachment to a resource. */
+    inline def getAttachmentPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getAttachmentPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on EC2 Transit Gateway Attachments. */
+    inline def getAttachments(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentsArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getAttachments(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on EC2 Transit Gateway Attachments. */
+    inline def getAttachmentsPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetAttachmentsPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getAttachmentsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway Connect. */
+    inline def getConnect(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetConnectArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetConnectResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetConnectArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getConnect(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway Connect. */
+    inline def getConnectPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetConnectPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetConnectResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetConnectPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getConnectPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway Connect Peer. */
+    inline def getConnectPeer(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetConnectPeerArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetConnectPeerResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetConnectPeerArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getConnectPeer(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway Connect Peer. */
+    inline def getConnectPeerPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetConnectPeerPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetConnectPeerResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetConnectPeerPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getConnectPeerPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway&#39;s attachment to a Direct Connect Gateway.
+     * 
+     * &gt; **Warning:** Using the `aws.ec2transitgateway.getDirectConnectGatewayAttachment` data source in combination with  `aws.ec2transitgateway.RouteTablePropagation` or `aws.ec2transitgateway.RouteTableAssociation` may result in lost connectivity due to unnecessary resource re-creation. To avoid this, use the `transitGatewayAttachmentId` attribute directly from the `aws.directconnect.GatewayAssociation` resource. For example, `transitGatewayAttachmentId  = aws_dx_gateway_association.example.transit_gateway_attachment_id`.
+     */
+    inline def getDirectConnectGatewayAttachment(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetDirectConnectGatewayAttachmentArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetDirectConnectGatewayAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetDirectConnectGatewayAttachmentArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getDirectConnectGatewayAttachment(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway&#39;s attachment to a Direct Connect Gateway.
+     * 
+     * &gt; **Warning:** Using the `aws.ec2transitgateway.getDirectConnectGatewayAttachment` data source in combination with  `aws.ec2transitgateway.RouteTablePropagation` or `aws.ec2transitgateway.RouteTableAssociation` may result in lost connectivity due to unnecessary resource re-creation. To avoid this, use the `transitGatewayAttachmentId` attribute directly from the `aws.directconnect.GatewayAssociation` resource. For example, `transitGatewayAttachmentId  = aws_dx_gateway_association.example.transit_gateway_attachment_id`.
+     */
+    inline def getDirectConnectGatewayAttachmentPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetDirectConnectGatewayAttachmentPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetDirectConnectGatewayAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetDirectConnectGatewayAttachmentPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getDirectConnectGatewayAttachmentPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway Multicast Domain. */
+    inline def getMulticastDomain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetMulticastDomainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetMulticastDomainResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetMulticastDomainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getMulticastDomain(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway Multicast Domain. */
+    inline def getMulticastDomainPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetMulticastDomainPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetMulticastDomainResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetMulticastDomainPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getMulticastDomainPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway Peering Attachment. */
+    inline def getPeeringAttachment(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetPeeringAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getPeeringAttachment(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway Peering Attachment. */
+    inline def getPeeringAttachmentPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetPeeringAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getPeeringAttachmentPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on EC2 Transit Gateway Peering Attachments. */
+    inline def getPeeringAttachments(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetPeeringAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentsArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getPeeringAttachments(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on EC2 Transit Gateway Peering Attachments. */
+    inline def getPeeringAttachmentsPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetPeeringAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetPeeringAttachmentsPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getPeeringAttachmentsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway Route Table. */
+    inline def getRouteTable(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTable(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway Route Table. */
+    inline def getRouteTablePlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTablePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Provides information for multiple EC2 Transit Gateway Route Table Associations, such as their identifiers. */
+    inline def getRouteTableAssociations(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableAssociationsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableAssociationsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableAssociationsArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTableAssociations(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Provides information for multiple EC2 Transit Gateway Route Table Associations, such as their identifiers. */
+    inline def getRouteTableAssociationsPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableAssociationsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableAssociationsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableAssociationsPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTableAssociationsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Provides information for multiple EC2 Transit Gateway Route Table Propagations, such as their identifiers. */
+    inline def getRouteTablePropagations(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePropagationsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTablePropagationsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePropagationsArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTablePropagations(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Provides information for multiple EC2 Transit Gateway Route Table Propagations, such as their identifiers. */
+    inline def getRouteTablePropagationsPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePropagationsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTablePropagationsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTablePropagationsPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTablePropagationsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Provides informations for routes of a specific transit gateway, such as state, type, CIDR */
+    inline def getRouteTableRoutes(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableRoutesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableRoutesResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableRoutesArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTableRoutes(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Provides informations for routes of a specific transit gateway, such as state, type, CIDR */
+    inline def getRouteTableRoutesPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableRoutesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetRouteTableRoutesResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetRouteTableRoutesPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getRouteTableRoutesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on an EC2 Transit Gateway. */
+    inline def getTransitGateway(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetTransitGatewayArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetTransitGatewayResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetTransitGatewayArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getTransitGateway(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on an EC2 Transit Gateway. */
+    inline def getTransitGatewayPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetTransitGatewayPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetTransitGatewayResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetTransitGatewayPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getTransitGatewayPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway VPC Attachment.
+     * 
+     * &gt; **Warning:** Using the `aws.ec2transitgateway.VpcAttachment` data source in combination with  `aws.ec2transitgateway.RouteTablePropagation` or `aws.ec2transitgateway.RouteTableAssociation` may result in lost connectivity due to unnecessary resource re-creation. To avoid this, use the `id` attribute directly from the `aws.ec2transitgateway.VpcAttachment` _resource_. For example, `transitGatewayAttachmentId  = aws_ec2_transit_gateway_vpc_attachment.example.id`.
+     */
+    inline def getVpcAttachment(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetVpcAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpcAttachment(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway VPC Attachment.
+     * 
+     * &gt; **Warning:** Using the `aws.ec2transitgateway.VpcAttachment` data source in combination with  `aws.ec2transitgateway.RouteTablePropagation` or `aws.ec2transitgateway.RouteTableAssociation` may result in lost connectivity due to unnecessary resource re-creation. To avoid this, use the `id` attribute directly from the `aws.ec2transitgateway.VpcAttachment` _resource_. For example, `transitGatewayAttachmentId  = aws_ec2_transit_gateway_vpc_attachment.example.id`.
+     */
+    inline def getVpcAttachmentPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetVpcAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpcAttachmentPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Get information on EC2 Transit Gateway VPC Attachments. */
+    inline def getVpcAttachments(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetVpcAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentsArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpcAttachments(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Get information on EC2 Transit Gateway VPC Attachments. */
+    inline def getVpcAttachmentsPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetVpcAttachmentsResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpcAttachmentsPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpcAttachmentsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway VPN Attachment.
+     * 
+     * &gt; EC2 Transit Gateway VPN Attachments are implicitly created by VPN Connections referencing an EC2 Transit Gateway so there is no managed resource. For ease, the `aws.ec2.VpnConnection` resource includes a `transitGatewayAttachmentId` attribute which can replace some usage of this data source. For tagging the attachment, see the `aws.ec2.Tag` resource.
+     */
+    inline def getVpnAttachment(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpnAttachmentArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.ec2transitgateway.outputs.GetVpnAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpnAttachmentArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpnAttachment(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information on an EC2 Transit Gateway VPN Attachment.
+     * 
+     * &gt; EC2 Transit Gateway VPN Attachments are implicitly created by VPN Connections referencing an EC2 Transit Gateway so there is no managed resource. For ease, the `aws.ec2.VpnConnection` resource includes a `transitGatewayAttachmentId` attribute which can replace some usage of this data source. For tagging the attachment, see the `aws.ec2.Tag` resource.
+     */
+    inline def getVpnAttachmentPlain(args: Endofunction[com.pulumi.aws.ec2transitgateway.inputs.GetVpnAttachmentPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2transitgateway.outputs.GetVpnAttachmentResult] =
+      val argsBuilder = com.pulumi.aws.ec2transitgateway.inputs.GetVpnAttachmentPlainArgs.builder
+      com.pulumi.aws.ec2transitgateway.Ec2transitgatewayFunctions.getVpnAttachmentPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /** Manages an EC2 Instance Connect Endpoint. */
+  inline def InstanceConnectEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.InstanceConnectEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.InstanceConnectEndpointArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.InstanceConnectEndpoint(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Provides an EC2 instance state resource. This allows managing an instance power state.
+   * 
+   * &gt; **NOTE on Instance State Management:** AWS does not currently have an EC2 API operation to determine an instance has finished processing user data. As a result, this resource can interfere with user data processing. For example, this resource may stop an instance while the user data script is in mid run.
+   */
+  inline def InstanceState(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.InstanceStateArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.InstanceStateArgs.builder
+    com.pulumi.aws.ec2transitgateway.InstanceState(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Metering Policy for Flexible Cost Allocation (FCA). A metering policy defines how traffic is metered for cost allocation purposes on a Transit Gateway. */
+  inline def MeteringPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MeteringPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.MeteringPolicyArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.MeteringPolicy(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Metering Policy Entry. Each entry defines a traffic matching rule within a Transit Gateway Metering Policy that determines which account is charged for matching traffic flows. */
+  inline def MeteringPolicyEntry(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MeteringPolicyEntryArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.MeteringPolicyEntryArgs.builder
+    com.pulumi.aws.ec2transitgateway.MeteringPolicyEntry(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Multicast Domain. */
+  inline def MulticastDomain(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MulticastDomainArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.MulticastDomainArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.MulticastDomain(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Associates the specified subnet and transit gateway attachment with the specified transit gateway multicast domain. */
+  inline def MulticastDomainAssociation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MulticastDomainAssociationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.MulticastDomainAssociationArgs.builder
+    com.pulumi.aws.ec2transitgateway.MulticastDomainAssociation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Registers members (network interfaces) with the transit gateway multicast group.
+   * A member is a network interface associated with a supported EC2 instance that receives multicast traffic.
+   */
+  inline def MulticastGroupMember(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MulticastGroupMemberArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.MulticastGroupMemberArgs.builder
+    com.pulumi.aws.ec2transitgateway.MulticastGroupMember(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Registers sources (network interfaces) with the transit gateway multicast group.
+   * A multicast source is a network interface attached to a supported instance that sends multicast traffic.
+   */
+  inline def MulticastGroupSource(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.MulticastGroupSourceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.MulticastGroupSourceArgs.builder
+    com.pulumi.aws.ec2transitgateway.MulticastGroupSource(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages an EC2 Transit Gateway Peering Attachment.
+   * For examples of custom route table association and propagation, see the [EC2 Transit Gateway Networking Examples Guide](https://docs.aws.amazon.com/vpc/latest/tgw/TGW_Scenarios.html).
+   */
+  inline def PeeringAttachment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PeeringAttachmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.PeeringAttachmentArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.PeeringAttachment(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages the accepter&#39;s side of an EC2 Transit Gateway Peering Attachment. */
+  inline def PeeringAttachmentAccepter(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PeeringAttachmentAccepterArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.PeeringAttachmentAccepterArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.PeeringAttachmentAccepter(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Policy Table. */
+  inline def PolicyTable(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PolicyTableArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.PolicyTableArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.PolicyTable(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Policy Table association. */
+  inline def PolicyTableAssociation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PolicyTableAssociationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.PolicyTableAssociationArgs.builder
+    com.pulumi.aws.ec2transitgateway.PolicyTableAssociation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Policy Table Entry. Each entry defines a traffic matching rule within a Transit Gateway Policy Table that routes matching traffic to a specified transit gateway route table, enabling Policy-Based Routing (PBR). */
+  inline def PolicyTableEntry(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PolicyTableEntryArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.PolicyTableEntryArgs.builder
+    com.pulumi.aws.ec2transitgateway.PolicyTableEntry(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Prefix List Reference. */
+  inline def PrefixListReference(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.PrefixListReferenceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.PrefixListReferenceArgs.builder
+    com.pulumi.aws.ec2transitgateway.PrefixListReference(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Route. */
+  inline def Route(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.RouteArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.RouteArgs.builder
+    com.pulumi.aws.ec2transitgateway.Route(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Route Table. */
+  inline def RouteTable(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.RouteTableArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.RouteTableArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.RouteTable(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Route Table association. */
+  inline def RouteTableAssociation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.RouteTableAssociationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.RouteTableAssociationArgs.builder
+    com.pulumi.aws.ec2transitgateway.RouteTableAssociation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway Route Table propagation. */
+  inline def RouteTablePropagation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.RouteTablePropagationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.ec2transitgateway.RouteTablePropagationArgs.builder
+    com.pulumi.aws.ec2transitgateway.RouteTablePropagation(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway. */
+  inline def TransitGateway(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.TransitGatewayArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.TransitGatewayArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.TransitGateway(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an EC2 Transit Gateway VPC Attachment. For examples of custom route table association and propagation, see the EC2 Transit Gateway Networking Examples Guide. */
+  inline def VpcAttachment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.VpcAttachmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.VpcAttachmentArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.VpcAttachment(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages the accepter&#39;s side of an EC2 Transit Gateway VPC Attachment.
+   * 
+   * When a cross-account (requester&#39;s AWS account differs from the accepter&#39;s AWS account) EC2 Transit Gateway VPC Attachment
+   * is created, an EC2 Transit Gateway VPC Attachment resource is automatically created in the accepter&#39;s account.
+   * The requester can use the `aws.ec2transitgateway.VpcAttachment` resource to manage its side of the connection
+   * and the accepter can use the `aws.ec2transitgateway.VpcAttachmentAccepter` resource to &#34;adopt&#34; its side of the
+   * connection into management.
+   */
+  inline def VpcAttachmentAccepter(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.ec2transitgateway.VpcAttachmentAccepterArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.ec2transitgateway.VpcAttachmentAccepterArgs.builder
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.ec2transitgateway.VpcAttachmentAccepter(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

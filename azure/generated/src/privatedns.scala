@@ -1,0 +1,606 @@
+package org.ukiba.ko_pulumi
+package azure
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object privatedns:
+  /** Enables you to manage DNS AAAA Records within Azure Private DNS. */
+  inline def AAAARecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.AAAARecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.AAAARecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.AAAARecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS A Records within Azure Private DNS. */
+  inline def ARecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ARecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ARecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.ARecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS CNAME Records within Azure Private DNS. */
+  inline def CnameRecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.CnameRecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.CnameRecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.CnameRecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a Private Link Service.
+   * 
+   * &gt; **Note:** Private Link is now in [GA](https://docs.microsoft.com/en-gb/azure/private-link/).
+   */
+  inline def LinkService(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.LinkServiceArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.LinkServiceArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.LinkService(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS MX Records within Azure Private DNS. */
+  inline def MxRecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.MxRecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.MxRecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.MxRecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS PTR Records within Azure Private DNS. */
+  inline def PTRRecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.PTRRecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.PTRRecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.PTRRecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object PrivatednsFunctions:
+    /**
+     * Use this data source to access information about an existing Private DNS AAAA Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getAAAARecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetAAAARecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetAAAARecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetAAAARecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getAAAARecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS AAAA Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getAAAARecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetAAAARecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetAAAARecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetAAAARecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getAAAARecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS A Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getARecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetARecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetARecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetARecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getARecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS A Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getARecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetARecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetARecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetARecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getARecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS CNAME Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getCnameRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetCnameRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetCnameRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetCnameRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getCnameRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS CNAME Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getCnameRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetCnameRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetCnameRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetCnameRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getCnameRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to access information about an existing Private DNS Zone. */
+    inline def getDnsZone(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetDnsZoneArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetDnsZoneResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetDnsZoneArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getDnsZone(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Private DNS Zone. */
+    inline def getDnsZonePlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetDnsZonePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetDnsZoneResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetDnsZonePlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getDnsZonePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS MX Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getMxRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetMxRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetMxRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetMxRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getMxRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS MX Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getMxRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetMxRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetMxRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetMxRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getMxRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS PTR Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getPtrRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetPtrRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetPtrRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetPtrRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getPtrRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS PTR Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getPtrRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetPtrRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetPtrRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetPtrRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getPtrRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver. */
+    inline def getResolver(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolver(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver. */
+    inline def getResolverPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver Dns Forwarding Ruleset. */
+    inline def getResolverDnsForwardingRuleset(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverDnsForwardingRulesetArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverDnsForwardingRulesetResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverDnsForwardingRulesetArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverDnsForwardingRuleset(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver Dns Forwarding Ruleset. */
+    inline def getResolverDnsForwardingRulesetPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverDnsForwardingRulesetPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverDnsForwardingRulesetResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverDnsForwardingRulesetPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverDnsForwardingRulesetPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver Forwarding Rule. */
+    inline def getResolverForwardingRule(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverForwardingRuleArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverForwardingRuleResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverForwardingRuleArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverForwardingRule(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver Forwarding Rule. */
+    inline def getResolverForwardingRulePlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverForwardingRulePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverForwardingRuleResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverForwardingRulePlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverForwardingRulePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver Inbound Endpoint. */
+    inline def getResolverInboundEndpoint(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverInboundEndpointArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverInboundEndpointResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverInboundEndpointArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverInboundEndpoint(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver Inbound Endpoint. */
+    inline def getResolverInboundEndpointPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverInboundEndpointPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverInboundEndpointResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverInboundEndpointPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverInboundEndpointPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver Outbound Endpoint. */
+    inline def getResolverOutboundEndpoint(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverOutboundEndpointArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverOutboundEndpointResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverOutboundEndpointArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverOutboundEndpoint(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver Outbound Endpoint. */
+    inline def getResolverOutboundEndpointPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverOutboundEndpointPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverOutboundEndpointResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverOutboundEndpointPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverOutboundEndpointPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Gets information about an existing Private DNS Resolver Virtual Network Link. */
+    inline def getResolverVirtualNetworkLink(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverVirtualNetworkLinkArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetResolverVirtualNetworkLinkResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverVirtualNetworkLinkArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverVirtualNetworkLink(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Gets information about an existing Private DNS Resolver Virtual Network Link. */
+    inline def getResolverVirtualNetworkLinkPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetResolverVirtualNetworkLinkPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetResolverVirtualNetworkLinkResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetResolverVirtualNetworkLinkPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getResolverVirtualNetworkLinkPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS SOA Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getSoaRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetSoaRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetSoaRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetSoaRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getSoaRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS SOA Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getSoaRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetSoaRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetSoaRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetSoaRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getSoaRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS SRV Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getSrvRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetSrvRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetSrvRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetSrvRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getSrvRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS SRV Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getSrvRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetSrvRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetSrvRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetSrvRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getSrvRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS TXT Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getTxtRecord(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetTxtRecordArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetTxtRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetTxtRecordArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getTxtRecord(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Use this data source to access information about an existing Private DNS TXT Record within Azure DNS.
+     * 
+     * &gt; **Note:** [The Azure DNS API has a throttle limit of 500 read (GET) operations per 5 minutes](https://docs.microsoft.com/azure/azure-resource-manager/management/request-limits-and-throttling#network-throttling) - whilst the default read timeouts will work for most cases - in larger configurations you may need to set a larger read timeout then the default 5min. Although, we&#39;d generally recommend that you split the resources out into smaller Terraform configurations to avoid the problem entirely.
+     */
+    inline def getTxtRecordPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetTxtRecordPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetTxtRecordResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetTxtRecordPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getTxtRecordPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to access information about an existing Private DNS zone Virtual Network Link. These Links enable DNS resolution and registration inside Azure Virtual Networks using Azure Private DNS. */
+    inline def getZoneVirtualNetworkLink(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetZoneVirtualNetworkLinkArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.azure.privatedns.outputs.GetZoneVirtualNetworkLinkResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetZoneVirtualNetworkLinkArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getZoneVirtualNetworkLink(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to access information about an existing Private DNS zone Virtual Network Link. These Links enable DNS resolution and registration inside Azure Virtual Networks using Azure Private DNS. */
+    inline def getZoneVirtualNetworkLinkPlain(args: Endofunction[com.pulumi.azure.privatedns.inputs.GetZoneVirtualNetworkLinkPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.azure.privatedns.outputs.GetZoneVirtualNetworkLinkResult] =
+      val argsBuilder = com.pulumi.azure.privatedns.inputs.GetZoneVirtualNetworkLinkPlainArgs.builder
+      com.pulumi.azure.privatedns.PrivatednsFunctions.getZoneVirtualNetworkLinkPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /** Manages a Private DNS Resolver. */
+  inline def Resolver(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.Resolver(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Private DNS Resolver Dns Forwarding Ruleset. */
+  inline def ResolverDnsForwardingRuleset(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverDnsForwardingRulesetArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverDnsForwardingRulesetArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.ResolverDnsForwardingRuleset(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Private DNS Resolver Forwarding Rule. */
+  inline def ResolverForwardingRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverForwardingRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverForwardingRuleArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.privatedns.ResolverForwardingRule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Private DNS Resolver Inbound Endpoint. */
+  inline def ResolverInboundEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverInboundEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverInboundEndpointArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.ResolverInboundEndpoint(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Private DNS Resolver Outbound Endpoint. */
+  inline def ResolverOutboundEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverOutboundEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverOutboundEndpointArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.ResolverOutboundEndpoint(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages a Private DNS Resolver Virtual Network Link. */
+  inline def ResolverVirtualNetworkLink(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ResolverVirtualNetworkLinkArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ResolverVirtualNetworkLinkArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.azure.privatedns.ResolverVirtualNetworkLink(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS SRV Records within Azure Private DNS. */
+  inline def SRVRecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.SRVRecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.SRVRecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.SRVRecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage DNS TXT Records within Azure Private DNS. */
+  inline def TxtRecord(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.TxtRecordArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.TxtRecordArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.TxtRecord(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage Private DNS zones within Azure DNS. These zones are hosted on Azure&#39;s name servers. */
+  inline def Zone(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ZoneArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ZoneArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.Zone(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Enables you to manage Private DNS zone Virtual Network Links. These Links enable DNS resolution and registration inside Azure Virtual Networks using Azure Private DNS. */
+  inline def ZoneVirtualNetworkLink(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.azure.privatedns.ZoneVirtualNetworkLinkArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.azure.privatedns.ZoneVirtualNetworkLinkArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.azure.privatedns.ZoneVirtualNetworkLink(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

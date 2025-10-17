@@ -1,0 +1,1519 @@
+package org.ukiba.ko_pulumi
+package gcp
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object artifactregistry:
+  object ArtifactregistryFunctions:
+    /**
+     * This data source fetches information from a provided Artifact Registry repository, including the fully qualified name and URI for an image, based on a the latest version of image name and optional digest or tag.
+     * 
+     * &gt; **Note**
+     * Requires one of the following OAuth scopes: `https://www.googleapis.com/auth/cloud-platform` or `https://www.googleapis.com/auth/cloud-platform.read-only`.
+     */
+    inline def getDockerImage(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetDockerImageArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetDockerImageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetDockerImageArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getDockerImage(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * This data source fetches information from a provided Artifact Registry repository, including the fully qualified name and URI for an image, based on a the latest version of image name and optional digest or tag.
+     * 
+     * &gt; **Note**
+     * Requires one of the following OAuth scopes: `https://www.googleapis.com/auth/cloud-platform` or `https://www.googleapis.com/auth/cloud-platform.read-only`.
+     */
+    inline def getDockerImagePlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetDockerImagePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetDockerImageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetDockerImagePlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getDockerImagePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry Docker images.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/docker)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.dockerImages/list).
+     */
+    inline def getDockerImages(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetDockerImagesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetDockerImagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetDockerImagesArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getDockerImages(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry Docker images.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/docker)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.dockerImages/list).
+     */
+    inline def getDockerImagesPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetDockerImagesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetDockerImagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetDockerImagesPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getDockerImagesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Downloads a single file from a Google Artifact Registry repository to a local
+     * path and exposes its metadata and content hashes. Applies to file-based
+     * Artifact Registry formats (Generic, Maven, npm, Python, Apt, Yum, Go). For
+     * Docker/OCI images, use
+     * `gcp.artifactregistry.getDockerImage`.
+     * 
+     * &gt; **Note:** This data source downloads the file on every Terraform read
+     * (i.e. every `plan` and `apply`). For large files this can add significant
+     * time to each run. Use `overwrite = false` to skip the download when the
+     * local file already matches the remote \u2014 see the `overwrite` argument below.
+     * 
+     * To get more information about Artifact Registry files, see:
+     * 
+     * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.files)
+     */
+    inline def getFile(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetFileArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetFileResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetFileArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getFile(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Downloads a single file from a Google Artifact Registry repository to a local
+     * path and exposes its metadata and content hashes. Applies to file-based
+     * Artifact Registry formats (Generic, Maven, npm, Python, Apt, Yum, Go). For
+     * Docker/OCI images, use
+     * `gcp.artifactregistry.getDockerImage`.
+     * 
+     * &gt; **Note:** This data source downloads the file on every Terraform read
+     * (i.e. every `plan` and `apply`). For large files this can add significant
+     * time to each run. Use `overwrite = false` to skip the download when the
+     * local file already matches the remote \u2014 see the `overwrite` argument below.
+     * 
+     * To get more information about Artifact Registry files, see:
+     * 
+     * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.files)
+     */
+    inline def getFilePlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetFilePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetFileResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetFilePlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getFilePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get Artifact Registry locations available for a project.
+     * 
+     * To get more information about Artifact Registry, see:
+     * 
+     * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations/list)
+     * * How-to Guides
+     *     * [Official Documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     */
+    inline def getLocations(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetLocationsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetLocationsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetLocationsArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getLocations(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get Artifact Registry locations available for a project.
+     * 
+     * To get more information about Artifact Registry, see:
+     * 
+     * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations/list)
+     * * How-to Guides
+     *     * [Official Documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     */
+    inline def getLocationsPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetLocationsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetLocationsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetLocationsPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getLocationsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the artifact and optional version. */
+    inline def getMavenArtifact(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetMavenArtifactResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getMavenArtifact(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the artifact and optional version. */
+    inline def getMavenArtifactPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetMavenArtifactResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getMavenArtifactPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry Maven artifacts.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/java)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.mavenArtifacts/list).
+     */
+    inline def getMavenArtifacts(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetMavenArtifactsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactsArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getMavenArtifacts(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry Maven artifacts.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/java)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.mavenArtifacts/list).
+     */
+    inline def getMavenArtifactsPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetMavenArtifactsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetMavenArtifactsPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getMavenArtifactsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version. */
+    inline def getNpmPackage(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetNpmPackageArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetNpmPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetNpmPackageArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getNpmPackage(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version. */
+    inline def getNpmPackagePlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetNpmPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagePlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getNpmPackagePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry Npm packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/nodejs)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.npmPackages/list).
+     */
+    inline def getNpmPackages(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetNpmPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagesArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getNpmPackages(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry Npm packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/nodejs)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.npmPackages/list).
+     */
+    inline def getNpmPackagesPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetNpmPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetNpmPackagesPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getNpmPackagesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information of a package from a provided Artifact Registry repository. */
+    inline def getPackage(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPackageArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPackageArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPackage(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information of a package from a provided Artifact Registry repository. */
+    inline def getPackagePlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPackagePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPackagePlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPackagePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages/list).
+     */
+    inline def getPackages(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPackagesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPackagesArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPackages(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages/list).
+     */
+    inline def getPackagesPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPackagesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPackagesPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPackagesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version. */
+    inline def getPythonPackage(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPythonPackageArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetPythonPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPythonPackageArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPythonPackage(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version. */
+    inline def getPythonPackagePlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetPythonPackageResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagePlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPythonPackagePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry Python packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/python)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.pythonPackages/list).
+     */
+    inline def getPythonPackages(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetPythonPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagesArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPythonPackages(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry Python packages.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/python)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.pythonPackages/list).
+     */
+    inline def getPythonPackagesPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetPythonPackagesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetPythonPackagesPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getPythonPackagesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry repositories.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories/list).
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions;
+     * import com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ArtifactregistryFunctions.getRepositories(GetRepositoriesArgs.builder()
+     *             .location("us-central1")
+     *             .project("my-project")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     */
+    inline def getRepositories(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetRepositoriesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepositories(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry repositories.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories/list).
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions;
+     * import com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ArtifactregistryFunctions.getRepositories(GetRepositoriesArgs.builder()
+     *             .location("us-central1")
+     *             .project("my-project")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     */
+    inline def getRepositoriesPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetRepositoriesResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoriesPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepositoriesPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about a Google Artifact Registry Repository. For more information see
+     * the [official documentation](https://cloud.google.com/artifact-registry/docs/)
+     * and [API](https://cloud.google.com/artifact-registry/docs/apis).
+     */
+    inline def getRepository(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoryArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetRepositoryResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoryArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepository(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about a Google Artifact Registry Repository. For more information see
+     * the [official documentation](https://cloud.google.com/artifact-registry/docs/)
+     * and [API](https://cloud.google.com/artifact-registry/docs/apis).
+     */
+    inline def getRepositoryPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoryPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetRepositoryResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoryPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepositoryPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Retrieves the current IAM policy data for repository */
+    inline def getRepositoryIamPolicy(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoryIamPolicyArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetRepositoryIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoryIamPolicyArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepositoryIamPolicy(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Retrieves the current IAM policy data for repository */
+    inline def getRepositoryIamPolicyPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetRepositoryIamPolicyPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetRepositoryIamPolicyResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetRepositoryIamPolicyPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getRepositoryIamPolicyPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information of a tag from a provided Artifact Registry repository. */
+    inline def getTag(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetTagArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetTagResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetTagArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getTag(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information of a tag from a provided Artifact Registry repository. */
+    inline def getTagPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetTagPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetTagResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetTagPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getTagPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry tags.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages.tags/list).
+     */
+    inline def getTags(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetTagsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetTagsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetTagsArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getTags(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry tags.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages.tags/list).
+     */
+    inline def getTagsPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetTagsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetTagsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetTagsPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getTagsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** This data source fetches information of a version from a provided Artifact Registry repository. */
+    inline def getVersion(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetVersionArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetVersionResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetVersionArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getVersion(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** This data source fetches information of a version from a provided Artifact Registry repository. */
+    inline def getVersionPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetVersionPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetVersionResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetVersionPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getVersionPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Get information about Artifact Registry versions.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages.versions/list).
+     */
+    inline def getVersions(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetVersionsArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.gcp.artifactregistry.outputs.GetVersionsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetVersionsArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getVersions(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Get information about Artifact Registry versions.
+     * See [the official documentation](https://cloud.google.com/artifact-registry/docs/overview)
+     * and [API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages.versions/list).
+     */
+    inline def getVersionsPlain(args: Endofunction[com.pulumi.gcp.artifactregistry.inputs.GetVersionsPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.gcp.artifactregistry.outputs.GetVersionsResult] =
+      val argsBuilder = com.pulumi.gcp.artifactregistry.inputs.GetVersionsPlainArgs.builder
+      com.pulumi.gcp.artifactregistry.ArtifactregistryFunctions.getVersionsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /**
+   * The Artifact Registry project config, used to configure platform logs that
+   * apply to a project.
+   * 
+   * To get more information about ProjectConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations/getProjectConfig)
+   * * How-to Guides
+   *     * [Access and use platform logs](https://cloud.google.com/artifact-registry/docs/platform-logs)
+   * 
+   * &gt; **Note:** A project config is automatically created for a given location. Creating a
+   * resource of this type will acquire and update the resource that already
+   * exists at the location. Deleting this resource will remove the config from
+   * your Terraform state but leave the resource as is.
+   */
+  inline def ProjectConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.ProjectConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.ProjectConfigArgs.builder
+    com.pulumi.gcp.artifactregistry.ProjectConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A repository for storing artifacts
+   * 
+   * To get more information about Repository, see:
+   * 
+   * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories)
+   * * How-to Guides
+   *     * [Official Documentation](https://cloud.google.com/artifact-registry/docs/overview)
+   */
+  inline def Repository(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.RepositoryArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.RepositoryArgs.builder
+    com.pulumi.gcp.artifactregistry.Repository(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## This resource supports User Project Overrides.
+   * 
+   * -
+   * 
+   * # IAM policy for Artifact Registry Repository
+   * 
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * * {{project}}/{{location}}/{{repository}}
+   * * {{location}}/{{repository}}
+   * * {{repository}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Artifact Registry repository IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_member.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_binding.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:artifactregistry/repositoryIamBinding:RepositoryIamBinding editor projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def RepositoryIamBinding(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs.builder
+    com.pulumi.gcp.artifactregistry.RepositoryIamBinding(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## This resource supports User Project Overrides.
+   * 
+   * -
+   * 
+   * # IAM policy for Artifact Registry Repository
+   * 
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * * {{project}}/{{location}}/{{repository}}
+   * * {{location}}/{{repository}}
+   * * {{repository}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Artifact Registry repository IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_member.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_binding.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:artifactregistry/repositoryIamMember:RepositoryIamMember editor projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def RepositoryIamMember(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs.builder
+    com.pulumi.gcp.artifactregistry.RepositoryIamMember(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## This resource supports User Project Overrides.
+   * 
+   * -
+   * 
+   * # IAM policy for Artifact Registry Repository
+   * 
+   * Three different resources help you manage your IAM policy for Artifact Registry Repository. Each of these resources serves a different use case:
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Authoritative. Sets the IAM policy for the repository and replaces any existing policy already attached.
+   * * `gcp.artifactregistry.RepositoryIamBinding`: Authoritative for a given role. Updates the IAM policy to grant a role to a list of members. Other roles within the IAM policy for the repository are preserved. Members added outside of Terraform for the same role will be detected as drift and removed on the next `pulumi up`.
+   * * `gcp.artifactregistry.RepositoryIamMember`: Non-authoritative. Updates the IAM policy to grant a role to a new member. Other members for the role for the repository are preserved. Members added outside of Terraform will **not** be detected as drift.
+   * 
+   * A data source can be used to retrieve policy data in advent you do not need creation
+   * 
+   * * `gcp.artifactregistry.RepositoryIamPolicy`: Retrieves the IAM policy for the repository
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamPolicy` **cannot** be used in conjunction with `gcp.artifactregistry.RepositoryIamBinding` and `gcp.artifactregistry.RepositoryIamMember` or they will fight over what your policy should be.
+   * 
+   * &gt; **Note:** `gcp.artifactregistry.RepositoryIamBinding` resources **can be** used in conjunction with `gcp.artifactregistry.RepositoryIamMember` resources **only if** they do not grant privilege to the same role.
+   * 
+   * ## gcp.artifactregistry.RepositoryIamPolicy
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.organizations.OrganizationsFunctions;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyArgs;
+   * import com.pulumi.gcp.organizations.inputs.GetIAMPolicyBindingArgs;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicy;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         final var admin = OrganizationsFunctions.getIAMPolicy(GetIAMPolicyArgs.builder()
+   *             .bindings(GetIAMPolicyBindingArgs.builder()
+   *                 .role("roles/artifactregistry.reader")
+   *                 .members("user:jane}{@literal @}{@code example.com")
+   *                 .build())
+   *             .build());
+   * 
+   *         var policy = new RepositoryIamPolicy("policy", RepositoryIamPolicyArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .policyData(admin.policyData())
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamBinding
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBinding;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamBindingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var binding = new RepositoryIamBinding("binding", RepositoryIamBindingArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .members("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## gcp.artifactregistry.RepositoryIamMember
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMember;
+   * import com.pulumi.gcp.artifactregistry.RepositoryIamMemberArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App }{{@code
+   *     public static void main(String[] args) }{{@code
+   *         Pulumi.run(App::stack);
+   *     }}{@code
+   * 
+   *     public static void stack(Context ctx) }{{@code
+   *         var member = new RepositoryIamMember("member", RepositoryIamMemberArgs.builder()
+   *             .project(my_repo.get("project"))
+   *             .location(my_repo.get("location"))
+   *             .repository(my_repo.get("name"))
+   *             .role("roles/artifactregistry.reader")
+   *             .member("user:jane}{@literal @}{@code example.com")
+   *             .build());
+   * 
+   *     }}{@code
+   * }}{@code
+   * }
+   * </pre>
+   * 
+   * ## Import
+   * 
+   * For all import syntaxes, the &#34;resource in question&#34; can take any of the following forms:
+   * 
+   * * projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * * {{project}}/{{location}}/{{repository}}
+   * * {{location}}/{{repository}}
+   * * {{repository}}
+   * 
+   * Any variables not passed in the import command will be taken from the provider configuration.
+   * 
+   * Artifact Registry repository IAM resources can be imported using the resource identifiers, role, and member.
+   * 
+   * IAM member imports use space-delimited identifiers: the resource in question, the role, and the member identity, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_member.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader user:jane{@literal @}example.com&#34;
+   * ```
+   * 
+   * IAM binding imports use space-delimited identifiers: the resource in question and the role, e.g.
+   * ```sh
+   * \$ terraform import google_artifact_registry_repository_iam_binding.editor &#34;projects/{{project}}/locations/{{location}}/repositories/{{repository}} roles/artifactregistry.reader&#34;
+   * ```
+   * 
+   * IAM policy imports use the identifier of the resource in question, e.g.
+   * ```sh
+   * \$ pulumi import gcp:artifactregistry/repositoryIamPolicy:RepositoryIamPolicy editor projects/{{project}}/locations/{{location}}/repositories/{{repository}}
+   * ```
+   * 
+   * &gt; **Custom Roles** If you&#39;re importing a IAM resource with a custom role, make sure to use the
+   *  full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
+   */
+  inline def RepositoryIamPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.RepositoryIamPolicyArgs.builder
+    com.pulumi.gcp.artifactregistry.RepositoryIamPolicy(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * A rule defines the deny or allow action of the operation it applies to and the conditions required for the rule to apply. You can set one rule for an entire repository and one rule for each package within.
+   * 
+   * To get more information about Rule, see:
+   * 
+   * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.rules)
+   * * How-to Guides
+   *     * [Official Documentation](https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/rules)
+   */
+  inline def Rule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.RuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.RuleArgs.builder
+    com.pulumi.gcp.artifactregistry.Rule(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * The Artifact Registry VPC SC config that applies to a Project.
+   * 
+   * &gt; **Warning:** This resource is in beta, and should be used with the terraform-provider-google-beta provider.
+   * See Provider Versions for more details on beta resources.
+   * 
+   * To get more information about VPCSCConfig, see:
+   * 
+   * * [API documentation](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/VPCSCConfig)
+   * 
+   * &gt; **Note:** VPC SC configs are automatically created for a given location. Creating a
+   * resource of this type will acquire and update the resource that already
+   * exists at the location. Deleting this resource will remove the config from
+   * your Terraform state but leave the resource as is.
+   */
+  inline def VpcscConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.gcp.artifactregistry.VpcscConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.gcp.artifactregistry.VpcscConfigArgs.builder
+    com.pulumi.gcp.artifactregistry.VpcscConfig(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

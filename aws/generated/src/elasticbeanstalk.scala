@@ -1,0 +1,151 @@
+package org.ukiba.ko_pulumi
+package aws
+
+import com.pulumi.deployment.InvokeOptions
+import com.pulumi.deployment.InvokeOutputOptions
+import com.pulumi.resources.CustomResourceOptions
+
+object elasticbeanstalk:
+  /**
+   * Provides an Elastic Beanstalk Application Resource. Elastic Beanstalk allows
+   * you to deploy and manage applications in the AWS cloud without worrying about
+   * the infrastructure that runs those applications.
+   * 
+   * This resource creates an application that has one configuration template named
+   * `default`, and no application versions
+   */
+  inline def Application(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.elasticbeanstalk.ApplicationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.elasticbeanstalk.ApplicationArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.elasticbeanstalk.Application(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Provides an Elastic Beanstalk Application Version Resource. Elastic Beanstalk allows
+   * you to deploy and manage applications in the AWS cloud without worrying about
+   * the infrastructure that runs those applications.
+   * 
+   * This resource creates a Beanstalk Application Version that can be deployed to a Beanstalk
+   * Environment.
+   * 
+   * &gt; **NOTE on Application Version Resource:**  When using the Application Version resource with multiple
+   * Elastic Beanstalk Environments it is possible that an error may be returned
+   * when attempting to delete an Application Version while it is still in use by a different environment.
+   * To work around this you can either create each environment in a separate AWS account or create your `aws.elasticbeanstalk.ApplicationVersion` resources with a unique names in your Elastic Beanstalk Application. For example &amp;lt;revision&amp;gt;-&amp;lt;environment&amp;gt;.
+   */
+  inline def ApplicationVersion(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.elasticbeanstalk.ApplicationVersionArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.elasticbeanstalk.ApplicationVersionArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.elasticbeanstalk.ApplicationVersion(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Provides an Elastic Beanstalk Configuration Template, which are associated with
+   * a specific application and are used to deploy different versions of the
+   * application with the same configuration settings.
+   */
+  inline def ConfigurationTemplate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.elasticbeanstalk.ConfigurationTemplateArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.elasticbeanstalk.ConfigurationTemplateArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    com.pulumi.aws.elasticbeanstalk.ConfigurationTemplate(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  object ElasticbeanstalkFunctions:
+    /** Retrieve information about an Elastic Beanstalk Application. */
+    inline def getApplication(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetApplicationArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.elasticbeanstalk.outputs.GetApplicationResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetApplicationArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getApplication(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Retrieve information about an Elastic Beanstalk Application. */
+    inline def getApplicationPlain(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetApplicationPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.elasticbeanstalk.outputs.GetApplicationResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetApplicationPlainArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getApplicationPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to get the ID of an [elastic beanstalk hosted zone](http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region). */
+    inline def getHostedZone(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetHostedZoneArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.elasticbeanstalk.outputs.GetHostedZoneResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetHostedZoneArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getHostedZone(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to get the ID of an [elastic beanstalk hosted zone](http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region). */
+    inline def getHostedZonePlain(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetHostedZonePlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.elasticbeanstalk.outputs.GetHostedZoneResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetHostedZonePlainArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getHostedZonePlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /** Use this data source to get the name of a elastic beanstalk solution stack. */
+    inline def getSolutionStack(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetSolutionStackArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.aws.elasticbeanstalk.outputs.GetSolutionStackResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetSolutionStackArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getSolutionStack(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /** Use this data source to get the name of a elastic beanstalk solution stack. */
+    inline def getSolutionStackPlain(args: Endofunction[com.pulumi.aws.elasticbeanstalk.inputs.GetSolutionStackPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.aws.elasticbeanstalk.outputs.GetSolutionStackResult] =
+      val argsBuilder = com.pulumi.aws.elasticbeanstalk.inputs.GetSolutionStackPlainArgs.builder
+      com.pulumi.aws.elasticbeanstalk.ElasticbeanstalkFunctions.getSolutionStackPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+  /**
+   * Provides an Elastic Beanstalk Environment Resource. Elastic Beanstalk allows
+   * you to deploy and manage applications in the AWS cloud without worrying about
+   * the infrastructure that runs those applications.
+   * 
+   * Environments are often things such as `development`, `integration`, or
+   * `production`.
+   */
+  inline def Environment(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.elasticbeanstalk.EnvironmentArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.elasticbeanstalk.EnvironmentArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.elasticbeanstalk.Environment(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
