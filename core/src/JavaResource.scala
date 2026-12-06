@@ -53,7 +53,9 @@ object JavaResource:
     /*
       Include the following in build.mill
 
-          // "/resources.index" is generated since protectionDomain.getCodeSource returns null in mill, unlike sbt.
+          // "/resources.index" is generated since mill keeps resources in their own classpath directory,
+          // apart from the classes directory that protectionDomain.getCodeSource points to
+          // (sbt copies resources into it, so listing that directory finds them).
           // https://mill-build.org/mill/scalalib/module-config.html says
           // "classpath resources are useful when you want to fetch individual files" ...
           // "But they do not allow you to list folders or perform other filesystem operations"
