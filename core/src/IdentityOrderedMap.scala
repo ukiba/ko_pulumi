@@ -183,6 +183,14 @@ final class IdentityOrderedMap[K <: AnyRef, +V] private (  // the constructor is
     entries.map((k, v) => s"$k -> $v").mkString("IdentityOrderedMap(", ", ", ")")
 
 object IdentityOrderedMap:
+  /**
+   * Permits `==` and `!=` under `-language:strictEquality` when the values can be compared,
+   * as `CanEqual.canEqualMap` does for `Map`.
+   * The keys need no `CanEqual` since they are compared by reference.
+   */
+  given canEqual: [K1 <: AnyRef, V1, K2 <: AnyRef, V2] => CanEqual[V1, V2]
+      => CanEqual[IdentityOrderedMap[K1, V1], IdentityOrderedMap[K2, V2]] = CanEqual.derived
+
   def from[K <: AnyRef, V](entries: IterableOnce[(K, V)]): IdentityOrderedMap[K, V] =
     entries.iterator.foldLeft(empty[K, V]):
       case (map, (k, v)) => map.updated(k, v)
