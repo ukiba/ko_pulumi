@@ -11,20 +11,7 @@ Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java)
     1. Pulumi Java types are used as is, so existing pulumi-java docs and examples carry over.
 
 
-## Runtime environment
-
-1. Pulumi 3.279.0 or later
-
-    1. The recommended installation
-
-        1. Mac: `brew install pulumi/tap/pulumi`
-        1. Windows: `winget install --exact --id Pulumi.Pulumi`
-
-    1. To upgrade already installed version
-
-        1. Mac: `brew upgrade pulumi`
-        1. Windows: `winget upgrade --exact --id Pulumi.Pulumi`
-
+# Usage
 
 ## Example
 
@@ -83,23 +70,64 @@ pulumi-java and besom.
     1. besom evaluates lazily and does not have this problem.
 
 
-## Build
+## Prerequisites
 
-### Build environment
+1. Pulumi (last tested with 3.279.0)
+
+    1. The recommended installation
+
+        1. Mac: `brew install pulumi/tap/pulumi`
+        1. Windows: `winget install --exact --id Pulumi.Pulumi`
+
+    1. To upgrade
+
+        1. Mac: `brew upgrade pulumi`
+        1. Windows: `winget upgrade --exact --id Pulumi.Pulumi`
+
+1. Scala 3.10 or later
+
+1. A [personal access token (classic)](https://github.com/settings/tokens) with `read:packages`
+    1. GitHub Packages requires one to download even public packages
+
+## mill 1.x
+
+```scala
+def repositories = Seq("https://maven.pkg.github.com/ukiba/ko_pulumi")
+def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.55.0.1")
+```
+
+with the token in coursier's credentials file
+(`~/Library/Application Support/Coursier/credentials.properties` on macOS,
+`~/.config/coursier/credentials.properties` on Linux)
+
+```properties
+github.host=maven.pkg.github.com
+github.username=<GitHub user>
+github.password=<token>
+```
+
+## sbt 2.x/1.x
+
+```scala
+resolvers += "GitHub Package Registry" at "https://maven.pkg.github.com/ukiba/ko_pulumi"
+credentials += Credentials("GitHub Package Registry", "maven.pkg.github.com",
+    "<GitHub user>", sys.env("GITHUB_TOKEN"))
+libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.55.0.1"
+```
+
+
+# Build
+
+## Build environment
 
 1. Recent Linux / macOS / Windows
     1. On Windows, upgrade PowerShell to version 7 or newer, as [mill](https://mill-build.org/) recommends.
 
-1. [mill](https://mill-build.org/) bootstrap scripts, which download mill and Java, have been committed
-
-### Generate the Scala wrappers
+## Generate the Scala wrappers
 
     ./mill _.generate
     ./mill _.compile
 
-
-## Development
-
-### Show the available dependency updates
+## Show the available dependency updates
 
     ./mill mill.scalalib.Dependency/showUpdates
