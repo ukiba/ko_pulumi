@@ -1,6 +1,12 @@
 //| mill-version: 1.4.1
-//| mill-jvm-version: temurin:25  # latest in the range in coursier/jvm-index pinned by mill
+//| mill-jvm-version: temurin:25  # latest in the range in coursier/jvm-index
+//| mill-jvm-index-version: github  # https://github.com/coursier/jvm-index
 /*
+    1. The JVM index on GitHub replaces the Maven Central release of the index that mill pins,
+       which lags behind JDK releases.
+        1. mill records the JDK it picked in out/mill-daemon/cache/java-home, which `./mill clean` keeps.
+           To pick up a newer JDK release, run `./mill shutdown`, then delete that file.
+
     1. The bootstrap scripts, which download mill and Java, have been committed
 
            curl -Lf https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/1.4.1/mill-dist-1.4.1-mill.sh -o mill

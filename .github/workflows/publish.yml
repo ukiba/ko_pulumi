@@ -43,11 +43,23 @@ jobs:
       # (https://central.sonatype.org/faq/429-shared-egress/), so the downloads are cached.
       # 1. The key leaves out the `val pulumi…Version` lines, and the cache leaves out the com/pulumi jars they select,
       #    so one cache entry serves every provider update. The aws jar alone is 59 MB.
+      # 1. The key includes the newest JDK release that `mill-jvm-version` selects from the GitHub JVM index,
+      #    so a new release starts a new cache entry instead of being downloaded by every run.
       # 1. The cache keeps the JDK archive besides the unpacked JDK: coursier downloads the archive again without it.
       # 1. GitHub removes a cache entry that no run has restored for 7 days.
       - name: Compute the cache key
         id: cache-key
-        run: echo "hash=$(grep -v '^val pulumi' build.mill | cat - mill | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+        run: |
+          jvm=$(sed -n 's/^\/\/| mill-jvm-version: *\([^ ]*\).*/\1/p' build.mill)  # e.g. temurin:25
+          # ubuntu-latest runs on x64; the index prefixes versions with "1.", e.g. 1.25.0.5.1
+          jdk=$(curl -fsSL https://github.com/coursier/jvm-index/raw/master/index.json |
+              jq -r --arg vendor "jdk@${jvm%%:*}" --arg prefix "1.${jvm#*:}." \
+                  '.linux.amd64[$vendor] | keys[] | select(startswith($prefix))' | sort -V | tail -1)
+          if [ -z "$jdk" ]; then
+            echo "::error::No $jvm release found in the GitHub JVM index for linux amd64."
+            exit 1
+          fi
+          echo "hash=$(grep -v '^val pulumi' build.mill | cat - mill | sha256sum | cut -c1-16)-$jdk" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v6
         with:
           path: |
