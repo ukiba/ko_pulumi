@@ -7,7 +7,7 @@
         1. mill records the JDK it picked in out/mill-daemon/cache/java-home, which `./mill clean` keeps.
            To pick up a newer JDK release, run `./mill shutdown`, then delete that file.
 
-    1. The bootstrap scripts, which download mill and Java, have been committed
+    1. The bootstrap scripts, which download mill, which download JDK, have been committed
 
            curl -Lf https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/1.4.1/mill-dist-1.4.1-mill.sh -o mill
            chmod +x mill

@@ -1,6 +1,6 @@
 # Comparisons with alternatives
 
-The same program is written three ways below: it fans out SNS topic messages to an SQS worker queue.
+The same program is written three ways below: it subscribes an SQS worker queue to an SNS topic.
 Every resource is protected, and each resource's logical name is also used as its physical name and `Name` tag.
 
 ## pulumi-java
