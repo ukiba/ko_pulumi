@@ -18,8 +18,10 @@ Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java)
 Subscribe an SQS worker queue to an SNS topic
 
 ```scala
-import org.ukiba.ko_pulumi.aws.syntax.all.*
+import org.ukiba.ko_pulumi.*, syntax.all.{*, given}, aws.syntax.all.*
 import org.ukiba.ko_pulumi.aws.{sns, sqs}
+
+import scala.language.implicitConversions
 
 // propagate the logical name (e.g. `order-events`) to physical name and Name tag,
 // when the builder has `name` and `tags` setter methods.  Also protects resources by default.
