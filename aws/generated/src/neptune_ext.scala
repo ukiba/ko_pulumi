@@ -4,7 +4,7 @@ package aws
 object neptune_ext:
   extension (builder: com.pulumi.aws.neptune.ClusterArgs.Builder)
     /**
-     * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * @return builder
      */
     inline def serverlessV2ScalingConfiguration(args: Endofunction[com.pulumi.aws.neptune.inputs.ClusterServerlessV2ScalingConfigurationArgs.Builder]):
@@ -14,7 +14,7 @@ object neptune_ext:
 
   extension (builder: com.pulumi.aws.neptune.ClusterParameterGroupArgs.Builder)
     /**
-     * @param parameters A list of neptune parameters to apply.
+     * @param parameters List of neptune parameters to apply. See `parameter` Block below.
      * @return builder
      */
     inline def parameters(args: Endofunction[com.pulumi.aws.neptune.inputs.ClusterParameterGroupParameterArgs.Builder]*):
@@ -24,7 +24,7 @@ object neptune_ext:
 
   extension (builder: com.pulumi.aws.neptune.ParameterGroupArgs.Builder)
     /**
-     * @param parameters A list of Neptune parameters to apply.
+     * @param parameters List of Neptune parameters to apply.
      * @return builder
      */
     inline def parameters(args: Endofunction[com.pulumi.aws.neptune.inputs.ParameterGroupParameterArgs.Builder]*):
@@ -34,7 +34,7 @@ object neptune_ext:
 
   extension (builder: com.pulumi.aws.neptune.inputs.ClusterParameterGroupState.Builder)
     /**
-     * @param parameters A list of neptune parameters to apply.
+     * @param parameters List of neptune parameters to apply. See `parameter` Block below.
      * @return builder
      */
     inline def parameters(args: Endofunction[com.pulumi.aws.neptune.inputs.ClusterParameterGroupParameterArgs.Builder]*):
@@ -44,7 +44,7 @@ object neptune_ext:
 
   extension (builder: com.pulumi.aws.neptune.inputs.ClusterState.Builder)
     /**
-     * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * @return builder
      */
     inline def serverlessV2ScalingConfiguration(args: Endofunction[com.pulumi.aws.neptune.inputs.ClusterServerlessV2ScalingConfigurationArgs.Builder]):
@@ -64,7 +64,7 @@ object neptune_ext:
 
   extension (builder: com.pulumi.aws.neptune.inputs.ParameterGroupState.Builder)
     /**
-     * @param parameters A list of Neptune parameters to apply.
+     * @param parameters List of Neptune parameters to apply.
      * @return builder
      */
     inline def parameters(args: Endofunction[com.pulumi.aws.neptune.inputs.ParameterGroupParameterArgs.Builder]*):

@@ -80,7 +80,7 @@ object opensearchingest_ext:
 
   extension (builder: com.pulumi.aws.opensearchingest.inputs.PipelineLogPublishingOptionsArgs.Builder)
     /**
-     * @param cloudwatchLogDestination The destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatchLogDestination` below.
+     * @param cloudwatchLogDestination Destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatchLogDestination` below.
      * @return builder
      */
     inline def cloudwatchLogDestination(args: Endofunction[com.pulumi.aws.opensearchingest.inputs.PipelineLogPublishingOptionsCloudwatchLogDestinationArgs.Builder]):

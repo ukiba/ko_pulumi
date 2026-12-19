@@ -141,6 +141,7 @@ export ko_pulumi.aws.ssmincidents.SsmincidentsFunctions
 export ko_pulumi.aws.ssoadmin.SsoadminFunctions
 export ko_pulumi.aws.storagegateway.StoragegatewayFunctions
 export ko_pulumi.aws.synthetics.SyntheticsFunctions
+export ko_pulumi.aws.timestreaminfluxdb.TimestreaminfluxdbFunctions
 export ko_pulumi.aws.timestreamwrite.TimestreamwriteFunctions
 export ko_pulumi.aws.transfer.TransferFunctions
 export ko_pulumi.aws.verifiedpermissions.VerifiedpermissionsFunctions
@@ -1395,16 +1396,25 @@ export ko_pulumi.aws.cloudwatch_ext.typeConverters
 export ko_pulumi.aws.cloudwatch_ext.upperCaseStrings
 export ko_pulumi.aws.cloudwatch_ext.wallClockWindow
 export ko_pulumi.aws.cloudwatch_ext.warmUpConfiguration
+export ko_pulumi.aws.cloudwatchomni_ext.condition
 export ko_pulumi.aws.cloudwatchomni_ext.encryptionConfiguration
+export ko_pulumi.aws.cloudwatchomni_ext.evaluation
 export ko_pulumi.aws.cloudwatchomni_ext.identityCenterConfiguration
 export ko_pulumi.aws.cloudwatchomni_ext.identityProviderConfiguration
+export ko_pulumi.aws.cloudwatchomni_ext.noData
+export ko_pulumi.aws.cloudwatchomni_ext.notificationRules
 export ko_pulumi.aws.cloudwatchomni_ext.principal
 export ko_pulumi.aws.cloudwatchomni_ext.principalAttributes
+export ko_pulumi.aws.cloudwatchomni_ext.query
 export ko_pulumi.aws.cloudwatchomni_ext.resources
 export ko_pulumi.aws.cloudwatchomni_ext.rowScopeGroups
 export ko_pulumi.aws.cloudwatchomni_ext.rowScopes
+export ko_pulumi.aws.cloudwatchomni_ext.rule
 export ko_pulumi.aws.cloudwatchomni_ext.scopedActions
+export ko_pulumi.aws.cloudwatchomni_ext.target
+export ko_pulumi.aws.cloudwatchomni_ext.telemetryRule
 export ko_pulumi.aws.cloudwatchomni_ext.timeouts
+export ko_pulumi.aws.cloudwatchomni_ext.trigger
 export ko_pulumi.aws.codeartifact_ext.externalConnections
 export ko_pulumi.aws.codeartifact_ext.upstreams
 export ko_pulumi.aws.codebuild_ext.artifacts
@@ -1602,6 +1612,13 @@ export ko_pulumi.aws.connect_ext.startTime
 export ko_pulumi.aws.connect_ext.statuses
 export ko_pulumi.aws.connect_ext.storageConfig
 export ko_pulumi.aws.connect_ext.userConfigs
+export ko_pulumi.aws.continuum_ext.authorization
+export ko_pulumi.aws.continuum_ext.github
+export ko_pulumi.aws.continuum_ext.gitlab
+export ko_pulumi.aws.continuum_ext.kubernetesClusterRole
+export ko_pulumi.aws.continuum_ext.providerConfiguration
+export ko_pulumi.aws.continuum_ext.s3
+export ko_pulumi.aws.continuum_ext.timeouts
 export ko_pulumi.aws.controltower_ext.driftStatuses
 export ko_pulumi.aws.controltower_ext.parameters
 export ko_pulumi.aws.controltower_ext.timeouts
@@ -1864,6 +1881,7 @@ export ko_pulumi.aws.ec2_ext.fleetInstanceSets
 export ko_pulumi.aws.ec2_ext.forwardPathComponents
 export ko_pulumi.aws.ec2_ext.hibernationOptions
 export ko_pulumi.aws.ec2_ext.iamInstanceProfile
+export ko_pulumi.aws.ec2_ext.igwFirewalls
 export ko_pulumi.aws.ec2_ext.imageCriterions
 export ko_pulumi.aws.ec2_ext.inboundHeaders
 export ko_pulumi.aws.ec2_ext.ingress
@@ -1891,6 +1909,7 @@ export ko_pulumi.aws.ec2_ext.monitoring
 export ko_pulumi.aws.ec2_ext.natGateway
 export ko_pulumi.aws.ec2_ext.natGateways
 export ko_pulumi.aws.ec2_ext.networkBandwidthGbps
+export ko_pulumi.aws.ec2_ext.networkFirewallAssociations
 export ko_pulumi.aws.ec2_ext.networkInterfaceCount
 export ko_pulumi.aws.ec2_ext.networkInterfaces
 export ko_pulumi.aws.ec2_ext.networkPerformanceOptions
@@ -2233,6 +2252,9 @@ export ko_pulumi.aws.emrserverless_ext.runtimeConfigurations
 export ko_pulumi.aws.emrserverless_ext.s3MonitoringConfiguration
 export ko_pulumi.aws.emrserverless_ext.schedulerConfiguration
 export ko_pulumi.aws.emrserverless_ext.workerConfiguration
+export ko_pulumi.aws.eventbridgev2_ext.encryptionConfiguration
+export ko_pulumi.aws.eventbridgev2_ext.storageConfiguration
+export ko_pulumi.aws.eventbridgev2_ext.timeouts
 export ko_pulumi.aws.evidently_ext.cloudwatchLogs
 export ko_pulumi.aws.evidently_ext.dataDelivery
 export ko_pulumi.aws.evidently_ext.evaluationRules
@@ -2321,6 +2343,7 @@ export ko_pulumi.aws.fsx_ext.metadataConfigurations
 export ko_pulumi.aws.fsx_ext.minimumRetention
 export ko_pulumi.aws.fsx_ext.nfs
 export ko_pulumi.aws.fsx_ext.nfsExports
+export ko_pulumi.aws.fsx_ext.ontapConfiguration
 export ko_pulumi.aws.fsx_ext.openzfsConfiguration
 export ko_pulumi.aws.fsx_ext.originSnapshot
 export ko_pulumi.aws.fsx_ext.posixUser
@@ -2336,8 +2359,10 @@ export ko_pulumi.aws.fsx_ext.smbs
 export ko_pulumi.aws.fsx_ext.snaplockConfiguration
 export ko_pulumi.aws.fsx_ext.tieringPolicy
 export ko_pulumi.aws.fsx_ext.timeouts
+export ko_pulumi.aws.fsx_ext.unixUser
 export ko_pulumi.aws.fsx_ext.userAndGroupQuotas
 export ko_pulumi.aws.fsx_ext.vpcConfiguration
+export ko_pulumi.aws.fsx_ext.windowsUser
 export ko_pulumi.aws.gamelift_ext.autoScalingPolicy
 export ko_pulumi.aws.gamelift_ext.certificateConfiguration
 export ko_pulumi.aws.gamelift_ext.ec2InboundPermissions
@@ -2801,6 +2826,7 @@ export ko_pulumi.aws.lakeformation_ext.table
 export ko_pulumi.aws.lakeformation_ext.tableData
 export ko_pulumi.aws.lakeformation_ext.tableWithColumns
 export ko_pulumi.aws.lakeformation_ext.timeouts
+export ko_pulumi.aws.lambda_ext.acceleratorConfig
 export ko_pulumi.aws.lambda_ext.accessConfigs
 export ko_pulumi.aws.lambda_ext.allowedPublishers
 export ko_pulumi.aws.lambda_ext.amazonManagedKafkaEventSourceConfig
@@ -3465,6 +3491,7 @@ export ko_pulumi.aws.networksecuritymanager_ext.exclude
 export ko_pulumi.aws.networksecuritymanager_ext.excludeOnly
 export ko_pulumi.aws.networksecuritymanager_ext.expression
 export ko_pulumi.aws.networksecuritymanager_ext.firewallTypeScope
+export ko_pulumi.aws.networksecuritymanager_ext.igwFirewallConfig
 export ko_pulumi.aws.networksecuritymanager_ext.include
 export ko_pulumi.aws.networksecuritymanager_ext.includeOnly
 export ko_pulumi.aws.networksecuritymanager_ext.not
@@ -3472,6 +3499,7 @@ export ko_pulumi.aws.networksecuritymanager_ext.ors
 export ko_pulumi.aws.networksecuritymanager_ext.resourceScopes
 export ko_pulumi.aws.networksecuritymanager_ext.scopeConfiguration
 export ko_pulumi.aws.networksecuritymanager_ext.scopeFilter
+export ko_pulumi.aws.networksecuritymanager_ext.subnetConnectivityOverrides
 export ko_pulumi.aws.networksecuritymanager_ext.templateOrRules
 export ko_pulumi.aws.networksecuritymanager_ext.timeouts
 export ko_pulumi.aws.networksecuritymanager_ext.wafConfig
@@ -3910,6 +3938,7 @@ export ko_pulumi.aws.s3_ext.condition
 export ko_pulumi.aws.s3_ext.corsRules
 export ko_pulumi.aws.s3_ext.creationPermissions
 export ko_pulumi.aws.s3_ext.dataExport
+export ko_pulumi.aws.s3_ext.defaultEventHold
 export ko_pulumi.aws.s3_ext.defaultRetention
 export ko_pulumi.aws.s3_ext.defaultRetentions
 export ko_pulumi.aws.s3_ext.defaultTags
@@ -4576,8 +4605,10 @@ export ko_pulumi.aws.synthetics_ext.s3Encryption
 export ko_pulumi.aws.synthetics_ext.schedule
 export ko_pulumi.aws.synthetics_ext.timelines
 export ko_pulumi.aws.synthetics_ext.vpcConfig
+export ko_pulumi.aws.timestreaminfluxdb_ext.dbBackupConfigurations
 export ko_pulumi.aws.timestreaminfluxdb_ext.logDeliveryConfiguration
 export ko_pulumi.aws.timestreaminfluxdb_ext.maintenanceSchedule
+export ko_pulumi.aws.timestreaminfluxdb_ext.restore
 export ko_pulumi.aws.timestreaminfluxdb_ext.s3Configuration
 export ko_pulumi.aws.timestreaminfluxdb_ext.timeouts
 export ko_pulumi.aws.timestreamquery_ext.dimensionMappings

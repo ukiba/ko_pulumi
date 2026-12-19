@@ -594,7 +594,7 @@ object ec2_ext:
 
   extension (builder: com.pulumi.aws.ec2.NetworkAclArgs.Builder)
     /**
-     * @param egress Specifies an egress rule. Parameters defined below.
+     * @param egress Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * @return builder
      */
     inline def egress(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkAclEgressArgs.Builder]*):
@@ -603,7 +603,7 @@ object ec2_ext:
       builder.egress(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param ingress Specifies an ingress rule. Parameters defined below.
+     * @param ingress Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * @return builder
      */
     inline def ingress(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkAclIngressArgs.Builder]*):
@@ -656,7 +656,7 @@ object ec2_ext:
 
   extension (builder: com.pulumi.aws.ec2.NetworkInterfaceArgs.Builder)
     /**
-     * @param attachments Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * @param attachments Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * @return builder
      */
     inline def attachments(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceAttachmentArgs.Builder]*):
@@ -665,7 +665,7 @@ object ec2_ext:
       builder.attachments(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * @return builder
      */
     inline def connectionTrackingSpecification(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceConnectionTrackingSpecificationArgs.Builder]):
@@ -674,7 +674,7 @@ object ec2_ext:
       builder.connectionTrackingSpecification(args(argsBuilder).build)
 
     /**
-     * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * @return builder
      */
     inline def enaSrdSpecification(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceEnaSrdSpecificationArgs.Builder]):
@@ -1219,6 +1219,16 @@ object ec2_ext:
         com.pulumi.aws.ec2.inputs.DefaultSecurityGroupState.Builder =
       def argsBuilder = com.pulumi.aws.ec2.inputs.DefaultSecurityGroupIngressArgs.builder
       builder.ingress(args.map(_(argsBuilder).build)*)
+
+  extension (builder: com.pulumi.aws.ec2.inputs.DefaultVpcState.Builder)
+    /**
+     * @param networkFirewallAssociations Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+     * @return builder
+     */
+    inline def networkFirewallAssociations(args: Endofunction[com.pulumi.aws.ec2.inputs.DefaultVpcNetworkFirewallAssociationArgs.Builder]*):
+        com.pulumi.aws.ec2.inputs.DefaultVpcState.Builder =
+      def argsBuilder = com.pulumi.aws.ec2.inputs.DefaultVpcNetworkFirewallAssociationArgs.builder
+      builder.networkFirewallAssociations(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.ec2.inputs.EipDomainNameState.Builder)
     inline def timeouts(args: Endofunction[com.pulumi.aws.ec2.inputs.EipDomainNameTimeoutsArgs.Builder]):
@@ -2091,10 +2101,6 @@ object ec2_ext:
   extension (builder: com.pulumi.aws.ec2.inputs.GetNatGatewayArgs.Builder)
     /**
      * @param filters Custom filter block as described below.
-     * 
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
      * @return builder
      */
     inline def filters(args: Endofunction[com.pulumi.aws.ec2.inputs.GetNatGatewayFilterArgs.Builder]*):
@@ -2105,10 +2111,6 @@ object ec2_ext:
   extension (builder: com.pulumi.aws.ec2.inputs.GetNatGatewayPlainArgs.Builder)
     /**
      * @param filters Custom filter block as described below.
-     * 
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
      * @return builder
      */
     inline def filters(args: Endofunction[com.pulumi.aws.ec2.inputs.GetNatGatewayFilter.Builder]*):
@@ -3306,7 +3308,7 @@ object ec2_ext:
 
   extension (builder: com.pulumi.aws.ec2.inputs.NetworkAclState.Builder)
     /**
-     * @param egress Specifies an egress rule. Parameters defined below.
+     * @param egress Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * @return builder
      */
     inline def egress(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkAclEgressArgs.Builder]*):
@@ -3315,7 +3317,7 @@ object ec2_ext:
       builder.egress(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param ingress Specifies an ingress rule. Parameters defined below.
+     * @param ingress Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * @return builder
      */
     inline def ingress(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkAclIngressArgs.Builder]*):
@@ -3988,7 +3990,7 @@ object ec2_ext:
 
   extension (builder: com.pulumi.aws.ec2.inputs.NetworkInterfaceEnaSrdSpecificationArgs.Builder)
     /**
-     * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+     * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
      * @return builder
      */
     inline def enaSrdUdpSpecification(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs.Builder]):
@@ -4004,7 +4006,7 @@ object ec2_ext:
 
   extension (builder: com.pulumi.aws.ec2.inputs.NetworkInterfaceState.Builder)
     /**
-     * @param attachments Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * @param attachments Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * @return builder
      */
     inline def attachments(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceAttachmentArgs.Builder]*):
@@ -4013,7 +4015,7 @@ object ec2_ext:
       builder.attachments(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * @return builder
      */
     inline def connectionTrackingSpecification(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceConnectionTrackingSpecificationArgs.Builder]):
@@ -4022,7 +4024,7 @@ object ec2_ext:
       builder.connectionTrackingSpecification(args(argsBuilder).build)
 
     /**
-     * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * @return builder
      */
     inline def enaSrdSpecification(args: Endofunction[com.pulumi.aws.ec2.inputs.NetworkInterfaceEnaSrdSpecificationArgs.Builder]):
@@ -4048,6 +4050,16 @@ object ec2_ext:
         com.pulumi.aws.ec2.inputs.PeeringConnectionOptionsState.Builder =
       val argsBuilder = com.pulumi.aws.ec2.inputs.PeeringConnectionOptionsRequesterArgs.builder
       builder.requester(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.ec2.inputs.RouteState.Builder)
+    /**
+     * @param igwFirewalls Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     * @return builder
+     */
+    inline def igwFirewalls(args: Endofunction[com.pulumi.aws.ec2.inputs.RouteIgwFirewallArgs.Builder]*):
+        com.pulumi.aws.ec2.inputs.RouteState.Builder =
+      def argsBuilder = com.pulumi.aws.ec2.inputs.RouteIgwFirewallArgs.builder
+      builder.igwFirewalls(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.ec2.inputs.RouteTableState.Builder)
     /**
@@ -4667,6 +4679,16 @@ object ec2_ext:
         com.pulumi.aws.ec2.inputs.VpcPeeringConnectionState.Builder =
       val argsBuilder = com.pulumi.aws.ec2.inputs.VpcPeeringConnectionRequesterArgs.builder
       builder.requester(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.ec2.inputs.VpcState.Builder)
+    /**
+     * @param networkFirewallAssociations Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+     * @return builder
+     */
+    inline def networkFirewallAssociations(args: Endofunction[com.pulumi.aws.ec2.inputs.VpcNetworkFirewallAssociationArgs.Builder]*):
+        com.pulumi.aws.ec2.inputs.VpcState.Builder =
+      def argsBuilder = com.pulumi.aws.ec2.inputs.VpcNetworkFirewallAssociationArgs.builder
+      builder.networkFirewallAssociations(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.ec2.inputs.VpnConnectionState.Builder)
     /**

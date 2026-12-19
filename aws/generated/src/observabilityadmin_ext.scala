@@ -4,9 +4,7 @@ package aws
 object observabilityadmin_ext:
   extension (builder: com.pulumi.aws.observabilityadmin.CentralizationRuleForOrganizationArgs.Builder)
     /**
-     * @param rule Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * @param rule Configuration block for the centralization rule. See `rule` Block below.
      * @return builder
      */
     inline def rule(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleArgs.Builder]):
@@ -54,9 +52,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.TelemetryPipelineArgs.Builder)
     /**
-     * @param configuration Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * @param configuration Configuration block for the telemetry pipeline. See `configuration` Block below.
      * @return builder
      */
     inline def configuration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.TelemetryPipelineConfigurationArgs.Builder]):
@@ -101,7 +97,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleArgs.Builder)
     /**
-     * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` below.
+     * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
      * @return builder
      */
     inline def destination(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationArgs.Builder]):
@@ -110,7 +106,7 @@ object observabilityadmin_ext:
       builder.destination(args(argsBuilder).build)
 
     /**
-     * @param source Configuration block for the source of logs to be centralized. See `source` below.
+     * @param source Configuration block for the source of logs to be centralized. See `source` Block below.
      * @return builder
      */
     inline def source(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleSourceArgs.Builder]):
@@ -120,7 +116,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationArgs.Builder)
     /**
-     * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+     * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
      * @return builder
      */
     inline def destinationLogsConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs.Builder]):
@@ -129,7 +125,7 @@ object observabilityadmin_ext:
       builder.destinationLogsConfiguration(args(argsBuilder).build)
 
     /**
-     * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+     * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
      * @return builder
      */
     inline def destinationMetricsConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs.Builder]):
@@ -139,7 +135,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs.Builder)
     /**
-     * @param backupConfiguration Configuration block for backup settings. See `backupConfiguration` below.
+     * @param backupConfiguration Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
      * @return builder
      */
     inline def backupConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs.Builder]):
@@ -148,7 +144,7 @@ object observabilityadmin_ext:
       builder.backupConfiguration(args(argsBuilder).build)
 
     /**
-     * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+     * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
      * @return builder
      */
     inline def logGroupNameConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs.Builder]):
@@ -157,7 +153,7 @@ object observabilityadmin_ext:
       builder.logGroupNameConfiguration(args(argsBuilder).build)
 
     /**
-     * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+     * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
      * @return builder
      */
     inline def logsEncryptionConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs.Builder]):
@@ -166,7 +162,7 @@ object observabilityadmin_ext:
       builder.logsEncryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+     * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
      * @return builder
      */
     inline def tagPropagationConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs.Builder]):
@@ -176,7 +172,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs.Builder)
     /**
-     * @param backupConfiguration Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+     * @param backupConfiguration Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
      * @return builder
      */
     inline def backupConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs.Builder]):
@@ -186,7 +182,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleSourceArgs.Builder)
     /**
-     * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+     * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
      * @return builder
      */
     inline def sourceLogsConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs.Builder]):
@@ -195,7 +191,7 @@ object observabilityadmin_ext:
       builder.sourceLogsConfiguration(args(argsBuilder).build)
 
     /**
-     * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+     * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
      * @return builder
      */
     inline def sourceMetricsConfiguration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs.Builder]):
@@ -205,9 +201,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationState.Builder)
     /**
-     * @param rule Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * @param rule Configuration block for the centralization rule. See `rule` Block below.
      * @return builder
      */
     inline def rule(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.CentralizationRuleForOrganizationRuleArgs.Builder]):
@@ -255,9 +249,7 @@ object observabilityadmin_ext:
 
   extension (builder: com.pulumi.aws.observabilityadmin.inputs.TelemetryPipelineState.Builder)
     /**
-     * @param configuration Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * @param configuration Configuration block for the telemetry pipeline. See `configuration` Block below.
      * @return builder
      */
     inline def configuration(args: Endofunction[com.pulumi.aws.observabilityadmin.inputs.TelemetryPipelineConfigurationArgs.Builder]):

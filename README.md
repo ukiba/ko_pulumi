@@ -72,7 +72,7 @@ pulumi-java and besom.
 
 ## Prerequisites
 
-1. Pulumi (last tested with 3.279.0)
+1. Pulumi (last tested with 3.281.0)
 
     1. The recommended installation
 

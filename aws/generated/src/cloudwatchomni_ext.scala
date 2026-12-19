@@ -27,6 +27,25 @@ object cloudwatchomni_ext:
       val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AccessProfileTimeoutsArgs.builder
       builder.timeouts(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.aws.cloudwatchomni.AlertArgs.Builder)
+    /**
+     * @param notificationRules One or more rules that determine when and where notifications are sent. See below.
+     * @return builder
+     */
+    inline def notificationRules(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.Builder]*):
+        com.pulumi.aws.cloudwatchomni.AlertArgs.Builder =
+      def argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.builder
+      builder.notificationRules(args.map(_(argsBuilder).build)*)
+
+    /**
+     * @param rule Rule that defines how the alert is evaluated. See below.
+     * @return builder
+     */
+    inline def rule(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.AlertArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.builder
+      builder.rule(args(argsBuilder).build)
+
   extension (builder: com.pulumi.aws.cloudwatchomni.DomainArgs.Builder)
     /**
      * @param identityProviderConfiguration Identity provider configuration. Required when `identityProviders` includes `IDC`. See below.
@@ -36,6 +55,18 @@ object cloudwatchomni_ext:
         com.pulumi.aws.cloudwatchomni.DomainArgs.Builder =
       val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.DomainIdentityProviderConfigurationArgs.builder
       builder.identityProviderConfiguration(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.OrganizationAccessGrantArgs.Builder)
+    /**
+     * @param principal Principal receiving the grant. See below. Changing this forces a new resource.
+     * 
+     * The following arguments are optional:
+     * @return builder
+     */
+    inline def principal(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.OrganizationAccessGrantArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.builder
+      builder.principal(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.cloudwatchomni.OrganizationDomainArgs.Builder)
     /**
@@ -122,6 +153,91 @@ object cloudwatchomni_ext:
       val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AccessProfileTimeoutsArgs.builder
       builder.timeouts(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.Builder)
+    /**
+     * @param target Destination for the notifications. See below.
+     * @return builder
+     */
+    inline def target(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleTargetArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleTargetArgs.builder
+      builder.target(args(argsBuilder).build)
+
+    /**
+     * @param trigger Alert states that trigger the notifications. See below.
+     * @return builder
+     */
+    inline def trigger(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleTriggerArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleTriggerArgs.builder
+      builder.trigger(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.Builder)
+    /**
+     * @param telemetryRule Rule that evaluates a telemetry query. See below.
+     * @return builder
+     */
+    inline def telemetryRule(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.builder
+      builder.telemetryRule(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder)
+    /**
+     * @param condition Condition that determines when the alert fires. See below.
+     * @return builder
+     */
+    inline def condition(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleConditionArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleConditionArgs.builder
+      builder.condition(args(argsBuilder).build)
+
+    /**
+     * @param evaluation Evaluation cadence and durations. See below.
+     * @return builder
+     */
+    inline def evaluation(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleEvaluationArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleEvaluationArgs.builder
+      builder.evaluation(args(argsBuilder).build)
+
+    /**
+     * @param noData How the alert behaves when the query returns no data. See below.
+     * @return builder
+     */
+    inline def noData(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleNoDataArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleNoDataArgs.builder
+      builder.noData(args(argsBuilder).build)
+
+    /**
+     * @param query Query to evaluate. See below.
+     * @return builder
+     */
+    inline def query(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleQueryArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleArgs.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleTelemetryRuleQueryArgs.builder
+      builder.query(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.AlertState.Builder)
+    /**
+     * @param notificationRules One or more rules that determine when and where notifications are sent. See below.
+     * @return builder
+     */
+    inline def notificationRules(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.Builder]*):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertState.Builder =
+      def argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertNotificationRuleArgs.builder
+      builder.notificationRules(args.map(_(argsBuilder).build)*)
+
+    /**
+     * @param rule Rule that defines how the alert is evaluated. See below.
+     * @return builder
+     */
+    inline def rule(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.AlertState.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.AlertRuleArgs.builder
+      builder.rule(args(argsBuilder).build)
+
   extension (builder: com.pulumi.aws.cloudwatchomni.inputs.DomainIdentityProviderConfigurationArgs.Builder)
     /**
      * @param identityCenterConfiguration IAM Identity Center configuration. See below.
@@ -141,6 +257,28 @@ object cloudwatchomni_ext:
         com.pulumi.aws.cloudwatchomni.inputs.DomainState.Builder =
       val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.DomainIdentityProviderConfigurationArgs.builder
       builder.identityProviderConfiguration(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.Builder)
+    /**
+     * @param principalAttributes Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+     * @return builder
+     */
+    inline def principalAttributes(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalPrincipalAttributeArgs.Builder]*):
+        com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.Builder =
+      def argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalPrincipalAttributeArgs.builder
+      builder.principalAttributes(args.map(_(argsBuilder).build)*)
+
+  extension (builder: com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantState.Builder)
+    /**
+     * @param principal Principal receiving the grant. See below. Changing this forces a new resource.
+     * 
+     * The following arguments are optional:
+     * @return builder
+     */
+    inline def principal(args: Endofunction[com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.Builder]):
+        com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantState.Builder =
+      val argsBuilder = com.pulumi.aws.cloudwatchomni.inputs.OrganizationAccessGrantPrincipalArgs.builder
+      builder.principal(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.cloudwatchomni.inputs.OrganizationDomainIdentityProviderConfigurationArgs.Builder)
     /**

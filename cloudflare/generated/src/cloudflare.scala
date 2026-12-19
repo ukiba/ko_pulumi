@@ -19,8 +19,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Write`
+   * - `Individual Access App Admin`
+   * - `Individual Access App Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accesscacertificate.AccessCaCertificate has been deprecated in favor of cloudflare.index/zerotrustaccessshortlivedcertificate.ZeroTrustAccessShortLivedCertificate") inline def AccessCaCertificate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessCaCertificateArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -34,6 +40,8 @@ object cloudflare:
    * 
    * - `Access: Custom Pages Read`
    * - `Access: Custom Pages Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accesscustompage.AccessCustomPage has been deprecated in favor of cloudflare.index/zerotrustaccesscustompage.ZeroTrustAccessCustomPage") inline def AccessCustomPage(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessCustomPageArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -48,8 +56,12 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Groups Read`
+   * - `Access: Groups Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessgroup.AccessGroup has been deprecated in favor of cloudflare.index/zerotrustaccessgroup.ZeroTrustAccessGroup") inline def AccessGroup(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessGroupArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -64,8 +76,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Identity Providers Read`
+   * - `Access: Identity Providers Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Individual Access Identity Provider Admin`
+   * - `Individual Access Identity Provider Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessidentityprovider.AccessIdentityProvider has been deprecated in favor of cloudflare.index/zerotrustaccessidentityprovider.ZeroTrustAccessIdentityProvider") inline def AccessIdentityProvider(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessIdentityProviderArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -80,8 +98,12 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Keys Read`
+   * - `Access: Keys Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accesskeysconfiguration.AccessKeysConfiguration has been deprecated in favor of cloudflare.index/zerotrustaccesskeyconfiguration.ZeroTrustAccessKeyConfiguration") inline def AccessKeysConfiguration(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessKeysConfigurationArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -95,6 +117,8 @@ object cloudflare:
    * 
    * - `Access: Mutual TLS Certificates Read`
    * - `Access: Mutual TLS Certificates Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessmutualtlscertificate.AccessMutualTlsCertificate has been deprecated in favor of cloudflare.index/zerotrustaccessmtlscertificate.ZeroTrustAccessMtlsCertificate") inline def AccessMutualTlsCertificate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessMutualTlsCertificateArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -111,6 +135,8 @@ object cloudflare:
    * 
    * - `Access: Mutual TLS Certificates Read`
    * - `Access: Mutual TLS Certificates Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessmutualtlshostnamesettings.AccessMutualTlsHostnameSettings has been deprecated in favor of cloudflare.index/zerotrustaccessmtlshostnamesettings.ZeroTrustAccessMtlsHostnameSettings") inline def AccessMutualTlsHostnameSettings(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessMutualTlsHostnameSettingsArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -122,9 +148,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Organizations Read`
+   * - `Access: Organizations Revoke`
+   * - `Access: Organizations Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Revoke`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessorganization.AccessOrganization has been deprecated in favor of cloudflare.index/zerotrustorganization.ZeroTrustOrganization") inline def AccessOrganization(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessOrganizationArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -141,6 +172,12 @@ object cloudflare:
    * 
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Individual Access Policy Admin`
+   * - `Individual Access Policy Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accesspolicy.AccessPolicy has been deprecated in favor of cloudflare.index/zerotrustaccesspolicy.ZeroTrustAccessPolicy") inline def AccessPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -170,6 +207,10 @@ object cloudflare:
    * 
    * - `Access: Service Tokens Read`
    * - `Access: Service Tokens Write`
+   * - `Individual Access Service Token Admin`
+   * - `Individual Access Service Token Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   @deprecated("cloudflare.index/accessservicetoken.AccessServiceToken has been deprecated in favor of cloudflare.index/zerotrustaccessservicetoken.ZeroTrustAccessServiceToken") inline def AccessServiceToken(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessServiceTokenArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -188,6 +229,16 @@ object cloudflare:
         argsBuilder.build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Access: Apps and Policies Read`
+   * - `Access: Apps and Policies Write`
+   * - `Access: Tags Read`
+   * - `Access: Tags Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   @deprecated("cloudflare.index/accesstag.AccessTag has been deprecated in favor of cloudflare.index/zerotrustaccesstag.ZeroTrustAccessTag") inline def AccessTag(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AccessTagArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.AccessTagArgs.builder
@@ -201,10 +252,17 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Account Abuse Protection PII Read`
    * - `Account Firewall Access Rules Read`
    * - `Account Firewall Access Rules Write`
+   * - `Account Security Center Insights Read`
+   * - `Account Security Center Insights Write`
+   * - `Account Security Insights Partner Integrations Read`
+   * - `Account Security Insights Partner Integrations Write`
    * - `Account Settings Read`
    * - `Account Settings Write`
+   * - `Auto Rag Write Run Engine`
    * - `Billing Read`
    * - `Billing Write`
    * - `DDoS Botnet Feed Read`
@@ -219,11 +277,18 @@ object cloudflare:
    * - `Load Balancers Account Write`
    * - `Load Balancing: Monitors and Pools Read`
    * - `Load Balancing: Monitors and Pools Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `SCIM Provisioning`
    * - `Trust and Safety Read`
    * - `Trust and Safety Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
    * - `Workers KV Storage Read`
    * - `Workers KV Storage Write`
+   * - `Workers Metadata Read-Only`
+   * - `Workers R2 Storage Metadata Read`
    * - `Workers R2 Storage Read`
    * - `Workers R2 Storage Write`
    * - `Workers Scripts Read`
@@ -329,8 +394,11 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Gateway Metadata Read`
    * - `AI Gateway Read`
    * - `AI Gateway Write`
+   * - `AI Search Index Engine`
+   * - `Auto Rag Write Run Engine`
    */
   inline def AiGateway(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AiGatewayArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -342,8 +410,11 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Gateway Metadata Read`
    * - `AI Gateway Read`
    * - `AI Gateway Write`
+   * - `AI Search Index Engine`
+   * - `Auto Rag Write Run Engine`
    */
   inline def AiGatewayDynamicRouting(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.AiGatewayDynamicRoutingArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -356,6 +427,14 @@ object cloudflare:
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**
+   * Accepted Permissions
+   * 
+   * - `AI Search Metadata Read`
+   * - `AI Search Read`
+   * - `AI Search Write`
+   * - `Auto Rag Read`
+   * - `Auto Rag Write`
+   * 
    * ## Import
    * 
    * ```sh
@@ -370,6 +449,14 @@ object cloudflare:
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**
+   * Accepted Permissions
+   * 
+   * - `AI Search Metadata Read`
+   * - `AI Search Read`
+   * - `AI Search Write`
+   * - `Auto Rag Read`
+   * - `Auto Rag Write`
+   * 
    * ## Import
    * 
    * &gt; This resource does not currently support `pulumi import`.
@@ -385,6 +472,14 @@ object cloudflare:
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**
+   * Accepted Permissions
+   * 
+   * - `AI Search Metadata Read`
+   * - `AI Search Read`
+   * - `AI Search Write`
+   * - `Auto Rag Read`
+   * - `Auto Rag Write`
+   * 
    * ## Import
    * 
    * ```sh
@@ -540,6 +635,12 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
+   * - `Workers Routes Read`
+   * - `Workers Routes Write`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    */
@@ -626,6 +727,9 @@ object cloudflare:
    * 
    * - `Calls Read`
    * - `Calls Write`
+   * - `Realtime`
+   * - `Realtime Admin`
+   * - `Realtime Read`
    */
   inline def CallsSfuApp(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.CallsSfuAppArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -642,6 +746,9 @@ object cloudflare:
    * 
    * - `Calls Read`
    * - `Calls Write`
+   * - `Realtime`
+   * - `Realtime Admin`
+   * - `Realtime Read`
    */
   inline def CallsTurnApp(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.CallsTurnAppArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -767,10 +874,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -785,11 +899,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -807,10 +928,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -825,11 +953,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -1033,10 +1168,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -1051,11 +1193,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -1073,10 +1222,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -1091,11 +1247,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -1113,10 +1276,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -1131,11 +1301,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -1153,10 +1330,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -1171,11 +1355,18 @@ object cloudflare:
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -1393,8 +1584,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGateway(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewayArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -1406,8 +1600,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGatewayPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewayPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -1419,8 +1616,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGatewayDynamicRouting(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewayDynamicRoutingArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -1432,8 +1632,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGatewayDynamicRoutingPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewayDynamicRoutingPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -1445,8 +1648,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGateways(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewaysArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -1458,8 +1664,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      */
     inline def getAiGatewaysPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiGatewaysPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -1468,6 +1677,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiGatewaysPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchInstance(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchInstanceArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchInstanceResult] =
@@ -1475,6 +1693,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchInstance(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchInstancePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchInstancePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchInstanceResult] =
@@ -1482,6 +1709,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchInstancePlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchInstances(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchInstancesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchInstancesInvokeResult] =
@@ -1489,6 +1725,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchInstances(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchInstancesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchInstancesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchInstancesInvokeResult] =
@@ -1496,6 +1741,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchInstancesPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchNamespace(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchNamespaceArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchNamespaceResult] =
@@ -1503,6 +1757,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchNamespace(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchNamespacePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchNamespacePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchNamespaceResult] =
@@ -1510,6 +1773,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchNamespacePlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchNamespaces(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchNamespacesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchNamespacesInvokeResult] =
@@ -1517,6 +1789,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchNamespaces(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchNamespacesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchNamespacesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchNamespacesInvokeResult] =
@@ -1524,6 +1805,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchNamespacesPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchToken(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchTokenArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchTokenResult] =
@@ -1531,6 +1821,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchToken(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchTokenPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchTokenPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchTokenResult] =
@@ -1538,6 +1837,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchTokenPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchTokens(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchTokensArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetAiSearchTokensInvokeResult] =
@@ -1545,6 +1853,15 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getAiSearchTokens(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     */
     inline def getAiSearchTokensPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetAiSearchTokensPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetAiSearchTokensInvokeResult] =
@@ -1901,6 +2218,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      */
@@ -1914,6 +2237,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      */
@@ -2159,6 +2488,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsSfuApp(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsSfuAppArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -2172,6 +2504,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsSfuAppPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsSfuAppPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -2185,6 +2520,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsSfuApps(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsSfuAppsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -2198,6 +2536,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsSfuAppsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsSfuAppsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -2211,6 +2552,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsTurnApp(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsTurnAppArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -2224,6 +2568,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsTurnAppPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsTurnAppPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -2237,6 +2584,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsTurnApps(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsTurnAppsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -2250,6 +2600,9 @@ object cloudflare:
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      */
     inline def getCallsTurnAppsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCallsTurnAppsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -2540,6 +2893,13 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getCloudforceOneRequestsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     */
     inline def getConnectivityDirectoryService(args: Endofunction[com.pulumi.cloudflare.inputs.GetConnectivityDirectoryServiceArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetConnectivityDirectoryServiceResult] =
@@ -2547,6 +2907,13 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getConnectivityDirectoryService(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     */
     inline def getConnectivityDirectoryServicePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetConnectivityDirectoryServicePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetConnectivityDirectoryServiceResult] =
@@ -2554,6 +2921,13 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getConnectivityDirectoryServicePlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     */
     inline def getConnectivityDirectoryServices(args: Endofunction[com.pulumi.cloudflare.inputs.GetConnectivityDirectoryServicesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetConnectivityDirectoryServicesInvokeResult] =
@@ -2561,6 +2935,13 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getConnectivityDirectoryServices(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     */
     inline def getConnectivityDirectoryServicesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetConnectivityDirectoryServicesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetConnectivityDirectoryServicesInvokeResult] =
@@ -2836,6 +3217,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getCustomOriginTrustStoresPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     */
     inline def getCustomPageAsset(args: Endofunction[com.pulumi.cloudflare.inputs.GetCustomPageAssetArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetCustomPageAssetResult] =
@@ -2843,6 +3234,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getCustomPageAsset(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     */
     inline def getCustomPageAssetPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCustomPageAssetPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetCustomPageAssetResult] =
@@ -2850,6 +3251,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getCustomPageAssetPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     */
     inline def getCustomPageAssets(args: Endofunction[com.pulumi.cloudflare.inputs.GetCustomPageAssetsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetCustomPageAssetsInvokeResult] =
@@ -2857,6 +3268,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getCustomPageAssets(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     */
     inline def getCustomPageAssetsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetCustomPageAssetsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetCustomPageAssetsInvokeResult] =
@@ -2991,6 +3412,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      */
@@ -3004,6 +3427,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      */
@@ -3017,6 +3442,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      */
@@ -3030,6 +3457,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      */
@@ -3884,6 +4313,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getEmailSecurityTrustedDomainsListPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     */
     inline def getEmailSendingSubdomain(args: Endofunction[com.pulumi.cloudflare.inputs.GetEmailSendingSubdomainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetEmailSendingSubdomainResult] =
@@ -3891,6 +4326,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getEmailSendingSubdomain(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     */
     inline def getEmailSendingSubdomainPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetEmailSendingSubdomainPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetEmailSendingSubdomainResult] =
@@ -3898,6 +4339,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getEmailSendingSubdomainPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     */
     inline def getEmailSendingSubdomains(args: Endofunction[com.pulumi.cloudflare.inputs.GetEmailSendingSubdomainsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetEmailSendingSubdomainsInvokeResult] =
@@ -3905,6 +4352,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getEmailSendingSubdomains(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     */
     inline def getEmailSendingSubdomainsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetEmailSendingSubdomainsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetEmailSendingSubdomainsInvokeResult] =
@@ -4301,6 +4754,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4314,6 +4768,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4327,6 +4782,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4340,6 +4796,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4353,6 +4810,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4366,6 +4824,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      */
@@ -4393,11 +4852,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -4409,14 +4874,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -4426,6 +4903,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -4440,11 +4920,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -4456,14 +4942,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -4473,6 +4971,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -4754,6 +5255,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getLoadBalancerMonitorPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     */
     inline def getLoadBalancerMonitorGroup(args: Endofunction[com.pulumi.cloudflare.inputs.GetLoadBalancerMonitorGroupArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetLoadBalancerMonitorGroupResult] =
@@ -4761,6 +5268,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getLoadBalancerMonitorGroup(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     */
     inline def getLoadBalancerMonitorGroupPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetLoadBalancerMonitorGroupPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetLoadBalancerMonitorGroupResult] =
@@ -4768,6 +5281,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getLoadBalancerMonitorGroupPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     */
     inline def getLoadBalancerMonitorGroups(args: Endofunction[com.pulumi.cloudflare.inputs.GetLoadBalancerMonitorGroupsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetLoadBalancerMonitorGroupsInvokeResult] =
@@ -4775,6 +5294,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getLoadBalancerMonitorGroups(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     */
     inline def getLoadBalancerMonitorGroupsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetLoadBalancerMonitorGroupsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetLoadBalancerMonitorGroupsInvokeResult] =
@@ -4917,6 +5442,8 @@ object cloudflare:
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      */
     inline def getLogpullRetention(args: Endofunction[com.pulumi.cloudflare.inputs.GetLogpullRetentionArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -4930,6 +5457,8 @@ object cloudflare:
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      */
     inline def getLogpullRetentionPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetLogpullRetentionPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -5591,6 +6120,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -5603,6 +6136,8 @@ object cloudflare:
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -5642,6 +6177,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -5654,6 +6193,8 @@ object cloudflare:
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -5817,6 +6358,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicies(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPoliciesArgs.Builder] = identity,
@@ -5833,6 +6376,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPoliciesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPoliciesPlainArgs.Builder] = identity,
@@ -5849,6 +6394,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicy(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyArgs.Builder] = identity,
@@ -5865,6 +6412,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicyPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyPlainArgs.Builder] = identity,
@@ -5881,6 +6430,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicyWebhooks(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyWebhooksArgs.Builder] = identity,
@@ -5897,6 +6448,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicyWebhooksPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyWebhooksPlainArgs.Builder] = identity,
@@ -5913,6 +6466,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicyWebhooksList(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyWebhooksListArgs.Builder] = identity,
@@ -5929,6 +6484,8 @@ object cloudflare:
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      */
     inline def getNotificationPolicyWebhooksListPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetNotificationPolicyWebhooksListPlainArgs.Builder] = identity,
@@ -6181,11 +6738,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -6197,14 +6760,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -6214,6 +6789,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -6228,11 +6806,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -6244,14 +6828,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -6261,6 +6857,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -6547,6 +7146,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6560,6 +7160,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6573,6 +7174,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6586,6 +7188,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6599,6 +7202,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6612,6 +7216,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6625,6 +7230,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6638,6 +7244,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      */
@@ -6778,6 +7385,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getPipelineStreamsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     */
     inline def getPrecursor(args: Endofunction[com.pulumi.cloudflare.inputs.GetPrecursorArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetPrecursorResult] =
@@ -6785,6 +7398,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getPrecursor(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     */
     inline def getPrecursorPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetPrecursorPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetPrecursorResult] =
@@ -6795,8 +7414,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6810,8 +7434,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6825,8 +7454,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6840,8 +7474,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6855,8 +7494,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6870,8 +7514,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6885,8 +7534,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6900,8 +7554,13 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -6943,6 +7602,9 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      */
@@ -6956,6 +7618,9 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      */
@@ -7011,6 +7676,9 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      */
@@ -7024,6 +7692,9 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      */
@@ -7039,6 +7710,7 @@ object cloudflare:
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      */
     inline def getR2DataCatalog(args: Endofunction[com.pulumi.cloudflare.inputs.GetR2DataCatalogArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -7052,6 +7724,7 @@ object cloudflare:
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      */
     inline def getR2DataCatalogPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetR2DataCatalogPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -7089,6 +7762,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      */
@@ -7102,6 +7777,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      */
@@ -7115,6 +7792,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      */
@@ -7128,6 +7807,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      */
@@ -7224,6 +7905,7 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getResourceGroupsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /** &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules. */
     inline def getRuleset(args: Endofunction[com.pulumi.cloudflare.inputs.GetRulesetArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetRulesetResult] =
@@ -7231,6 +7913,7 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getRuleset(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /** &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules. */
     inline def getRulesetPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetRulesetPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetRulesetResult] =
@@ -7504,6 +8187,62 @@ object cloudflare:
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetSecretsStoresInvokeResult] =
       val argsBuilder = com.pulumi.cloudflare.inputs.GetSecretsStoresPlainArgs.builder
       com.pulumi.cloudflare.CloudflareFunctions.getSecretsStoresPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     */
+    inline def getSecurityInsightsConfiguration(args: Endofunction[com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetSecurityInsightsConfigurationResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getSecurityInsightsConfiguration(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     */
+    inline def getSecurityInsightsConfigurationPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetSecurityInsightsConfigurationResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationPlainArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getSecurityInsightsConfigurationPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     */
+    inline def getSecurityTxt(args: Endofunction[com.pulumi.cloudflare.inputs.GetSecurityTxtArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetSecurityTxtResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetSecurityTxtArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getSecurityTxt(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     */
+    inline def getSecurityTxtPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetSecurityTxtPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetSecurityTxtResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetSecurityTxtPlainArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getSecurityTxtPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
     /**
@@ -7871,6 +8610,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7884,6 +8625,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7897,6 +8640,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7910,6 +8655,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7923,6 +8670,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7936,6 +8685,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7949,6 +8700,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7962,6 +8715,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7975,6 +8730,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -7988,6 +8744,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8001,6 +8758,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8014,6 +8772,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8027,6 +8786,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8040,6 +8800,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8053,6 +8814,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8066,6 +8828,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8079,6 +8842,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8092,6 +8856,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8105,6 +8870,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8118,6 +8885,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      */
@@ -8393,6 +9162,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -8405,6 +9178,8 @@ object cloudflare:
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -8444,6 +9219,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -8456,6 +9235,8 @@ object cloudflare:
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -8710,6 +9491,20 @@ object cloudflare:
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetVulnerabilityScannerTargetEnvironmentsInvokeResult] =
       val argsBuilder = com.pulumi.cloudflare.inputs.GetVulnerabilityScannerTargetEnvironmentsPlainArgs.builder
       com.pulumi.cloudflare.CloudflareFunctions.getVulnerabilityScannerTargetEnvironmentsPlain(args(argsBuilder).build,
+          invokeOptions(InvokeOptions.builder).build)
+
+    inline def getWafPayloadLoggingKey(args: Endofunction[com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
+        com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetWafPayloadLoggingKeyResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getWafPayloadLoggingKey(args(argsBuilder).build,
+          invokeOptions(InvokeOutputOptions.Builder()).build)
+
+    inline def getWafPayloadLoggingKeyPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyPlainArgs.Builder] = identity,
+        invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
+        java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetWafPayloadLoggingKeyResult] =
+      val argsBuilder = com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyPlainArgs.builder
+      com.pulumi.cloudflare.CloudflareFunctions.getWafPayloadLoggingKeyPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
     /**
@@ -9183,6 +9978,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -9196,6 +9995,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -9209,6 +10012,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -9222,6 +10029,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      */
@@ -9323,6 +10134,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9337,6 +10153,11 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9351,6 +10172,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9365,6 +10190,10 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9405,6 +10234,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      */
@@ -9418,6 +10248,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      */
@@ -9431,6 +10262,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      */
@@ -9444,6 +10276,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      */
@@ -9457,6 +10290,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      */
@@ -9470,6 +10304,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      */
@@ -9483,6 +10318,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      */
@@ -9496,6 +10332,7 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      */
@@ -9641,6 +10478,15 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9655,6 +10501,15 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9669,6 +10524,15 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9683,6 +10547,15 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -9831,6 +10704,8 @@ object cloudflare:
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessCustomPage(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessCustomPageArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9844,6 +10719,8 @@ object cloudflare:
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessCustomPagePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessCustomPagePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9857,6 +10734,8 @@ object cloudflare:
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessCustomPages(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessCustomPagesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9870,6 +10749,8 @@ object cloudflare:
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessCustomPagesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessCustomPagesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9881,8 +10762,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessGroup(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessGroupArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9894,8 +10779,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessGroupPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessGroupPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9907,8 +10796,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessGroups(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessGroupsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9920,8 +10813,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessGroupsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessGroupsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9933,8 +10830,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessIdentityProvider(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessIdentityProviderArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9946,8 +10849,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessIdentityProviderPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessIdentityProviderPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9959,8 +10868,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessIdentityProviders(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessIdentityProvidersArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -9972,8 +10887,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessIdentityProvidersPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessIdentityProvidersPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -9982,6 +10903,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessIdentityProvidersPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessInfrastructureTarget(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessInfrastructureTargetArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustAccessInfrastructureTargetResult] =
@@ -9989,6 +10916,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessInfrastructureTarget(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessInfrastructureTargetPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessInfrastructureTargetPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustAccessInfrastructureTargetResult] =
@@ -9996,6 +10929,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessInfrastructureTargetPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessInfrastructureTargets(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessInfrastructureTargetsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustAccessInfrastructureTargetsInvokeResult] =
@@ -10003,6 +10942,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessInfrastructureTargets(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessInfrastructureTargetsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessInfrastructureTargetsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustAccessInfrastructureTargetsInvokeResult] =
@@ -10013,8 +10958,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessKeyConfiguration(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessKeyConfigurationArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10026,8 +10975,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessKeyConfigurationPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessKeyConfigurationPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10041,6 +10994,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsCertificate(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsCertificateArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10054,6 +11009,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsCertificatePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsCertificatePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10067,6 +11024,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsCertificates(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsCertificatesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10080,6 +11039,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsCertificatesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsCertificatesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10093,6 +11054,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsHostnameSettings(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsHostnameSettingsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10106,6 +11069,8 @@ object cloudflare:
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessMtlsHostnameSettingsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessMtlsHostnameSettingsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10119,6 +11084,12 @@ object cloudflare:
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessPolicies(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessPoliciesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10132,6 +11103,12 @@ object cloudflare:
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessPoliciesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessPoliciesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10145,6 +11122,12 @@ object cloudflare:
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessPolicy(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessPolicyArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10158,6 +11141,12 @@ object cloudflare:
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessPolicyPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessPolicyPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10171,6 +11160,10 @@ object cloudflare:
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessServiceToken(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessServiceTokenArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10184,6 +11177,10 @@ object cloudflare:
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessServiceTokenPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessServiceTokenPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10197,6 +11194,10 @@ object cloudflare:
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessServiceTokens(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessServiceTokensArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10210,6 +11211,10 @@ object cloudflare:
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessServiceTokensPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessServiceTokensPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10221,8 +11226,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessShortLivedCertificate(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessShortLivedCertificateArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10234,8 +11245,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessShortLivedCertificatePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessShortLivedCertificatePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10247,8 +11264,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessShortLivedCertificates(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessShortLivedCertificatesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -10260,8 +11283,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustAccessShortLivedCertificatesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessShortLivedCertificatesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -10270,6 +11299,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessShortLivedCertificatesPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessTag(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessTagArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustAccessTagResult] =
@@ -10277,6 +11316,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessTag(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessTagPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessTagPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustAccessTagResult] =
@@ -10284,6 +11333,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessTagPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessTags(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessTagsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustAccessTagsInvokeResult] =
@@ -10291,6 +11350,16 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustAccessTags(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustAccessTagsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustAccessTagsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustAccessTagsInvokeResult] =
@@ -10301,6 +11370,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10314,6 +11385,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10327,6 +11400,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10340,6 +11415,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10381,6 +11458,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10394,6 +11473,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10407,6 +11488,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10420,6 +11503,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10433,6 +11518,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10446,6 +11533,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10459,6 +11548,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10472,6 +11563,8 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      */
@@ -10818,6 +11911,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustCwsWorkloadsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceCustomProfile(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceCustomProfileArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceCustomProfileResult] =
@@ -10825,6 +11924,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustDeviceCustomProfile(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceCustomProfilePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceCustomProfilePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceCustomProfileResult] =
@@ -10846,6 +11951,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustDeviceCustomProfileLocalDomainFallbackPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceCustomProfiles(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceCustomProfilesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceCustomProfilesInvokeResult] =
@@ -10853,6 +11964,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustDeviceCustomProfiles(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceCustomProfilesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceCustomProfilesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceCustomProfilesInvokeResult] =
@@ -10914,6 +12031,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustDeviceDefaultProfileLocalDomainFallbackPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceDeploymentGroups(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceDeploymentGroupsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceDeploymentGroupsResult] =
@@ -10921,6 +12044,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustDeviceDeploymentGroups(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustDeviceDeploymentGroupsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustDeviceDeploymentGroupsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustDeviceDeploymentGroupsResult] =
@@ -12074,6 +13203,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayCategoriesListPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayCertificate(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayCertificateArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayCertificateResult] =
@@ -12081,6 +13216,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayCertificate(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayCertificatePlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayCertificatePlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayCertificateResult] =
@@ -12088,6 +13229,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayCertificatePlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayCertificates(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayCertificatesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayCertificatesInvokeResult] =
@@ -12095,6 +13242,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayCertificates(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayCertificatesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayCertificatesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayCertificatesInvokeResult] =
@@ -12130,6 +13283,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayDnsDestinationIpsListPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayLogging(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayLoggingArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayLoggingResult] =
@@ -12137,6 +13296,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayLogging(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayLoggingPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayLoggingPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayLoggingResult] =
@@ -12196,6 +13361,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayPacfilesPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayPolicies(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayPoliciesArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayPoliciesInvokeResult] =
@@ -12203,6 +13374,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayPolicies(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayPoliciesPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayPoliciesPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayPoliciesInvokeResult] =
@@ -12210,6 +13387,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayPoliciesPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayPolicy(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayPolicyArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayPolicyResult] =
@@ -12217,6 +13400,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayPolicy(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayPolicyPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayPolicyPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayPolicyResult] =
@@ -12224,6 +13413,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayPolicyPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayProxyEndpoint(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayProxyEndpointArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayProxyEndpointResult] =
@@ -12231,6 +13426,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayProxyEndpoint(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayProxyEndpointPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayProxyEndpointPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayProxyEndpointResult] =
@@ -12238,6 +13439,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayProxyEndpointPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayProxyEndpoints(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayProxyEndpointsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayProxyEndpointsInvokeResult] =
@@ -12245,6 +13452,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayProxyEndpoints(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewayProxyEndpointsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewayProxyEndpointsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewayProxyEndpointsInvokeResult] =
@@ -12252,6 +13465,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewayProxyEndpointsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewaySettings(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewaySettingsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsResult] =
@@ -12259,6 +13478,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewaySettings(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustGatewaySettingsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustGatewaySettingsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsResult] =
@@ -12266,6 +13491,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustGatewaySettingsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustList(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustListArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustListResult] =
@@ -12273,6 +13504,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustList(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustListPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustListPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustListResult] =
@@ -12280,6 +13517,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustListPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustLists(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustListsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.cloudflare.outputs.GetZeroTrustListsInvokeResult] =
@@ -12287,6 +13530,12 @@ object cloudflare:
       com.pulumi.cloudflare.CloudflareFunctions.getZeroTrustLists(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     */
     inline def getZeroTrustListsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustListsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.cloudflare.outputs.GetZeroTrustListsInvokeResult] =
@@ -12357,9 +13606,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustOrganization(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustOrganizationArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -12371,9 +13625,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustOrganizationPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustOrganizationPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -12385,9 +13644,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustOrganizationTrustSettings(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustOrganizationTrustSettingsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -12399,9 +13663,14 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      */
     inline def getZeroTrustOrganizationTrustSettingsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustOrganizationTrustSettingsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -12617,6 +13886,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflared(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -12634,6 +13906,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflaredPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -12651,6 +13926,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflaredConfig(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredConfigArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -12668,6 +13946,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflaredConfigPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredConfigPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -12833,6 +14114,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflareds(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredsArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -12850,6 +14134,9 @@ object cloudflare:
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      */
     inline def getZeroTrustTunnelCloudflaredsPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZeroTrustTunnelCloudflaredsPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -12979,11 +14266,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -12995,14 +14288,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -13012,6 +14317,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -13027,11 +14335,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -13043,14 +14357,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -13060,6 +14386,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -13205,11 +14534,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -13221,14 +14556,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -13238,6 +14585,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -13252,11 +14602,17 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -13268,14 +14624,26 @@ object cloudflare:
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -13285,6 +14653,9 @@ object cloudflare:
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -13351,6 +14722,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -13363,7 +14740,7 @@ object cloudflare:
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -13404,7 +14781,7 @@ object cloudflare:
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -13419,7 +14796,7 @@ object cloudflare:
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -13443,6 +14820,12 @@ object cloudflare:
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -13455,7 +14838,7 @@ object cloudflare:
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -13496,7 +14879,7 @@ object cloudflare:
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -13511,7 +14894,7 @@ object cloudflare:
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -13537,6 +14920,8 @@ object cloudflare:
      * 
      * - `Billing Read`
      * - `Billing Write`
+     * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
      */
     inline def getZoneSubscription(args: Endofunction[com.pulumi.cloudflare.inputs.GetZoneSubscriptionArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
@@ -13550,6 +14935,8 @@ object cloudflare:
      * 
      * - `Billing Read`
      * - `Billing Write`
+     * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
      */
     inline def getZoneSubscriptionPlain(args: Endofunction[com.pulumi.cloudflare.inputs.GetZoneSubscriptionPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
@@ -13685,6 +15072,13 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Connectivity Directory Admin`
+   * - `Connectivity Directory Bind`
+   * - `Connectivity Directory Read`
+   */
   inline def ConnectivityDirectoryService(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ConnectivityDirectoryServiceArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ConnectivityDirectoryServiceArgs.builder
@@ -13791,6 +15185,16 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Account Custom Asset Read`
+   * - `Account Custom Asset Write`
+   * - `Account Custom Error Rules Read`
+   * - `Account Custom Error Rules Write`
+   * - `Account Custom Pages Read`
+   * - `Account Custom Pages Write`
+   */
   inline def CustomPageAsset(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.CustomPageAssetArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.CustomPageAssetArgs.builder
@@ -13835,6 +15239,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `D1 Metadata Read`
    * - `D1 Read`
    * - `D1 Write`
    * 
@@ -13885,6 +15291,8 @@ object cloudflare:
    * Accepted Permissions
    * 
    * - `Zero Trust Write`
+   * 
+   * &gt; For rules of type `gateway`, `warp` and `tanium`, the API ignores `description`, `expiration`, `input`, `match` and `schedule`. Terraform keeps the configured values in state so they don&#39;t show as drift, but they have no effect, and the provider warns about them at plan time.
    */
   @deprecated("cloudflare.index/deviceposturerule.DevicePostureRule has been deprecated in favor of cloudflare.index/zerotrustdeviceposturerule.ZeroTrustDevicePostureRule") inline def DevicePostureRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.DevicePostureRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -14199,6 +15607,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Email Sending Read`
+   * - `Email Sending Write`
+   */
   inline def EmailSendingSubdomain(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.EmailSendingSubdomainArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.EmailSendingSubdomainArgs.builder
@@ -14370,6 +15784,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Images Metadata Read`
    * - `Images Read`
    * - `Images Write`
    */
@@ -14383,11 +15798,17 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Revoke`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Revoke`
    * - `Access: Apps and Policies Write`
    * - `Access: Mutual TLS Certificates Write`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Account Abuse Protection PII Read`
    * - `Analytics Read`
    * - `Apps Write`
    * - `Cache Purge`
@@ -14399,14 +15820,26 @@ object cloudflare:
    * - `Load Balancers Write`
    * - `Logs Read`
    * - `Logs Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Page Rules Read`
    * - `Page Rules Write`
+   * - `Precursor Read`
+   * - `Precursor Write`
+   * - `Registrar Domains Admin`
+   * - `Registrar Domains Read`
+   * - `Registrar Sandbox Domains Admin`
+   * - `Registrar Sandbox Domains Read`
    * - `SSL and Certificates Read`
    * - `SSL and Certificates Write`
    * - `Stream Read`
    * - `Stream Write`
    * - `Trust and Safety Read`
    * - `Trust and Safety Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Routes Read`
    * - `Workers Routes Write`
    * - `Workers Scripts Read`
@@ -14416,6 +15849,9 @@ object cloudflare:
    * - `Zaraz Read`
    * - `Zero Trust: PII Read`
    * - `Zone Read`
+   * - `Zone Security Center Insights Read`
+   * - `Zone Security Center Insights Write`
+   * - `Zone Security Insights Partner Assets Read`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    * - `Zone Write`
@@ -14537,6 +15973,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Load Balancing: Monitors and Pools Read`
+   * - `Load Balancing: Monitors and Pools Write`
+   */
   inline def LoadBalancerMonitorGroup(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.LoadBalancerMonitorGroupArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.LoadBalancerMonitorGroupArgs.builder
@@ -14578,6 +16020,8 @@ object cloudflare:
    * 
    * - `Logs Read`
    * - `Logs Write`
+   * - `Observability Read`
+   * - `Observability Write`
    */
   inline def LogpullRetention(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.LogpullRetentionArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -14784,6 +16228,10 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Account Custom Error Rules Read`
+   * - `Account Custom Error Rules Write`
+   * - `Account Custom Pages Read`
+   * - `Account Custom Pages Write`
    * - `Account Rulesets Read`
    * - `Account Rulesets Write`
    * - `Account WAF Read`
@@ -14796,6 +16244,8 @@ object cloudflare:
    * - `Config Settings Write`
    * - `Custom Errors Read`
    * - `Custom Errors Write`
+   * - `Custom Pages Read`
+   * - `Custom Pages Write`
    * - `Dynamic URL Redirects Read`
    * - `Dynamic URL Redirects Write`
    * - `HTTP DDoS Managed Ruleset Read`
@@ -14835,6 +16285,10 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Account Custom Error Rules Read`
+   * - `Account Custom Error Rules Write`
+   * - `Account Custom Pages Read`
+   * - `Account Custom Pages Write`
    * - `Account Rulesets Read`
    * - `Account Rulesets Write`
    * - `Account WAF Read`
@@ -14847,6 +16301,8 @@ object cloudflare:
    * - `Config Settings Write`
    * - `Custom Errors Read`
    * - `Custom Errors Write`
+   * - `Custom Pages Read`
+   * - `Custom Pages Write`
    * - `Dynamic URL Redirects Read`
    * - `Dynamic URL Redirects Write`
    * - `HTTP DDoS Managed Ruleset Read`
@@ -14930,6 +16386,8 @@ object cloudflare:
    * - `Account Settings Write`
    * - `Notifications Read`
    * - `Notifications Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Zero Trust: PII Read`
    */
   inline def NotificationPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
@@ -14949,6 +16407,8 @@ object cloudflare:
    * - `Account Settings Write`
    * - `Notifications Read`
    * - `Notifications Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Zero Trust: PII Read`
    */
   inline def NotificationPolicyWebhooks(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
@@ -15051,11 +16511,17 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Revoke`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Revoke`
    * - `Access: Apps and Policies Write`
    * - `Access: Mutual TLS Certificates Write`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Account Abuse Protection PII Read`
    * - `Analytics Read`
    * - `Apps Write`
    * - `Cache Purge`
@@ -15067,14 +16533,26 @@ object cloudflare:
    * - `Load Balancers Write`
    * - `Logs Read`
    * - `Logs Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Page Rules Read`
    * - `Page Rules Write`
+   * - `Precursor Read`
+   * - `Precursor Write`
+   * - `Registrar Domains Admin`
+   * - `Registrar Domains Read`
+   * - `Registrar Sandbox Domains Admin`
+   * - `Registrar Sandbox Domains Read`
    * - `SSL and Certificates Read`
    * - `SSL and Certificates Write`
    * - `Stream Read`
    * - `Stream Write`
    * - `Trust and Safety Read`
    * - `Trust and Safety Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Routes Read`
    * - `Workers Routes Write`
    * - `Workers Scripts Read`
@@ -15084,6 +16562,9 @@ object cloudflare:
    * - `Zaraz Read`
    * - `Zero Trust: PII Read`
    * - `Zone Read`
+   * - `Zone Security Center Insights Read`
+   * - `Zone Security Center Insights Write`
+   * - `Zone Security Insights Partner Assets Read`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    * - `Zone Write`
@@ -15121,6 +16602,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Pages Metadata Read`
    * - `Pages Read`
    * - `Pages Write`
    * 
@@ -15140,6 +16622,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Pages Metadata Read`
    * - `Pages Read`
    * - `Pages Write`
    * 
@@ -15206,6 +16689,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Precursor Read`
+   * - `Precursor Write`
+   */
   inline def Precursor(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.PrecursorArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.PrecursorArgs.builder
@@ -15229,8 +16718,13 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Queues Metadata Read`
    * - `Queues Read`
    * - `Queues Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    */
@@ -15244,8 +16738,13 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Queues Metadata Read`
    * - `Queues Read`
    * - `Queues Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    */
@@ -15259,6 +16758,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Auto Rag Write Run Engine`
    * - `Workers R2 Storage Write`
    */
   inline def R2Bucket(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
@@ -15281,6 +16781,9 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Auto Rag Write Run Engine`
+   * - `Workers R2 Storage Metadata Read`
    * - `Workers R2 Storage Read`
    * - `Workers R2 Storage Write`
    */
@@ -15308,6 +16811,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Auto Rag Write Run Engine`
    * - `Workers R2 Storage Write`
    */
   inline def R2BucketSippy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
@@ -15320,6 +16824,9 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Auto Rag Write Run Engine`
+   * - `Workers R2 Storage Metadata Read`
    * - `Workers R2 Storage Read`
    * - `Workers R2 Storage Write`
    */
@@ -15335,6 +16842,7 @@ object cloudflare:
    * 
    * - `Workers R2 Data Catalog Read`
    * - `Workers R2 Data Catalog Write`
+   * - `Workers R2 SQL Read`
    */
   inline def R2DataCatalog(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.R2DataCatalogArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -15388,6 +16896,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `DLS: Read`
+   * - `DLS: Write`
    * - `DNS Read`
    * - `DNS Write`
    */
@@ -15517,6 +17027,34 @@ object cloudflare:
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**
+   * Account-level Security Insights configuration for enabling or disabling
+   * scheduled security scans.
+   */
+  inline def SecurityInsightsConfiguration(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.cloudflare.SecurityInsightsConfigurationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.cloudflare.SecurityInsightsConfigurationArgs.builder
+    com.pulumi.cloudflare.SecurityInsightsConfiguration(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zone Settings Read`
+   * - `Zone Settings Write`
+   * 
+   * Security.txt configuration for a zone, including vulnerability reporting
+   * contacts, disclosure policies, and other information published at
+   * `/.well-known/security.txt` when enabled.
+   */
+  inline def SecurityTxt(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.cloudflare.SecurityTxtArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.cloudflare.SecurityTxtArgs.builder
+    com.pulumi.cloudflare.SecurityTxt(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
    * Accepted Permissions
    * 
    * - `Resource Sharing Read`
@@ -15626,6 +17164,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15639,6 +17179,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15652,6 +17194,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15665,6 +17209,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `AI Search Index Engine`
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15678,6 +17224,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15691,6 +17238,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15704,6 +17252,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15720,6 +17269,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Stream Metadata Read`
    * - `Stream Read`
    * - `Stream Write`
    */
@@ -15730,6 +17280,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   @deprecated("cloudflare.index/teamsaccount.TeamsAccount has been deprecated in favor of cloudflare.index/zerotrustgatewaysettings.ZeroTrustGatewaySettings") inline def TeamsAccount(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TeamsAccountArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.TeamsAccountArgs.builder
@@ -15737,6 +17293,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   @deprecated("cloudflare.index/teamslist.TeamsList has been deprecated in favor of cloudflare.index/zerotrustlist.ZeroTrustList") inline def TeamsList(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TeamsListArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.TeamsListArgs.builder
@@ -15764,6 +17326,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   @deprecated("cloudflare.index/teamsproxyendpoint.TeamsProxyEndpoint has been deprecated in favor of cloudflare.index/zerotrustgatewayproxyendpoint.ZeroTrustGatewayProxyEndpoint") inline def TeamsProxyEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TeamsProxyEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.TeamsProxyEndpointArgs.builder
@@ -15774,6 +17342,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   @deprecated("cloudflare.index/teamsrule.TeamsRule has been deprecated in favor of cloudflare.index/zerotrustgatewaypolicy.ZeroTrustGatewayPolicy") inline def TeamsRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TeamsRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.TeamsRuleArgs.builder
@@ -15851,6 +17425,9 @@ object cloudflare:
    * - `Cloudflare One Connectors Write`
    * - `Cloudflare Tunnel Read`
    * - `Cloudflare Tunnel Write`
+   * - `Connectivity Directory Admin`
+   * - `Connectivity Directory Bind`
+   * - `Connectivity Directory Read`
    */
   @deprecated("cloudflare.index/tunnel.Tunnel has been deprecated in favor of cloudflare.index/zerotrusttunnelcloudflared.ZeroTrustTunnelCloudflared") inline def Tunnel(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TunnelArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -15871,6 +17448,9 @@ object cloudflare:
    * - `Cloudflare One Connectors Write`
    * - `Cloudflare Tunnel Read`
    * - `Cloudflare Tunnel Write`
+   * - `Connectivity Directory Admin`
+   * - `Connectivity Directory Bind`
+   * - `Connectivity Directory Read`
    */
   @deprecated("cloudflare.index/tunnelconfig.TunnelConfig has been deprecated in favor of cloudflare.index/zerotrusttunnelcloudflaredconfig.ZeroTrustTunnelCloudflaredConfig") inline def TunnelConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.TunnelConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -15942,6 +17522,10 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Account Custom Error Rules Read`
+   * - `Account Custom Error Rules Write`
+   * - `Account Custom Pages Read`
+   * - `Account Custom Pages Write`
    * - `Account Rulesets Read`
    * - `Account Rulesets Write`
    * - `Account WAF Read`
@@ -15954,6 +17538,8 @@ object cloudflare:
    * - `Config Settings Write`
    * - `Custom Errors Read`
    * - `Custom Errors Write`
+   * - `Custom Pages Read`
+   * - `Custom Pages Write`
    * - `Dynamic URL Redirects Read`
    * - `Dynamic URL Redirects Write`
    * - `HTTP DDoS Managed Ruleset Read`
@@ -16074,6 +17660,13 @@ object cloudflare:
       case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
       case None               =>
     com.pulumi.cloudflare.VulnerabilityScannerTargetEnvironment(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  inline def WafPayloadLoggingKey(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.cloudflare.WafPayloadLoggingKeyArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.cloudflare.WafPayloadLoggingKeyArgs.builder
+    com.pulumi.cloudflare.WafPayloadLoggingKey(name,
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
@@ -16220,6 +17813,10 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    */
@@ -16296,6 +17893,10 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    */
@@ -16331,6 +17932,11 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
+   * - `Workers Namespace Admin`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    * - `Workers Tail Read`
@@ -16348,6 +17954,11 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
+   * - `Workers Namespace Admin`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    * - `Workers Tail Read`
@@ -16378,6 +17989,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers KV Storage Metadata Read`
    * - `Workers KV Storage Read`
    * - `Workers KV Storage Write`
    */
@@ -16391,6 +18003,7 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Metadata Read-Only`
    * - `Workers Routes Read`
    * - `Workers Routes Write`
    */
@@ -16450,6 +18063,15 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Granular Workers Scripts Read`
+   * - `Individual Workers Admin`
+   * - `Individual Workers Content Read-Only`
+   * - `Individual Workers Editor`
+   * - `Individual Workers Metadata Read-Only`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Scripts Read`
    * - `Workers Scripts Write`
    * - `Workers Tail Read`
@@ -16508,6 +18130,8 @@ object cloudflare:
    * 
    * - `Access: Custom Pages Read`
    * - `Access: Custom Pages Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessCustomPage(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessCustomPageArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16522,8 +18146,12 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Groups Read`
+   * - `Access: Groups Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessGroup(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessGroupArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16538,8 +18166,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Identity Providers Read`
+   * - `Access: Identity Providers Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Individual Access Identity Provider Admin`
+   * - `Individual Access Identity Provider Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessIdentityProvider(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessIdentityProviderArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16551,6 +18185,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustAccessInfrastructureTarget(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessInfrastructureTargetArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustAccessInfrastructureTargetArgs.builder
@@ -16568,8 +18208,12 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Keys Read`
+   * - `Access: Keys Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessKeyConfiguration(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessKeyConfigurationArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16583,6 +18227,8 @@ object cloudflare:
    * 
    * - `Access: Mutual TLS Certificates Read`
    * - `Access: Mutual TLS Certificates Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessMtlsCertificate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessMtlsCertificateArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16599,6 +18245,8 @@ object cloudflare:
    * 
    * - `Access: Mutual TLS Certificates Read`
    * - `Access: Mutual TLS Certificates Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessMtlsHostnameSettings(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessMtlsHostnameSettingsArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16612,6 +18260,12 @@ object cloudflare:
    * 
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Individual Access Policy Admin`
+   * - `Individual Access Policy Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16628,6 +18282,10 @@ object cloudflare:
    * 
    * - `Access: Service Tokens Read`
    * - `Access: Service Tokens Write`
+   * - `Individual Access Service Token Admin`
+   * - `Individual Access Service Token Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessServiceToken(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessServiceTokenArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16649,8 +18307,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Write`
+   * - `Individual Access App Admin`
+   * - `Individual Access App Read`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustAccessShortLivedCertificate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessShortLivedCertificateArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -16659,6 +18323,16 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Access: Apps and Policies Read`
+   * - `Access: Apps and Policies Write`
+   * - `Access: Tags Read`
+   * - `Access: Tags Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustAccessTag(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustAccessTagArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustAccessTagArgs.builder
@@ -16672,6 +18346,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `CASB Read`
+   * - `CASB Write`
    * - `Zero Trust Read`
    * - `Zero Trust Write`
    */
@@ -16699,6 +18375,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `CASB Read`
+   * - `CASB Write`
    * - `Zero Trust Read`
    * - `Zero Trust Write`
    */
@@ -16712,6 +18390,8 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `CASB Read`
+   * - `CASB Write`
    * - `Zero Trust Read`
    * - `Zero Trust Write`
    */
@@ -16932,6 +18612,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustDeviceDeploymentGroups(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustDeviceDeploymentGroupsArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustDeviceDeploymentGroupsArgs.builder
@@ -16992,6 +18678,8 @@ object cloudflare:
    * Accepted Permissions
    * 
    * - `Zero Trust Write`
+   * 
+   * &gt; For rules of type `gateway`, `warp` and `tanium`, the API ignores `description`, `expiration`, `input`, `match` and `schedule`. Terraform keeps the configured values in state so they don&#39;t show as drift, but they have no effect, and the provider warns about them at plan time.
    */
   inline def ZeroTrustDevicePostureRule(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustDevicePostureRuleArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17309,6 +18997,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustGatewayCertificate(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustGatewayCertificateArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.ZeroTrustGatewayCertificateArgs.builder
@@ -17316,6 +19010,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustGatewayLogging(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustGatewayLoggingArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.ZeroTrustGatewayLoggingArgs.builder
@@ -17339,6 +19039,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustGatewayPolicy(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustGatewayPolicyArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustGatewayPolicyArgs.builder
@@ -17349,6 +19055,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustGatewayProxyEndpoint(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustGatewayProxyEndpointArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustGatewayProxyEndpointArgs.builder
@@ -17359,6 +19071,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustGatewaySettings(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustGatewaySettingsArgs.Builder] = identity)(using conf: KoPulumiConf) =
     val argsBuilder = com.pulumi.cloudflare.ZeroTrustGatewaySettingsArgs.builder
@@ -17366,6 +19084,12 @@ object cloudflare:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Accepted Permissions
+   * 
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
+   */
   inline def ZeroTrustList(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustListArgs.Builder] = identity)(using conf: KoPulumiConf) =
     var argsBuilder = com.pulumi.cloudflare.ZeroTrustListArgs.builder
@@ -17406,9 +19130,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Organizations Read`
+   * - `Access: Organizations Revoke`
+   * - `Access: Organizations Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Revoke`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustOrganization(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustOrganizationArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17423,9 +19152,14 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Organizations Read`
+   * - `Access: Organizations Revoke`
+   * - `Access: Organizations Write`
    * - `Access: Organizations, Identity Providers, and Groups Read`
    * - `Access: Organizations, Identity Providers, and Groups Revoke`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Zero Trust Read`
+   * - `Zero Trust Write`
    */
   inline def ZeroTrustOrganizationTrustSettings(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustOrganizationTrustSettingsArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17487,6 +19221,9 @@ object cloudflare:
    * - `Cloudflare One Connectors Write`
    * - `Cloudflare Tunnel Read`
    * - `Cloudflare Tunnel Write`
+   * - `Connectivity Directory Admin`
+   * - `Connectivity Directory Bind`
+   * - `Connectivity Directory Read`
    */
   inline def ZeroTrustTunnelCloudflared(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustTunnelCloudflaredArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17507,6 +19244,9 @@ object cloudflare:
    * - `Cloudflare One Connectors Write`
    * - `Cloudflare Tunnel Read`
    * - `Cloudflare Tunnel Write`
+   * - `Connectivity Directory Admin`
+   * - `Connectivity Directory Bind`
+   * - `Connectivity Directory Read`
    */
   inline def ZeroTrustTunnelCloudflaredConfig(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZeroTrustTunnelCloudflaredConfigArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17580,11 +19320,17 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Revoke`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Revoke`
    * - `Access: Apps and Policies Write`
    * - `Access: Mutual TLS Certificates Write`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Account Abuse Protection PII Read`
    * - `Analytics Read`
    * - `Apps Write`
    * - `Cache Purge`
@@ -17596,14 +19342,26 @@ object cloudflare:
    * - `Load Balancers Write`
    * - `Logs Read`
    * - `Logs Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Page Rules Read`
    * - `Page Rules Write`
+   * - `Precursor Read`
+   * - `Precursor Write`
+   * - `Registrar Domains Admin`
+   * - `Registrar Domains Read`
+   * - `Registrar Sandbox Domains Admin`
+   * - `Registrar Sandbox Domains Read`
    * - `SSL and Certificates Read`
    * - `SSL and Certificates Write`
    * - `Stream Read`
    * - `Stream Write`
    * - `Trust and Safety Read`
    * - `Trust and Safety Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Routes Read`
    * - `Workers Routes Write`
    * - `Workers Scripts Read`
@@ -17614,12 +19372,17 @@ object cloudflare:
    * - `Zero Trust: PII Read`
    * - `Zone DNS Edit`
    * - `Zone Read`
+   * - `Zone Security Center Insights Read`
+   * - `Zone Security Center Insights Write`
+   * - `Zone Security Insights Partner Assets Read`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    * - `Zone Write`
    * - `Zone Zone Edit`
    * 
    * &gt; If you are attempting to sign up a subdomain of a zone you must first have Subdomain Support entitlement for your account.
+   * 
+   * &gt; Once a zone is deleted, the API no longer answers for its DNS records. In resources that belong to the zone, such as `cloudflare.DnsRecord`, set `zoneId = cloudflare_zone.&lt;name&gt;.id` rather than a literal zone ID, so Terraform deletes them before the zone. If the zone is deleted first and the API reports that it no longer exists, the provider removes its DNS records from state with a warning. A zone added back to the same account within about 7 days comes back with its old DNS records, which you can import.
    */
   inline def Zone(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZoneArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17699,11 +19462,17 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Access: Apps Read`
+   * - `Access: Apps Revoke`
+   * - `Access: Apps Write`
    * - `Access: Apps and Policies Read`
    * - `Access: Apps and Policies Revoke`
    * - `Access: Apps and Policies Write`
    * - `Access: Mutual TLS Certificates Write`
    * - `Access: Organizations, Identity Providers, and Groups Write`
+   * - `Access: Policies Read`
+   * - `Access: Policies Write`
+   * - `Account Abuse Protection PII Read`
    * - `Analytics Read`
    * - `Apps Write`
    * - `Cache Purge`
@@ -17715,14 +19484,26 @@ object cloudflare:
    * - `Load Balancers Write`
    * - `Logs Read`
    * - `Logs Write`
+   * - `Observability Read`
+   * - `Observability Write`
    * - `Page Rules Read`
    * - `Page Rules Write`
+   * - `Precursor Read`
+   * - `Precursor Write`
+   * - `Registrar Domains Admin`
+   * - `Registrar Domains Read`
+   * - `Registrar Sandbox Domains Admin`
+   * - `Registrar Sandbox Domains Read`
    * - `SSL and Certificates Read`
    * - `SSL and Certificates Write`
    * - `Stream Read`
    * - `Stream Write`
    * - `Trust and Safety Read`
    * - `Trust and Safety Write`
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
    * - `Workers Routes Read`
    * - `Workers Routes Write`
    * - `Workers Scripts Read`
@@ -17732,6 +19513,9 @@ object cloudflare:
    * - `Zaraz Read`
    * - `Zero Trust: PII Read`
    * - `Zone Read`
+   * - `Zone Security Center Insights Read`
+   * - `Zone Security Center Insights Write`
+   * - `Zone Security Insights Partner Assets Read`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    * - `Zone Write`
@@ -17759,10 +19543,18 @@ object cloudflare:
   /**
    * Accepted Permissions
    * 
+   * - `Workers Admin`
+   * - `Workers Content Read-Only`
+   * - `Workers Editor`
+   * - `Workers Metadata Read-Only`
+   * - `Workers Routes Read`
+   * - `Workers Routes Write`
    * - `Zone Settings Read`
    * - `Zone Settings Write`
    * 
    * &gt; If using the `sslRecommender` zone setting, use the `enabled` attribute instead of `value`.
+   * 
+   * &gt; Set `proxyReadTimeout` as a string of seconds, such as `value = &#34;300&#34;`. The API returns it as a string, so a bare number shows a diff on every plan.
    * 
    * ## Available Setting IDs
    * 
@@ -17773,7 +19565,7 @@ object cloudflare:
    * 
    * | Setting ID | Value Type | Description |
    * |---|---|---|
-   * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+   * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
    * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
    * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
    * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -17814,7 +19606,7 @@ object cloudflare:
    * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
    * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
    * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-   * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+   * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
    * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
    * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
    * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -17829,7 +19621,7 @@ object cloudflare:
    * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
    * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
    * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-   * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+   * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
    * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
    * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
    * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -17842,6 +19634,103 @@ object cloudflare:
    * | `websockets` | `&#34;on&#34;` / `&#34;off&#34;` | WebSockets are open connections sustained between the client and the origin s... |
    * 
    * &lt;!-- END_ZONE_SETTING_IDS --&gt;
+   * 
+   * ## TLS 1.3 and 0-RTT
+   * 
+   * The `tls13` and `0rtt` settings are not independent. The zone stores two flags, TLS 1.3 and 0-RTT, and writing `tls13` sets both:
+   * 
+   * | `tls13` value written | TLS 1.3 | 0-RTT |
+   * |---|---|---|
+   * | `&#34;off&#34;` | off | off |
+   * | `&#34;on&#34;` | on | off |
+   * | `&#34;zrt&#34;` | on | on |
+   * 
+   * Writing `0rtt` changes only the 0-RTT flag. Reading `tls13` returns `&#34;zrt&#34;` when both flags are on, `&#34;on&#34;` when only TLS 1.3 is on, and `&#34;off&#34;` when TLS 1.3 is off.
+   * 
+   * This has two effects:
+   * 
+   * - `tls13 = &#34;on&#34;` turns 0-RTT off. A configuration with `tls13 = &#34;on&#34;` and `0rtt = &#34;on&#34;` never settles: each apply undoes the other resource, and the result depends on which one the API receives last.
+   * - If 0-RTT is turned on anywhere else (the `0rtt` setting, the dashboard or the API), a `tls13` resource set to `&#34;on&#34;` plans a change from `&#34;zrt&#34;` to `&#34;on&#34;`. Applying it turns 0-RTT off.
+   * 
+   * &gt; Manage TLS 1.3 and 0-RTT with a single `tls13` resource: `value = &#34;zrt&#34;` for TLS 1.3 with 0-RTT, `&#34;on&#34;` for TLS 1.3 without it, and `&#34;off&#34;` for neither. Don&#39;t add a `0rtt` resource. Removing a `cloudflare.ZoneSetting` resource from your configuration does not change the setting on the zone, so an existing `0rtt` resource can be dropped safely.
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.cloudflare.ZoneSetting;
+   * import com.pulumi.cloudflare.ZoneSettingArgs;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App {
+   *     public static void main(String[] args) {
+   *         Pulumi.run(App::stack);
+   *     }
+   * 
+   *     public static void stack(Context ctx) {
+   *         // TLS 1.3 with 0-RTT
+   *         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+   *             .zoneId(zoneId)
+   *             .settingId("tls_1_3")
+   *             .value("zrt")
+   *             .build());
+   * 
+   *     }
+   * }
+   * }
+   * </pre>
+   * 
+   * If you must keep both resources, use a matching pair (`&#34;zrt&#34;` with `&#34;on&#34;`, `&#34;on&#34;` with `&#34;off&#34;`, or `&#34;off&#34;` with `&#34;off&#34;`) and make `0rtt` depend on `tls13`. Without `dependsOn`, Terraform sends both writes at once, and they can race: the API then rejects one with error 83182, `TLSv1.3 is already enabled with zero rtt.` Run `pulumi up` again to recover. The zone already has the intended state.
+   * 
+   * <pre>
+   * {@code
+   * package generated_program;
+   * 
+   * import com.pulumi.Context;
+   * import com.pulumi.Pulumi;
+   * import com.pulumi.core.Output;
+   * import com.pulumi.cloudflare.ZoneSetting;
+   * import com.pulumi.cloudflare.ZoneSettingArgs;
+   * import com.pulumi.resources.CustomResourceOptions;
+   * import java.util.ArrayList;
+   * import java.util.Arrays;
+   * import java.util.Map;
+   * import java.io.File;
+   * import java.nio.file.Files;
+   * import java.nio.file.Paths;
+   * 
+   * public class App {
+   *     public static void main(String[] args) {
+   *         Pulumi.run(App::stack);
+   *     }
+   * 
+   *     public static void stack(Context ctx) {
+   *         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+   *             .zoneId(zoneId)
+   *             .settingId("tls_1_3")
+   *             .value("zrt")
+   *             .build());
+   * 
+   *         var zeroRtt = new ZoneSetting("zeroRtt", ZoneSettingArgs.builder()
+   *             .zoneId(zoneId)
+   *             .settingId("0rtt")
+   *             .value("on")
+   *             .build(), CustomResourceOptions.builder()
+   *                 .dependsOn(tls13)
+   *                 .build());
+   * 
+   *     }
+   * }
+   * }
+   * </pre>
    */
   inline def ZoneSetting(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZoneSettingArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -17855,6 +19744,10 @@ object cloudflare:
    * 
    * - `Billing Read`
    * - `Billing Write`
+   * 
+   * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), so this resource cannot create, import or read a Free plan subscription. Use it to manage paid plans.
+   * 
+   * &gt; Setting `rate_plan.id` to `&#34;free&#34;` on a paid zone requests a downgrade to the Free plan. Once the downgrade takes effect the subscription no longer exists, and Terraform removes the resource from state on the next refresh. Remove the resource from your configuration at that point. Destroying this resource does not cancel or change the zone&#39;s plan.
    */
   inline def ZoneSubscription(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.cloudflare.ZoneSubscriptionArgs.Builder] = identity)(using conf: KoPulumiConf) =

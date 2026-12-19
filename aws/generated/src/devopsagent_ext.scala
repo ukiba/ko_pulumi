@@ -14,6 +14,16 @@ object devopsagent_ext:
       val argsBuilder = com.pulumi.aws.devopsagent.inputs.AssetContentArgs.builder
       builder.content(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.aws.devopsagent.AssetFileArgs.Builder)
+    /**
+     * @param content File content. Exactly one block is required. See `content` Block below.
+     * @return builder
+     */
+    inline def content(args: Endofunction[com.pulumi.aws.devopsagent.inputs.AssetFileContentArgs.Builder]):
+        com.pulumi.aws.devopsagent.AssetFileArgs.Builder =
+      val argsBuilder = com.pulumi.aws.devopsagent.inputs.AssetFileContentArgs.builder
+      builder.content(args(argsBuilder).build)
+
   extension (builder: com.pulumi.aws.devopsagent.inputs.AssetContentArgs.Builder)
     /**
      * @param file Single file to add or replace. See `file` Block below.
@@ -51,6 +61,16 @@ object devopsagent_ext:
         com.pulumi.aws.devopsagent.inputs.AssetContentFileArgs.Builder =
       val argsBuilder = com.pulumi.aws.devopsagent.inputs.AssetContentFileBodyArgs.builder
       builder.body(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.devopsagent.inputs.AssetFileState.Builder)
+    /**
+     * @param content File content. Exactly one block is required. See `content` Block below.
+     * @return builder
+     */
+    inline def content(args: Endofunction[com.pulumi.aws.devopsagent.inputs.AssetFileContentArgs.Builder]):
+        com.pulumi.aws.devopsagent.inputs.AssetFileState.Builder =
+      val argsBuilder = com.pulumi.aws.devopsagent.inputs.AssetFileContentArgs.builder
+      builder.content(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.devopsagent.inputs.AssetState.Builder)
     /**

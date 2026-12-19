@@ -5580,7 +5580,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5645,7 +5645,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadata(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]):
@@ -5752,7 +5752,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5781,7 +5781,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5810,7 +5810,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5839,7 +5839,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5868,7 +5868,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5897,7 +5897,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):
@@ -5926,7 +5926,7 @@ object bedrock_ext:
 
   extension (builder: com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryArgs.Builder)
     /**
-     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * @return builder
      */
     inline def authorizationServerMetadatas(args: Endofunction[com.pulumi.aws.bedrock.inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs.Builder]*):

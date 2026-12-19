@@ -4,7 +4,7 @@ package aws
 object workspacesweb_ext:
   extension (builder: com.pulumi.aws.workspacesweb.DataProtectionSettingsArgs.Builder)
     /**
-     * @param inlineRedactionConfiguration The inline redaction configuration of the data protection settings. Detailed below.
+     * @param inlineRedactionConfiguration Inline redaction configuration of the data protection settings. Detailed below.
      * @return builder
      */
     inline def inlineRedactionConfiguration(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationArgs.Builder]):
@@ -14,7 +14,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.IpAccessSettingsArgs.Builder)
     /**
-     * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+     * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * @return builder
@@ -32,7 +32,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.SessionLoggerArgs.Builder)
     /**
-     * @param eventFilter Event filter that determines which events are logged. See Event Filter below.
+     * @param eventFilter Event filter that determines which events are logged. See `eventFilter` Block below.
      * @return builder
      */
     inline def eventFilter(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.SessionLoggerEventFilterArgs.Builder]):
@@ -41,7 +41,7 @@ object workspacesweb_ext:
       builder.eventFilter(args(argsBuilder).build)
 
     /**
-     * @param logConfiguration Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * @param logConfiguration Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * @return builder
@@ -53,7 +53,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.TrustStoreArgs.Builder)
     /**
-     * @param certificates Set of certificates to include in the trust store. See Certificate below.
+     * @param certificates Set of certificates to include in the trust store. See `certificate` Block below.
      * @return builder
      */
     inline def certificates(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.TrustStoreCertificateArgs.Builder]*):
@@ -82,7 +82,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationArgs.Builder)
     /**
-     * @param inlineRedactionPatterns The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+     * @param inlineRedactionPatterns Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
      * @return builder
      */
     inline def inlineRedactionPatterns(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs.Builder]*):
@@ -92,7 +92,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs.Builder)
     /**
-     * @param customPattern The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+     * @param customPattern Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
      * @return builder
      */
     inline def customPattern(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs.Builder]):
@@ -101,7 +101,7 @@ object workspacesweb_ext:
       builder.customPattern(args(argsBuilder).build)
 
     /**
-     * @param redactionPlaceHolders The redaction placeholder that will replace the redacted text in session. Detailed below.
+     * @param redactionPlaceHolders Redaction placeholder that will replace the redacted text in session. Detailed below.
      * @return builder
      */
     inline def redactionPlaceHolders(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs.Builder]*):
@@ -111,7 +111,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsState.Builder)
     /**
-     * @param inlineRedactionConfiguration The inline redaction configuration of the data protection settings. Detailed below.
+     * @param inlineRedactionConfiguration Inline redaction configuration of the data protection settings. Detailed below.
      * @return builder
      */
     inline def inlineRedactionConfiguration(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.DataProtectionSettingsInlineRedactionConfigurationArgs.Builder]):
@@ -121,7 +121,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.IpAccessSettingsState.Builder)
     /**
-     * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+     * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * @return builder
@@ -149,7 +149,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.SessionLoggerLogConfigurationArgs.Builder)
     /**
-     * @param s3 Configuration block for S3 log delivery. See S3 Configuration below.
+     * @param s3 Configuration block for S3 log delivery. See `s3` Block below.
      * @return builder
      */
     inline def s3(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.SessionLoggerLogConfigurationS3Args.Builder]):
@@ -159,7 +159,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.SessionLoggerState.Builder)
     /**
-     * @param eventFilter Event filter that determines which events are logged. See Event Filter below.
+     * @param eventFilter Event filter that determines which events are logged. See `eventFilter` Block below.
      * @return builder
      */
     inline def eventFilter(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.SessionLoggerEventFilterArgs.Builder]):
@@ -168,7 +168,7 @@ object workspacesweb_ext:
       builder.eventFilter(args(argsBuilder).build)
 
     /**
-     * @param logConfiguration Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * @param logConfiguration Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * @return builder
@@ -180,7 +180,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.TrustStoreState.Builder)
     /**
-     * @param certificates Set of certificates to include in the trust store. See Certificate below.
+     * @param certificates Set of certificates to include in the trust store. See `certificate` Block below.
      * @return builder
      */
     inline def certificates(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.TrustStoreCertificateArgs.Builder]*):
@@ -190,7 +190,7 @@ object workspacesweb_ext:
 
   extension (builder: com.pulumi.aws.workspacesweb.inputs.UserSettingsCookieSynchronizationConfigurationArgs.Builder)
     /**
-     * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser.
+     * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
      * @return builder
      */
     inline def allowlists(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.UserSettingsCookieSynchronizationConfigurationAllowlistArgs.Builder]*):
@@ -199,7 +199,7 @@ object workspacesweb_ext:
       builder.allowlists(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser.
+     * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
      * @return builder
      */
     inline def blocklists(args: Endofunction[com.pulumi.aws.workspacesweb.inputs.UserSettingsCookieSynchronizationConfigurationBlocklistArgs.Builder]*):

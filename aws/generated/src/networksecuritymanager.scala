@@ -41,7 +41,7 @@ object networksecuritymanager:
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**
-   * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+   * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
    * 
    * Changes to a policy are published unless `isPublished` is `false`.
    */

@@ -4,9 +4,7 @@ package aws
 object waf_ext:
   extension (builder: com.pulumi.aws.waf.ByteMatchSetArgs.Builder)
     /**
-     * @param byteMatchTuples Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * @param byteMatchTuples Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * @return builder
      */
     inline def byteMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.ByteMatchSetByteMatchTupleArgs.Builder]*):
@@ -16,7 +14,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.GeoMatchSetArgs.Builder)
     /**
-     * @param geoMatchConstraints The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * @param geoMatchConstraints GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * @return builder
      */
     inline def geoMatchConstraints(args: Endofunction[com.pulumi.aws.waf.inputs.GeoMatchSetGeoMatchConstraintArgs.Builder]*):
@@ -26,7 +24,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.IpSetArgs.Builder)
     /**
-     * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+     * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
      * @return builder
      */
     inline def ipSetDescriptors(args: Endofunction[com.pulumi.aws.waf.inputs.IpSetIpSetDescriptorArgs.Builder]*):
@@ -36,7 +34,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.RateBasedRuleArgs.Builder)
     /**
-     * @param predicates The objects to include in a rule (documented below).
+     * @param predicates Objects to include in a rule. See `predicates` Block below for details.
      * @return builder
      */
     inline def predicates(args: Endofunction[com.pulumi.aws.waf.inputs.RateBasedRulePredicateArgs.Builder]*):
@@ -46,7 +44,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.RegexMatchSetArgs.Builder)
     /**
-     * @param regexMatchTuples The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * @param regexMatchTuples Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `regexMatchTuple` Block below for details.
      * @return builder
      */
     inline def regexMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.RegexMatchSetRegexMatchTupleArgs.Builder]*):
@@ -56,7 +54,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.RuleArgs.Builder)
     /**
-     * @param predicates The objects to include in a rule (documented below).
+     * @param predicates Objects to include in a rule. See `predicates` Block below for details.
      * @return builder
      */
     inline def predicates(args: Endofunction[com.pulumi.aws.waf.inputs.RulePredicateArgs.Builder]*):
@@ -66,7 +64,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.RuleGroupArgs.Builder)
     /**
-     * @param activatedRules A list of activated rules, see below
+     * @param activatedRules Set of activated rules. See `activatedRule` Block below for details.
      * @return builder
      */
     inline def activatedRules(args: Endofunction[com.pulumi.aws.waf.inputs.RuleGroupActivatedRuleArgs.Builder]*):
@@ -76,7 +74,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.SizeConstraintSetArgs.Builder)
     /**
-     * @param sizeConstraints Parts of web requests that you want to inspect the size of.
+     * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * @return builder
      */
     inline def sizeConstraints(args: Endofunction[com.pulumi.aws.waf.inputs.SizeConstraintSetSizeConstraintArgs.Builder]*):
@@ -86,7 +84,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.SqlInjectionMatchSetArgs.Builder)
     /**
-     * @param sqlInjectionMatchTuples The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * @param sqlInjectionMatchTuples Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      * @return builder
      */
     inline def sqlInjectionMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.SqlInjectionMatchSetSqlInjectionMatchTupleArgs.Builder]*):
@@ -96,7 +94,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.WebAclArgs.Builder)
     /**
-     * @param defaultAction Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+     * @param defaultAction Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * @return builder
      */
     inline def defaultAction(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclDefaultActionArgs.Builder]):
@@ -105,7 +103,7 @@ object waf_ext:
       builder.defaultAction(args(argsBuilder).build)
 
     /**
-     * @param loggingConfiguration Configuration block to enable WAF logging. Detailed below.
+     * @param loggingConfiguration Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * @return builder
      */
     inline def loggingConfiguration(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationArgs.Builder]):
@@ -114,7 +112,7 @@ object waf_ext:
       builder.loggingConfiguration(args(argsBuilder).build)
 
     /**
-     * @param rules Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+     * @param rules Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
      * @return builder
      */
     inline def rules(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclRuleArgs.Builder]*):
@@ -124,7 +122,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.XssMatchSetArgs.Builder)
     /**
-     * @param xssMatchTuples The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * @param xssMatchTuples Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
      * @return builder
      */
     inline def xssMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.XssMatchSetXssMatchTupleArgs.Builder]*):
@@ -134,7 +132,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.ByteMatchSetByteMatchTupleArgs.Builder)
     /**
-     * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+     * @param fieldToMatch Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatch(args: Endofunction[com.pulumi.aws.waf.inputs.ByteMatchSetByteMatchTupleFieldToMatchArgs.Builder]):
@@ -144,9 +142,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.ByteMatchSetState.Builder)
     /**
-     * @param byteMatchTuples Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * @param byteMatchTuples Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * @return builder
      */
     inline def byteMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.ByteMatchSetByteMatchTupleArgs.Builder]*):
@@ -156,7 +152,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.GeoMatchSetState.Builder)
     /**
-     * @param geoMatchConstraints The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * @param geoMatchConstraints GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * @return builder
      */
     inline def geoMatchConstraints(args: Endofunction[com.pulumi.aws.waf.inputs.GeoMatchSetGeoMatchConstraintArgs.Builder]*):
@@ -166,7 +162,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.IpSetState.Builder)
     /**
-     * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+     * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
      * @return builder
      */
     inline def ipSetDescriptors(args: Endofunction[com.pulumi.aws.waf.inputs.IpSetIpSetDescriptorArgs.Builder]*):
@@ -176,7 +172,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RateBasedRuleState.Builder)
     /**
-     * @param predicates The objects to include in a rule (documented below).
+     * @param predicates Objects to include in a rule. See `predicates` Block below for details.
      * @return builder
      */
     inline def predicates(args: Endofunction[com.pulumi.aws.waf.inputs.RateBasedRulePredicateArgs.Builder]*):
@@ -186,7 +182,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RegexMatchSetRegexMatchTupleArgs.Builder)
     /**
-     * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+     * @param fieldToMatch Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatch(args: Endofunction[com.pulumi.aws.waf.inputs.RegexMatchSetRegexMatchTupleFieldToMatchArgs.Builder]):
@@ -196,7 +192,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RegexMatchSetState.Builder)
     /**
-     * @param regexMatchTuples The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * @param regexMatchTuples Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `regexMatchTuple` Block below for details.
      * @return builder
      */
     inline def regexMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.RegexMatchSetRegexMatchTupleArgs.Builder]*):
@@ -206,7 +202,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RuleGroupActivatedRuleArgs.Builder)
     /**
-     * @param action Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+     * @param action Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
      * @return builder
      */
     inline def action(args: Endofunction[com.pulumi.aws.waf.inputs.RuleGroupActivatedRuleActionArgs.Builder]):
@@ -216,7 +212,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RuleGroupState.Builder)
     /**
-     * @param activatedRules A list of activated rules, see below
+     * @param activatedRules Set of activated rules. See `activatedRule` Block below for details.
      * @return builder
      */
     inline def activatedRules(args: Endofunction[com.pulumi.aws.waf.inputs.RuleGroupActivatedRuleArgs.Builder]*):
@@ -226,7 +222,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.RuleState.Builder)
     /**
-     * @param predicates The objects to include in a rule (documented below).
+     * @param predicates Objects to include in a rule. See `predicates` Block below for details.
      * @return builder
      */
     inline def predicates(args: Endofunction[com.pulumi.aws.waf.inputs.RulePredicateArgs.Builder]*):
@@ -236,7 +232,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.SizeConstraintSetSizeConstraintArgs.Builder)
     /**
-     * @param fieldToMatch Parameter that specifies where in a web request to look for the size constraint.
+     * @param fieldToMatch Parameter that specifies where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatch(args: Endofunction[com.pulumi.aws.waf.inputs.SizeConstraintSetSizeConstraintFieldToMatchArgs.Builder]):
@@ -246,7 +242,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.SizeConstraintSetState.Builder)
     /**
-     * @param sizeConstraints Parts of web requests that you want to inspect the size of.
+     * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * @return builder
      */
     inline def sizeConstraints(args: Endofunction[com.pulumi.aws.waf.inputs.SizeConstraintSetSizeConstraintArgs.Builder]*):
@@ -256,7 +252,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.SqlInjectionMatchSetSqlInjectionMatchTupleArgs.Builder)
     /**
-     * @param fieldToMatch Specifies where in a web request to look for snippets of malicious SQL code.
+     * @param fieldToMatch Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatch(args: Endofunction[com.pulumi.aws.waf.inputs.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs.Builder]):
@@ -266,7 +262,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.SqlInjectionMatchSetState.Builder)
     /**
-     * @param sqlInjectionMatchTuples The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * @param sqlInjectionMatchTuples Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      * @return builder
      */
     inline def sqlInjectionMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.SqlInjectionMatchSetSqlInjectionMatchTupleArgs.Builder]*):
@@ -276,7 +272,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationArgs.Builder)
     /**
-     * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+     * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
      * @return builder
      */
     inline def redactedFields(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationRedactedFieldsArgs.Builder]):
@@ -286,7 +282,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationRedactedFieldsArgs.Builder)
     /**
-     * @param fieldToMatches Set of configuration blocks for fields to redact. Detailed below.
+     * @param fieldToMatches Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatches(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs.Builder]*):
@@ -296,7 +292,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.WebAclRuleArgs.Builder)
     /**
-     * @param action The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`.
+     * @param action Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` Block below for details.
      * @return builder
      */
     inline def action(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclRuleActionArgs.Builder]):
@@ -305,7 +301,7 @@ object waf_ext:
       builder.action(args(argsBuilder).build)
 
     /**
-     * @param overrideAction Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`.
+     * @param overrideAction Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `overrideAction` Block below for details.
      * @return builder
      */
     inline def overrideAction(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclRuleOverrideActionArgs.Builder]):
@@ -315,7 +311,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.WebAclState.Builder)
     /**
-     * @param defaultAction Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+     * @param defaultAction Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * @return builder
      */
     inline def defaultAction(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclDefaultActionArgs.Builder]):
@@ -324,7 +320,7 @@ object waf_ext:
       builder.defaultAction(args(argsBuilder).build)
 
     /**
-     * @param loggingConfiguration Configuration block to enable WAF logging. Detailed below.
+     * @param loggingConfiguration Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * @return builder
      */
     inline def loggingConfiguration(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclLoggingConfigurationArgs.Builder]):
@@ -333,7 +329,7 @@ object waf_ext:
       builder.loggingConfiguration(args(argsBuilder).build)
 
     /**
-     * @param rules Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+     * @param rules Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
      * @return builder
      */
     inline def rules(args: Endofunction[com.pulumi.aws.waf.inputs.WebAclRuleArgs.Builder]*):
@@ -343,7 +339,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.XssMatchSetState.Builder)
     /**
-     * @param xssMatchTuples The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * @param xssMatchTuples Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
      * @return builder
      */
     inline def xssMatchTuples(args: Endofunction[com.pulumi.aws.waf.inputs.XssMatchSetXssMatchTupleArgs.Builder]*):
@@ -353,7 +349,7 @@ object waf_ext:
 
   extension (builder: com.pulumi.aws.waf.inputs.XssMatchSetXssMatchTupleArgs.Builder)
     /**
-     * @param fieldToMatch Specifies where in a web request to look for cross-site scripting attacks.
+     * @param fieldToMatch Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * @return builder
      */
     inline def fieldToMatch(args: Endofunction[com.pulumi.aws.waf.inputs.XssMatchSetXssMatchTupleFieldToMatchArgs.Builder]):

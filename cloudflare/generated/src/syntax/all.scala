@@ -14,6 +14,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.activeSchema
 export ko_pulumi.cloudflare.cloudflare_ext.activityLog
 export ko_pulumi.cloudflare.cloudflare_ext.adaptiveRouting
 export ko_pulumi.cloudflare.cloudflare_ext.additionalRoutes
+export ko_pulumi.cloudflare.cloudflare_ext.agents
 export ko_pulumi.cloudflare.cloudflare_ext.aiAgents
 export ko_pulumi.cloudflare.cloudflare_ext.aiGatewayProvider
 export ko_pulumi.cloudflare.cloudflare_ext.algorithms
@@ -115,6 +116,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.customKey
 export ko_pulumi.cloudflare.cloudflare_ext.customMetadatas
 export ko_pulumi.cloudflare.cloudflare_ext.customPages
 export ko_pulumi.cloudflare.cloudflare_ext.customRemoteIdentities
+export ko_pulumi.cloudflare.cloudflare_ext.d1
 export ko_pulumi.cloudflare.cloudflare_ext.data
 export ko_pulumi.cloudflare.cloudflare_ext.dataset
 export ko_pulumi.cloudflare.cloudflare_ext.dcvDelegationRecords
@@ -482,6 +484,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.uploads
 export ko_pulumi.cloudflare.cloudflare_ext.upstreams
 export ko_pulumi.cloudflare.cloudflare_ext.uri
 export ko_pulumi.cloudflare.cloudflare_ext.usageEvents
+export ko_pulumi.cloudflare.cloudflare_ext.usedBies
 export ko_pulumi.cloudflare.cloudflare_ext.user
 export ko_pulumi.cloudflare.cloudflare_ext.userRiskScore
 export ko_pulumi.cloudflare.cloudflare_ext.validationData

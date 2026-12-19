@@ -38,7 +38,7 @@ object networksecuritymanager_ext:
       builder.configuration(args(argsBuilder).build)
 
     /**
-     * @param templateOrRules Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * @param templateOrRules Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      * 
      * &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      * @return builder
@@ -125,6 +125,15 @@ object networksecuritymanager_ext:
 
   extension (builder: com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationArgs.Builder)
     /**
+     * @param igwFirewallConfig Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+     * @return builder
+     */
+    inline def igwFirewallConfig(args: Endofunction[com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs.Builder]):
+        com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationArgs.Builder =
+      val argsBuilder = com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs.builder
+      builder.igwFirewallConfig(args(argsBuilder).build)
+
+    /**
      * @param wafConfig AWS WAF-specific settings. Required for `WAF` policies. See `wafConfig` below.
      * @return builder
      */
@@ -132,6 +141,16 @@ object networksecuritymanager_ext:
         com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationArgs.Builder =
       val argsBuilder = com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationWafConfigArgs.builder
       builder.wafConfig(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs.Builder)
+    /**
+     * @param subnetConnectivityOverrides Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+     * @return builder
+     */
+    inline def subnetConnectivityOverrides(args: Endofunction[com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs.Builder]*):
+        com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs.Builder =
+      def argsBuilder = com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs.builder
+      builder.subnetConnectivityOverrides(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.networksecuritymanager.inputs.PolicyState.Builder)
     /**
@@ -144,7 +163,7 @@ object networksecuritymanager_ext:
       builder.configuration(args(argsBuilder).build)
 
     /**
-     * @param templateOrRules Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * @param templateOrRules Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      * 
      * &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      * @return builder

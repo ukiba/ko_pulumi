@@ -19,12 +19,12 @@ package build
 
 import mill.*, scalalib.*, publish.*
 
-val pulumiJavaVersion       = "1.40.5"
+val pulumiJavaVersion       = "1.40.7"
 
-val pulumiAwsVersion        = "7.55.0"
+val pulumiAwsVersion        = "7.58.0"
 val pulumiGcpVersion        = "10.6.0"
 val pulumiAzureVersion      = "6.40.2"
-val pulumiCloudflareVersion = "6.24.0"
+val pulumiCloudflareVersion = "6.25.0"
 
 val pulumiPostgresqlVersion = "3.18.3"
 
@@ -157,7 +157,7 @@ object core extends ScalaModuleEx with PublishModule:
   def pomSettings = pomSettingsBase.copy(description = s"Helpers for Pulumi ${pomSettingsBase.description}")
 
   object test extends ScalaTests with TestModule.Munit:
-    def mvnDeps = Seq(mvn"org.scalameta::munit::1.3.6")
+    def mvnDeps = Seq(mvn"org.scalameta::munit::1.3.7")
 
     // "/resources.index" is generated since mill keeps resources in their own classpath directory,
     // apart from the classes directory that protectionDomain.getCodeSource points to

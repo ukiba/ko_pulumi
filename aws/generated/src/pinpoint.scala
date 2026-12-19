@@ -172,6 +172,18 @@ object pinpoint:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Manages the AWS End User Messaging SMS account default protect configuration. AWS applies the account default&#39;s country rules to every message that doesn&#39;t specify another protect configuration, including messages sent through Amazon SNS and Amazon Cognito.
+   * 
+   * &gt; **Note:** An account has one default protect configuration per Region. Creating this resource replaces any existing account default, and destroying it leaves the account without one.
+   */
+  inline def Smsvoicev2AccountDefaultProtectConfiguration(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.pinpoint.Smsvoicev2AccountDefaultProtectConfigurationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.pinpoint.Smsvoicev2AccountDefaultProtectConfigurationArgs.builder
+    com.pulumi.aws.pinpoint.Smsvoicev2AccountDefaultProtectConfiguration(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
   /** Manages an AWS End User Messaging SMS Configuration Set. */
   inline def Smsvoicev2ConfigurationSet(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.aws.pinpoint.Smsvoicev2ConfigurationSetArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -275,6 +287,14 @@ object pinpoint:
       case None =>
     com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfiguration(name,
         argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /** Manages an AWS End User Messaging SMS Protect Configuration Association. The association applies a protect configuration&#39;s country rules to messages sent through a configuration set. */
+  inline def Smsvoicev2ProtectConfigurationAssociation(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfigurationAssociationArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfigurationAssociationArgs.builder
+    com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfigurationAssociation(name,
+        args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /** Manages an AWS End User Messaging SMS Resource Policy. */

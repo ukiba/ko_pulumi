@@ -955,7 +955,13 @@ object ec2:
       com.pulumi.aws.ec2.Ec2Functions.getManagedPrefixListsPlain(args(argsBuilder).build,
           invokeOptions(InvokeOptions.builder).build)
 
-    /** Provides details about a specific VPC NAT Gateway. */
+    /**
+     * Provides details about a specific VPC NAT Gateway.
+     * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     */
     inline def getNatGateway(args: Endofunction[com.pulumi.aws.ec2.inputs.GetNatGatewayArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOutputOptions.Builder] = identity):
         com.pulumi.core.Output[com.pulumi.aws.ec2.outputs.GetNatGatewayResult] =
@@ -963,7 +969,13 @@ object ec2:
       com.pulumi.aws.ec2.Ec2Functions.getNatGateway(args(argsBuilder).build,
           invokeOptions(InvokeOutputOptions.Builder()).build)
 
-    /** Provides details about a specific VPC NAT Gateway. */
+    /**
+     * Provides details about a specific VPC NAT Gateway.
+     * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     */
     inline def getNatGatewayPlain(args: Endofunction[com.pulumi.aws.ec2.inputs.GetNatGatewayPlainArgs.Builder] = identity,
         invokeOptions: Endofunction[InvokeOptions.Builder] = identity):
         java.util.concurrent.CompletableFuture[com.pulumi.aws.ec2.outputs.GetNatGatewayResult] =

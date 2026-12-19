@@ -19,7 +19,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.FirewallArgs.Builder)
     /**
-     * @param availabilityZoneMappings Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * @param availabilityZoneMappings Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      * @return builder
      */
     inline def availabilityZoneMappings(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallAvailabilityZoneMappingArgs.Builder]*):
@@ -28,7 +28,7 @@ object networkfirewall_ext:
       builder.availabilityZoneMappings(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallEncryptionConfigurationArgs.Builder]):
@@ -37,7 +37,7 @@ object networkfirewall_ext:
       builder.encryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param subnetMappings Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * @param subnetMappings Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      * @return builder
      */
     inline def subnetMappings(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallSubnetMappingArgs.Builder]*):
@@ -47,7 +47,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.FirewallPolicyArgs.Builder)
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyEncryptionConfigurationArgs.Builder]):
@@ -56,7 +56,7 @@ object networkfirewall_ext:
       builder.encryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * @return builder
      */
     inline def firewallPolicy(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs.Builder]):
@@ -72,7 +72,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.LoggingConfigurationArgs.Builder)
     /**
-     * @param loggingConfiguration A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * @param loggingConfiguration Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * @return builder
      */
     inline def loggingConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.LoggingConfigurationLoggingConfigurationArgs.Builder]):
@@ -82,7 +82,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.RuleGroupArgs.Builder)
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupEncryptionConfigurationArgs.Builder]):
@@ -91,7 +91,7 @@ object networkfirewall_ext:
       builder.encryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param ruleGroup A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * @param ruleGroup Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * @return builder
      */
     inline def ruleGroup(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupArgs.Builder]):
@@ -127,7 +127,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.VpcEndpointAssociationArgs.Builder)
     /**
-     * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * @return builder
      */
     inline def subnetMapping(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.VpcEndpointAssociationSubnetMappingArgs.Builder]):
@@ -196,7 +196,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs.Builder)
     /**
-     * @param policyVariables . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+     * @param policyVariables Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
      * @return builder
      */
     inline def policyVariables(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyPolicyVariablesArgs.Builder]):
@@ -205,7 +205,7 @@ object networkfirewall_ext:
       builder.policyVariables(args(argsBuilder).build)
 
     /**
-     * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+     * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
      * @return builder
      */
     inline def route53ResolvedIpValidation(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs.Builder]):
@@ -214,7 +214,7 @@ object networkfirewall_ext:
       builder.route53ResolvedIpValidation(args(argsBuilder).build)
 
     /**
-     * @param statefulEngineOptions A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+     * @param statefulEngineOptions Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
      * @return builder
      */
     inline def statefulEngineOptions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs.Builder]):
@@ -223,7 +223,7 @@ object networkfirewall_ext:
       builder.statefulEngineOptions(args(argsBuilder).build)
 
     /**
-     * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+     * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
      * @return builder
      */
     inline def statefulRuleGroupReferences(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs.Builder]*):
@@ -232,7 +232,7 @@ object networkfirewall_ext:
       builder.statefulRuleGroupReferences(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+     * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
      * @return builder
      */
     inline def statelessCustomActions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionArgs.Builder]*):
@@ -241,7 +241,7 @@ object networkfirewall_ext:
       builder.statelessCustomActions(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+     * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
      * @return builder
      */
     inline def statelessRuleGroupReferences(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs.Builder]*):
@@ -257,7 +257,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs.Builder)
     /**
-     * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
      * @return builder
      */
     inline def ipSet(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs.Builder]):
@@ -267,7 +267,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs.Builder)
     /**
-     * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+     * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
      * @return builder
      */
     inline def flowTimeouts(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs.Builder]):
@@ -277,7 +277,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs.Builder)
     /**
-     * @param override Configuration block for override values
+     * @param override Configuration block for override values. See `override` Block below for details.
      * @return builder
      */
     inline def `override`(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs.Builder]):
@@ -287,7 +287,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs.Builder)
     /**
-     * @param publishMetricAction A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+     * @param publishMetricAction Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` Block below for details.
      * @return builder
      */
     inline def publishMetricAction(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs.Builder]):
@@ -297,7 +297,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs.Builder)
     /**
-     * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+     * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
      * @return builder
      */
     inline def dimensions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs.Builder]*):
@@ -307,7 +307,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionArgs.Builder)
     /**
-     * @param actionDefinition A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+     * @param actionDefinition Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
      * @return builder
      */
     inline def actionDefinition(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs.Builder]):
@@ -317,7 +317,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallPolicyState.Builder)
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyEncryptionConfigurationArgs.Builder]):
@@ -326,7 +326,7 @@ object networkfirewall_ext:
       builder.encryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * @return builder
      */
     inline def firewallPolicy(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs.Builder]):
@@ -336,7 +336,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.FirewallState.Builder)
     /**
-     * @param availabilityZoneMappings Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * @param availabilityZoneMappings Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      * @return builder
      */
     inline def availabilityZoneMappings(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallAvailabilityZoneMappingArgs.Builder]*):
@@ -345,7 +345,7 @@ object networkfirewall_ext:
       builder.availabilityZoneMappings(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallEncryptionConfigurationArgs.Builder]):
@@ -363,7 +363,7 @@ object networkfirewall_ext:
       builder.firewallStatuses(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param subnetMappings Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * @param subnetMappings Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      * @return builder
      */
     inline def subnetMappings(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.FirewallSubnetMappingArgs.Builder]*):
@@ -379,7 +379,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.LoggingConfigurationLoggingConfigurationArgs.Builder)
     /**
-     * @param logDestinationConfigs Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+     * @param logDestinationConfigs Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
      * @return builder
      */
     inline def logDestinationConfigs(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs.Builder]*):
@@ -389,7 +389,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.LoggingConfigurationState.Builder)
     /**
-     * @param loggingConfiguration A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * @param loggingConfiguration Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * @return builder
      */
     inline def loggingConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.LoggingConfigurationLoggingConfigurationArgs.Builder]):
@@ -399,7 +399,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupArgs.Builder)
     /**
-     * @param referenceSets A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+     * @param referenceSets Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
      * @return builder
      */
     inline def referenceSets(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsArgs.Builder]):
@@ -408,7 +408,7 @@ object networkfirewall_ext:
       builder.referenceSets(args(argsBuilder).build)
 
     /**
-     * @param ruleVariables A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+     * @param ruleVariables Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
      * @return builder
      */
     inline def ruleVariables(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesArgs.Builder]):
@@ -417,7 +417,7 @@ object networkfirewall_ext:
       builder.ruleVariables(args(argsBuilder).build)
 
     /**
-     * @param rulesSource A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+     * @param rulesSource Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
      * @return builder
      */
     inline def rulesSource(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceArgs.Builder]):
@@ -426,7 +426,7 @@ object networkfirewall_ext:
       builder.rulesSource(args(argsBuilder).build)
 
     /**
-     * @param statefulRuleOptions A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+     * @param statefulRuleOptions Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
      * @return builder
      */
     inline def statefulRuleOptions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupStatefulRuleOptionsArgs.Builder]):
@@ -435,6 +435,10 @@ object networkfirewall_ext:
       builder.statefulRuleOptions(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsArgs.Builder)
+    /**
+     * @param ipSetReferences Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+     * @return builder
+     */
     inline def ipSetReferences(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs.Builder]*):
         com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsArgs.Builder =
       def argsBuilder = com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs.builder
@@ -442,7 +446,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs.Builder)
     /**
-     * @param ipSetReferences Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+     * @param ipSetReferences Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
      * @return builder
      */
     inline def ipSetReferences(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs.Builder]*):
@@ -452,7 +456,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesArgs.Builder)
     /**
-     * @param ipSets Set of configuration blocks that define IP address information. See IP Sets below for details.
+     * @param ipSets Set of configuration blocks that define IP address information. See `ipSets` below for details.
      * @return builder
      */
     inline def ipSets(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesIpSetArgs.Builder]*):
@@ -461,7 +465,7 @@ object networkfirewall_ext:
       builder.ipSets(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param portSets Set of configuration blocks that define port range information. See Port Sets below for details.
+     * @param portSets Set of configuration blocks that define port range information. See `portSets` below for details.
      * @return builder
      */
     inline def portSets(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesPortSetArgs.Builder]*):
@@ -471,7 +475,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesIpSetArgs.Builder)
     /**
-     * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` below for details.
      * @return builder
      */
     inline def ipSet(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs.Builder]):
@@ -481,7 +485,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesPortSetArgs.Builder)
     /**
-     * @param portSet A configuration block that defines a set of port ranges. See Port Set below for details.
+     * @param portSet Configuration block that defines a set of port ranges. See `portSet` below for details.
      * @return builder
      */
     inline def portSet(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs.Builder]):
@@ -491,7 +495,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceArgs.Builder)
     /**
-     * @param rulesSourceList A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+     * @param rulesSourceList Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
      * @return builder
      */
     inline def rulesSourceList(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceRulesSourceListArgs.Builder]):
@@ -500,7 +504,7 @@ object networkfirewall_ext:
       builder.rulesSourceList(args(argsBuilder).build)
 
     /**
-     * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+     * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
      * @return builder
      */
     inline def statefulRules(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatefulRuleArgs.Builder]*):
@@ -509,7 +513,7 @@ object networkfirewall_ext:
       builder.statefulRules(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param statelessRulesAndCustomActions A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+     * @param statelessRulesAndCustomActions Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
      * @return builder
      */
     inline def statelessRulesAndCustomActions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs.Builder]):
@@ -519,7 +523,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatefulRuleArgs.Builder)
     /**
-     * @param header A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+     * @param header Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
      * @return builder
      */
     inline def header(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs.Builder]):
@@ -528,7 +532,7 @@ object networkfirewall_ext:
       builder.header(args(argsBuilder).build)
 
     /**
-     * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+     * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
      * @return builder
      */
     inline def ruleOptions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs.Builder]*):
@@ -538,7 +542,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs.Builder)
     /**
-     * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+     * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
      * @return builder
      */
     inline def customActions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs.Builder]*):
@@ -547,7 +551,7 @@ object networkfirewall_ext:
       builder.customActions(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+     * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
      * @return builder
      */
     inline def statelessRules(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs.Builder]*):
@@ -557,7 +561,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs.Builder)
     /**
-     * @param publishMetricAction A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+     * @param publishMetricAction Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` below for details.
      * @return builder
      */
     inline def publishMetricAction(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs.Builder]):
@@ -567,7 +571,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs.Builder)
     /**
-     * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+     * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
      * @return builder
      */
     inline def dimensions(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs.Builder]*):
@@ -577,7 +581,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs.Builder)
     /**
-     * @param actionDefinition A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+     * @param actionDefinition Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` below for details.
      * @return builder
      */
     inline def actionDefinition(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs.Builder]):
@@ -587,7 +591,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs.Builder)
     /**
-     * @param ruleDefinition A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+     * @param ruleDefinition Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
      * @return builder
      */
     inline def ruleDefinition(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs.Builder]):
@@ -597,7 +601,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs.Builder)
     /**
-     * @param matchAttributes A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+     * @param matchAttributes Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
      * @return builder
      */
     inline def matchAttributes(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs.Builder]):
@@ -607,7 +611,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs.Builder)
     /**
-     * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+     * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPort` below for details.
      * @return builder
      */
     inline def destinationPorts(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs.Builder]*):
@@ -616,7 +620,7 @@ object networkfirewall_ext:
       builder.destinationPorts(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
      * @return builder
      */
     inline def destinations(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs.Builder]*):
@@ -625,7 +629,7 @@ object networkfirewall_ext:
       builder.destinations(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+     * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePort` below for details.
      * @return builder
      */
     inline def sourcePorts(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs.Builder]*):
@@ -634,7 +638,7 @@ object networkfirewall_ext:
       builder.sourcePorts(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
      * @return builder
      */
     inline def sources(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs.Builder]*):
@@ -653,7 +657,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.RuleGroupState.Builder)
     /**
-     * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * @return builder
      */
     inline def encryptionConfiguration(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupEncryptionConfigurationArgs.Builder]):
@@ -662,7 +666,7 @@ object networkfirewall_ext:
       builder.encryptionConfiguration(args(argsBuilder).build)
 
     /**
-     * @param ruleGroup A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * @param ruleGroup Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * @return builder
      */
     inline def ruleGroup(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.RuleGroupRuleGroupArgs.Builder]):
@@ -672,7 +676,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationState.Builder)
     /**
-     * @param certificateAuthorities Certificate Manager certificate block. See Certificate Authority below for details.
+     * @param certificateAuthorities Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      * @return builder
      */
     inline def certificateAuthorities(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationCertificateAuthorityArgs.Builder]*):
@@ -681,7 +685,7 @@ object networkfirewall_ext:
       builder.certificateAuthorities(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      * @return builder
      */
     inline def certificates(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationCertificateArgs.Builder]*):
@@ -754,7 +758,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeArgs.Builder)
     /**
-     * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+     * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
      * @return builder
      */
     inline def destinationPorts(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs.Builder]*):
@@ -763,7 +767,7 @@ object networkfirewall_ext:
       builder.destinationPorts(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
      * @return builder
      */
     inline def destinations(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs.Builder]*):
@@ -772,7 +776,7 @@ object networkfirewall_ext:
       builder.destinations(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+     * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
      * @return builder
      */
     inline def sourcePorts(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs.Builder]*):
@@ -781,7 +785,7 @@ object networkfirewall_ext:
       builder.sourcePorts(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
      * @return builder
      */
     inline def sources(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs.Builder]*):
@@ -791,7 +795,7 @@ object networkfirewall_ext:
 
   extension (builder: com.pulumi.aws.networkfirewall.inputs.VpcEndpointAssociationState.Builder)
     /**
-     * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * @return builder
      */
     inline def subnetMapping(args: Endofunction[com.pulumi.aws.networkfirewall.inputs.VpcEndpointAssociationSubnetMappingArgs.Builder]):

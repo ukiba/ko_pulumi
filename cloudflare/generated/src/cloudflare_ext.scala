@@ -654,7 +654,7 @@ object cloudflare_ext:
       builder.actions(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param matchers Matching patterns to forward to your actions.
+     * @param matchers Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * @return builder
      */
     inline def matchers(args: Endofunction[com.pulumi.cloudflare.inputs.EmailRoutingRuleMatcherArgs.Builder]*):
@@ -1237,6 +1237,10 @@ object cloudflare_ext:
       builder.rules(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.cloudflare.QueueArgs.Builder)
+    /**
+     * @param settings Optional delivery and message retention settings for the new queue.
+     * @return builder
+     */
     inline def settings(args: Endofunction[com.pulumi.cloudflare.inputs.QueueSettingsArgs.Builder]):
         com.pulumi.cloudflare.QueueArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.QueueSettingsArgs.builder
@@ -1520,7 +1524,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.TeamsRuleArgs.Builder)
     /**
-     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * @return builder
      */
     inline def expiration(args: Endofunction[com.pulumi.cloudflare.inputs.TeamsRuleExpirationArgs.Builder]):
@@ -1774,7 +1778,7 @@ object cloudflare_ext:
       builder.packageDependencies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * @return builder
      */
     inline def placement(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerScriptPlacementArgs.Builder]):
@@ -1811,7 +1815,10 @@ object cloudflare_ext:
       builder.assets(args(argsBuilder).build)
 
     /**
-     * @param bindings List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @param bindings Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * @return builder
      */
     inline def bindings(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerVersionBindingArgs.Builder]*):
@@ -2015,7 +2022,7 @@ object cloudflare_ext:
       builder.packageDependencies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * @return builder
      */
     inline def placement(args: Endofunction[com.pulumi.cloudflare.inputs.WorkersScriptPlacementArgs.Builder]):
@@ -2493,7 +2500,7 @@ object cloudflare_ext:
       builder.serviceModeV2(args(argsBuilder).build)
 
     /**
-     * @param virtualNetworks Virtual network access settings for the device.
+     * @param virtualNetworks Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtualNetworks` for the first time; either may be omitted when updating an existing configuration.
      * @return builder
      */
     inline def virtualNetworks(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustDeviceDefaultProfileVirtualNetworksArgs.Builder]):
@@ -2707,7 +2714,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.ZeroTrustGatewayPolicyArgs.Builder)
     /**
-     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * @return builder
      */
     inline def expiration(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustGatewayPolicyExpirationArgs.Builder]):
@@ -2890,6 +2897,16 @@ object cloudflare_ext:
         com.pulumi.cloudflare.ZoneTracingRulesArgs.Builder =
       def argsBuilder = com.pulumi.cloudflare.inputs.ZoneTracingRulesRuleArgs.builder
       builder.rules(args.map(_(argsBuilder).build)*)
+
+  extension (builder: com.pulumi.cloudflare.inputs.AccessApplicationDestinationArgs.Builder)
+    /**
+     * @param overrides Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * @return builder
+     */
+    inline def overrides(args: Endofunction[com.pulumi.cloudflare.inputs.AccessApplicationDestinationOverrideArgs.Builder]*):
+        com.pulumi.cloudflare.inputs.AccessApplicationDestinationArgs.Builder =
+      def argsBuilder = com.pulumi.cloudflare.inputs.AccessApplicationDestinationOverrideArgs.builder
+      builder.overrides(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.cloudflare.inputs.AccessApplicationOauthConfigurationArgs.Builder)
     /**
@@ -5047,6 +5064,15 @@ object cloudflare_ext:
       builder.boostBies(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsArgs.Builder)
+    /**
+     * @param d1 D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     * @return builder
+     */
+    inline def d1(args: Endofunction[com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsD1Args.Builder]):
+        com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsD1Args.builder
+      builder.d1(args(argsBuilder).build)
+
     inline def webCrawler(args: Endofunction[com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsWebCrawlerArgs.Builder]):
         com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsWebCrawlerArgs.builder
@@ -5722,7 +5748,7 @@ object cloudflare_ext:
       builder.actions(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param matchers Matching patterns to forward to your actions.
+     * @param matchers Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * @return builder
      */
     inline def matchers(args: Endofunction[com.pulumi.cloudflare.inputs.EmailRoutingRuleMatcherArgs.Builder]*):
@@ -8327,6 +8353,15 @@ object cloudflare_ext:
       val argsBuilder = com.pulumi.cloudflare.inputs.PipelineSinkSchemaArgs.builder
       builder.schema(args(argsBuilder).build)
 
+    /**
+     * @param usedBies Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * @return builder
+     */
+    inline def usedBies(args: Endofunction[com.pulumi.cloudflare.inputs.PipelineSinkUsedByArgs.Builder]*):
+        com.pulumi.cloudflare.inputs.PipelineSinkState.Builder =
+      def argsBuilder = com.pulumi.cloudflare.inputs.PipelineSinkUsedByArgs.builder
+      builder.usedBies(args.map(_(argsBuilder).build)*)
+
   extension (builder: com.pulumi.cloudflare.inputs.PipelineState.Builder)
     /**
      * @param tables List of streams and sinks used by this pipeline.
@@ -8439,6 +8474,10 @@ object cloudflare_ext:
       def argsBuilder = com.pulumi.cloudflare.inputs.QueueProducerArgs.builder
       builder.producers(args.map(_(argsBuilder).build)*)
 
+    /**
+     * @param settings Optional delivery and message retention settings for the new queue.
+     * @return builder
+     */
     inline def settings(args: Endofunction[com.pulumi.cloudflare.inputs.QueueSettingsArgs.Builder]):
         com.pulumi.cloudflare.inputs.QueueState.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.QueueSettingsArgs.builder
@@ -9586,6 +9625,25 @@ object cloudflare_ext:
       val argsBuilder = com.pulumi.cloudflare.inputs.TeamsAccountSettingsTlsDecryptArgs.builder
       builder.tlsDecrypt(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs.Builder)
+    /**
+     * @param certificate Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     * @return builder
+     */
+    inline def certificate(args: Endofunction[com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsCertificateArgs.Builder]):
+        com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsCertificateArgs.builder
+      builder.certificate(args(argsBuilder).build)
+
+    /**
+     * @param tlsDecrypt Specify whether to inspect encrypted HTTP traffic.
+     * @return builder
+     */
+    inline def tlsDecrypt(args: Endofunction[com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsTlsDecryptArgs.Builder]):
+        com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsTlsDecryptArgs.builder
+      builder.tlsDecrypt(args(argsBuilder).build)
+
   extension (builder: com.pulumi.cloudflare.inputs.TeamsAccountState.Builder)
     /**
      * @param settings Specify account settings.
@@ -9825,7 +9883,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.TeamsRuleState.Builder)
     /**
-     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * @return builder
      */
     inline def expiration(args: Endofunction[com.pulumi.cloudflare.inputs.TeamsRuleExpirationArgs.Builder]):
@@ -10083,6 +10141,15 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkerObservabilityArgs.Builder)
     /**
+     * @param agents Agents observability settings for the Worker.
+     * @return builder
+     */
+    inline def agents(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerObservabilityAgentsArgs.Builder]):
+        com.pulumi.cloudflare.inputs.WorkerObservabilityArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.WorkerObservabilityAgentsArgs.builder
+      builder.agents(args(argsBuilder).build)
+
+    /**
      * @param issues Real-time Issues settings for the Worker.
      * @return builder
      */
@@ -10156,6 +10223,15 @@ object cloudflare_ext:
       builder.tailConsumers(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityArgs.Builder)
+    /**
+     * @param agents Agents observability settings for the Worker.
+     * @return builder
+     */
+    inline def agents(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs.Builder]):
+        com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs.builder
+      builder.agents(args(argsBuilder).build)
+
     /**
      * @param issues Real-time Issues settings for the Worker.
      * @return builder
@@ -10279,6 +10355,15 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkerScriptBindingOutboundArgs.Builder)
     /**
+     * @param params Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+     * @return builder
+     */
+    inline def params(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerScriptBindingOutboundParamArgs.Builder]*):
+        com.pulumi.cloudflare.inputs.WorkerScriptBindingOutboundArgs.Builder =
+      def argsBuilder = com.pulumi.cloudflare.inputs.WorkerScriptBindingOutboundParamArgs.builder
+      builder.params(args.map(_(argsBuilder).build)*)
+
+    /**
      * @param worker Outbound worker.
      * @return builder
      */
@@ -10346,6 +10431,15 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkerScriptObservabilityArgs.Builder)
     /**
+     * @param agents Agents observability settings for the Worker.
+     * @return builder
+     */
+    inline def agents(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerScriptObservabilityAgentsArgs.Builder]):
+        com.pulumi.cloudflare.inputs.WorkerScriptObservabilityArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.WorkerScriptObservabilityAgentsArgs.builder
+      builder.agents(args(argsBuilder).build)
+
+    /**
      * @param issues Real-time Issues settings for the Worker.
      * @return builder
      */
@@ -10374,7 +10468,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkerScriptPlacementArgs.Builder)
     /**
-     * @param targets Array of placement targets (currently limited to single target).
+     * @param targets Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * @return builder
      */
     inline def targets(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerScriptPlacementTargetArgs.Builder]*):
@@ -10477,7 +10571,7 @@ object cloudflare_ext:
       builder.packageDependencies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * @return builder
      */
     inline def placement(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerScriptPlacementArgs.Builder]):
@@ -10722,7 +10816,10 @@ object cloudflare_ext:
       builder.assets(args(argsBuilder).build)
 
     /**
-     * @param bindings List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @param bindings Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * @return builder
      */
     inline def bindings(args: Endofunction[com.pulumi.cloudflare.inputs.WorkerVersionBindingArgs.Builder]*):
@@ -10889,6 +10986,15 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkersScriptBindingOutboundArgs.Builder)
     /**
+     * @param params Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+     * @return builder
+     */
+    inline def params(args: Endofunction[com.pulumi.cloudflare.inputs.WorkersScriptBindingOutboundParamArgs.Builder]*):
+        com.pulumi.cloudflare.inputs.WorkersScriptBindingOutboundArgs.Builder =
+      def argsBuilder = com.pulumi.cloudflare.inputs.WorkersScriptBindingOutboundParamArgs.builder
+      builder.params(args.map(_(argsBuilder).build)*)
+
+    /**
      * @param worker Outbound worker.
      * @return builder
      */
@@ -10956,6 +11062,15 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkersScriptObservabilityArgs.Builder)
     /**
+     * @param agents Agents observability settings for the Worker.
+     * @return builder
+     */
+    inline def agents(args: Endofunction[com.pulumi.cloudflare.inputs.WorkersScriptObservabilityAgentsArgs.Builder]):
+        com.pulumi.cloudflare.inputs.WorkersScriptObservabilityArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.WorkersScriptObservabilityAgentsArgs.builder
+      builder.agents(args(argsBuilder).build)
+
+    /**
      * @param issues Real-time Issues settings for the Worker.
      * @return builder
      */
@@ -10984,7 +11099,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.WorkersScriptPlacementArgs.Builder)
     /**
-     * @param targets Array of placement targets (currently limited to single target).
+     * @param targets Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * @return builder
      */
     inline def targets(args: Endofunction[com.pulumi.cloudflare.inputs.WorkersScriptPlacementTargetArgs.Builder]*):
@@ -11087,7 +11202,7 @@ object cloudflare_ext:
       builder.packageDependencies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * @param placement Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * @return builder
      */
     inline def placement(args: Endofunction[com.pulumi.cloudflare.inputs.WorkersScriptPlacementArgs.Builder]):
@@ -11201,6 +11316,16 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.ZeroTrustAccessAiControlsMcpServerState.Builder =
       def argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustAccessAiControlsMcpServerUpdatedToolArgs.builder
       builder.updatedTools(args.map(_(argsBuilder).build)*)
+
+  extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationDestinationArgs.Builder)
+    /**
+     * @param overrides Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * @return builder
+     */
+    inline def overrides(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationDestinationOverrideArgs.Builder]*):
+        com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationDestinationArgs.Builder =
+      def argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationDestinationOverrideArgs.builder
+      builder.overrides(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationOauthConfigurationArgs.Builder)
     /**
@@ -13284,7 +13409,7 @@ object cloudflare_ext:
       builder.serviceModeV2(args(argsBuilder).build)
 
     /**
-     * @param virtualNetworks Virtual network access settings for the device.
+     * @param virtualNetworks Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtualNetworks` for the first time; either may be omitted when updating an existing configuration.
      * @return builder
      */
     inline def virtualNetworks(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustDeviceDefaultProfileVirtualNetworksArgs.Builder]):
@@ -13907,7 +14032,7 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustGatewayPolicyState.Builder)
     /**
-     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * @return builder
      */
     inline def expiration(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustGatewayPolicyExpirationArgs.Builder]):
@@ -14069,6 +14194,25 @@ object cloudflare_ext:
     inline def tlsDecrypt(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsTlsDecryptArgs.Builder]):
         com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsTlsDecryptArgs.builder
+      builder.tlsDecrypt(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs.Builder)
+    /**
+     * @param certificate Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     * @return builder
+     */
+    inline def certificate(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs.Builder]):
+        com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs.builder
+      builder.certificate(args(argsBuilder).build)
+
+    /**
+     * @param tlsDecrypt Specify whether to inspect encrypted HTTP traffic.
+     * @return builder
+     */
+    inline def tlsDecrypt(args: Endofunction[com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs.Builder]):
+        com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs.Builder =
+      val argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs.builder
       builder.tlsDecrypt(args(argsBuilder).build)
 
   extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsState.Builder)

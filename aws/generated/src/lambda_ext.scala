@@ -185,6 +185,15 @@ object lambda_ext:
 
   extension (builder: com.pulumi.aws.lambda.FunctionArgs.Builder)
     /**
+     * @param acceleratorConfig Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * @return builder
+     */
+    inline def acceleratorConfig(args: Endofunction[com.pulumi.aws.lambda.inputs.FunctionAcceleratorConfigArgs.Builder]):
+        com.pulumi.aws.lambda.FunctionArgs.Builder =
+      val argsBuilder = com.pulumi.aws.lambda.inputs.FunctionAcceleratorConfigArgs.builder
+      builder.acceleratorConfig(args(argsBuilder).build)
+
+    /**
      * @param capacityProviderConfig Configuration block for Lambda Capacity Provider. See below.
      * @return builder
      */
@@ -685,6 +694,15 @@ object lambda_ext:
       builder.timeouts(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.lambda.inputs.FunctionState.Builder)
+    /**
+     * @param acceleratorConfig Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * @return builder
+     */
+    inline def acceleratorConfig(args: Endofunction[com.pulumi.aws.lambda.inputs.FunctionAcceleratorConfigArgs.Builder]):
+        com.pulumi.aws.lambda.inputs.FunctionState.Builder =
+      val argsBuilder = com.pulumi.aws.lambda.inputs.FunctionAcceleratorConfigArgs.builder
+      builder.acceleratorConfig(args(argsBuilder).build)
+
     /**
      * @param capacityProviderConfig Configuration block for Lambda Capacity Provider. See below.
      * @return builder

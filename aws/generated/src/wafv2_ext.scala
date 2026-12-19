@@ -4,7 +4,7 @@ package aws
 object wafv2_ext:
   extension (builder: com.pulumi.aws.wafv2.RegexPatternSetArgs.Builder)
     /**
-     * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+     * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
      * @return builder
      */
     inline def regularExpressions(args: Endofunction[com.pulumi.aws.wafv2.inputs.RegexPatternSetRegularExpressionArgs.Builder]*):
@@ -133,7 +133,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.WebAclLoggingConfigurationArgs.Builder)
     /**
-     * @param loggingFilter Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+     * @param loggingFilter Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `loggingFilter` Block section below.
      * @return builder
      */
     inline def loggingFilter(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterArgs.Builder]):
@@ -142,7 +142,7 @@ object wafv2_ext:
       builder.loggingFilter(args(argsBuilder).build)
 
     /**
-     * @param redactedFields Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See Redacted Fields below for more details.
+     * @param redactedFields Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See `redactedFields` Block below for more details.
      * @return builder
      */
     inline def redactedFields(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationRedactedFieldArgs.Builder]*):
@@ -244,7 +244,7 @@ object wafv2_ext:
       builder.timeouts(args(argsBuilder).build)
 
     /**
-     * @param visibilityConfig Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * @param visibilityConfig Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * @return builder
      */
     inline def visibilityConfig(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationVisibilityConfigArgs.Builder]):
@@ -254,7 +254,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.RegexPatternSetState.Builder)
     /**
-     * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+     * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
      * @return builder
      */
     inline def regularExpressions(args: Endofunction[com.pulumi.aws.wafv2.inputs.RegexPatternSetRegularExpressionArgs.Builder]*):
@@ -3825,7 +3825,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterArgs.Builder)
     /**
-     * @param filters Filter(s) that you want to apply to the logs. See Filter below for more details.
+     * @param filters Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
      * @return builder
      */
     inline def filters(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterArgs.Builder]*):
@@ -3835,7 +3835,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterArgs.Builder)
     /**
-     * @param conditions Match condition(s) for the filter. See Condition below for more details.
+     * @param conditions Match condition(s) for the filter. See `condition` Block below for more details.
      * @return builder
      */
     inline def conditions(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionArgs.Builder]*):
@@ -3845,7 +3845,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionArgs.Builder)
     /**
-     * @param actionCondition Configuration for a single action condition. See Action Condition below for more details.
+     * @param actionCondition Configuration for a single action condition. See `actionCondition` Block below for more details.
      * @return builder
      */
     inline def actionCondition(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionArgs.Builder]):
@@ -3854,7 +3854,7 @@ object wafv2_ext:
       builder.actionCondition(args(argsBuilder).build)
 
     /**
-     * @param labelNameCondition Condition for a single label name. See Label Name Condition below for more details.
+     * @param labelNameCondition Condition for a single label name. See `labelNameCondition` Block below for more details.
      * @return builder
      */
     inline def labelNameCondition(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameConditionArgs.Builder]):
@@ -3882,7 +3882,7 @@ object wafv2_ext:
       builder.queryString(args(argsBuilder).build)
 
     /**
-     * @param singleHeader &#34;singleHeader&#34; refers to the redaction of a single header. For more information, please see the details below under Single Header.
+     * @param singleHeader &#34;singleHeader&#34; refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
      * @return builder
      */
     inline def singleHeader(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationRedactedFieldSingleHeaderArgs.Builder]):
@@ -3901,7 +3901,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationState.Builder)
     /**
-     * @param loggingFilter Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+     * @param loggingFilter Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `loggingFilter` Block section below.
      * @return builder
      */
     inline def loggingFilter(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationLoggingFilterArgs.Builder]):
@@ -3910,7 +3910,7 @@ object wafv2_ext:
       builder.loggingFilter(args(argsBuilder).build)
 
     /**
-     * @param redactedFields Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See Redacted Fields below for more details.
+     * @param redactedFields Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See `redactedFields` Block below for more details.
      * @return builder
      */
     inline def redactedFields(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclLoggingConfigurationRedactedFieldArgs.Builder]*):
@@ -4236,7 +4236,7 @@ object wafv2_ext:
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetArgs.Builder)
     /**
-     * @param requestInspection Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+     * @param requestInspection Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
      * @return builder
      */
     inline def requestInspection(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs.Builder]):
@@ -4272,10 +4272,6 @@ object wafv2_ext:
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldArgs.builder
       builder.emailField(args(argsBuilder).build)
 
-    /**
-     * @param passwordField Details about your login page password field. See below.
-     * @return builder
-     */
     inline def passwordField(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldArgs.builder
@@ -4290,10 +4286,6 @@ object wafv2_ext:
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsArgs.builder
       builder.phoneNumberFields(args(argsBuilder).build)
 
-    /**
-     * @param usernameField Details about your login page username field. See below.
-     * @return builder
-     */
     inline def usernameField(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldArgs.builder
@@ -4386,19 +4378,11 @@ object wafv2_ext:
       builder.responseInspection(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs.Builder)
-    /**
-     * @param passwordField Details about your login page password field. See below.
-     * @return builder
-     */
     inline def passwordField(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs.builder
       builder.passwordField(args(argsBuilder).build)
 
-    /**
-     * @param usernameField Details about your login page username field. See below.
-     * @return builder
-     */
     inline def usernameField(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs.builder
@@ -4548,10 +4532,6 @@ object wafv2_ext:
       builder.insertHeaders(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeArgs.Builder)
-    /**
-     * @param customRequestHandling Custom handling for challenge requests. See below.
-     * @return builder
-     */
     inline def customRequestHandling(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs.builder
@@ -4714,10 +4694,6 @@ object wafv2_ext:
       builder.insertHeaders(args.map(_(argsBuilder).build)*)
 
   extension (builder: com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeArgs.Builder)
-    /**
-     * @param customRequestHandling Custom handling for challenge requests. See below.
-     * @return builder
-     */
     inline def customRequestHandling(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs.Builder]):
         com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeArgs.Builder =
       val argsBuilder = com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs.builder
@@ -4788,7 +4764,7 @@ object wafv2_ext:
       builder.timeouts(args(argsBuilder).build)
 
     /**
-     * @param visibilityConfig Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * @param visibilityConfig Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * @return builder
      */
     inline def visibilityConfig(args: Endofunction[com.pulumi.aws.wafv2.inputs.WebAclRuleGroupAssociationVisibilityConfigArgs.Builder]):

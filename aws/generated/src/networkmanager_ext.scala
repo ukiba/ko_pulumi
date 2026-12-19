@@ -88,6 +88,10 @@ object networkmanager_ext:
       builder.options(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.ConnectPeerConfigurationArgs.Builder)
+    /**
+     * @param bgpConfigurations BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+     * @return builder
+     */
     inline def bgpConfigurations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.ConnectPeerConfigurationBgpConfigurationArgs.Builder]*):
         com.pulumi.aws.networkmanager.inputs.ConnectPeerConfigurationArgs.Builder =
       def argsBuilder = com.pulumi.aws.networkmanager.inputs.ConnectPeerConfigurationBgpConfigurationArgs.builder
@@ -104,7 +108,7 @@ object networkmanager_ext:
       builder.bgpOptions(args(argsBuilder).build)
 
     /**
-     * @param configurations Configuration of the Connect peer.
+     * @param configurations Configuration of the Connect peer. See `configuration` Block for details.
      * @return builder
      */
     inline def configurations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.ConnectPeerConfigurationArgs.Builder]*):
@@ -176,7 +180,7 @@ object networkmanager_ext:
       builder.attachmentRoutingPolicyRules(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param coreNetworkConfigurations The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it&#39;s created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+     * @param coreNetworkConfigurations Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it&#39;s created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
      * @return builder
      */
     inline def coreNetworkConfigurations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs.Builder]*):
@@ -203,7 +207,7 @@ object networkmanager_ext:
       builder.routingPolicies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param segmentActions A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+     * @param segmentActions Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
      * @return builder
      */
     inline def segmentActions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionArgs.Builder]*):
@@ -231,7 +235,7 @@ object networkmanager_ext:
       builder.action(args(argsBuilder).build)
 
     /**
-     * @param conditions A block argument. Detailed Below.
+     * @param conditions Block argument. Detailed Below.
      * @return builder
      */
     inline def conditions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentAttachmentPolicyCondition.Builder]*):
@@ -250,7 +254,7 @@ object networkmanager_ext:
       builder.action(args(argsBuilder).build)
 
     /**
-     * @param conditions A block argument. Detailed Below.
+     * @param conditions Block argument. Detailed Below.
      * @return builder
      */
     inline def conditions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs.Builder]*):
@@ -269,7 +273,7 @@ object networkmanager_ext:
       builder.action(args(argsBuilder).build)
 
     /**
-     * @param conditions A block argument. Detailed below.
+     * @param conditions Block argument. Detailed below.
      * @return builder
      */
     inline def conditions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition.Builder]*):
@@ -288,7 +292,7 @@ object networkmanager_ext:
       builder.action(args(argsBuilder).build)
 
     /**
-     * @param conditions A block argument. Detailed below.
+     * @param conditions Block argument. Detailed below.
      * @return builder
      */
     inline def conditions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs.Builder]*):
@@ -298,7 +302,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfiguration.Builder)
     /**
-     * @param edgeLocations A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+     * @param edgeLocations Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
      * @return builder
      */
     inline def edgeLocations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation.Builder]*):
@@ -308,7 +312,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs.Builder)
     /**
-     * @param edgeLocations A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+     * @param edgeLocations Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
      * @return builder
      */
     inline def edgeLocations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs.Builder]*):
@@ -336,7 +340,7 @@ object networkmanager_ext:
       builder.attachmentRoutingPolicyRules(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param coreNetworkConfigurations The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it&#39;s created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+     * @param coreNetworkConfigurations Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it&#39;s created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
      * @return builder
      */
     inline def coreNetworkConfigurations(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentCoreNetworkConfiguration.Builder]*):
@@ -363,7 +367,7 @@ object networkmanager_ext:
       builder.routingPolicies(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param segmentActions A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+     * @param segmentActions Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
      * @return builder
      */
     inline def segmentActions(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentAction.Builder]*):
@@ -402,7 +406,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule.Builder)
     /**
-     * @param ruleDefinition Defines the match conditions and actions for the rule. Detailed below.
+     * @param ruleDefinition Match conditions and actions for the rule. Detailed below.
      * @return builder
      */
     inline def ruleDefinition(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition.Builder]):
@@ -412,7 +416,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleArgs.Builder)
     /**
-     * @param ruleDefinition Defines the match conditions and actions for the rule. Detailed below.
+     * @param ruleDefinition Match conditions and actions for the rule. Detailed below.
      * @return builder
      */
     inline def ruleDefinition(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionArgs.Builder]):
@@ -469,7 +473,7 @@ object networkmanager_ext:
       builder.edgeLocationAssociation(args(argsBuilder).build)
 
     /**
-     * @param via The network function groups and any edge overrides associated with the action.
+     * @param via Network function groups and any edge overrides associated with the action. Detailed below.
      * @return builder
      */
     inline def via(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionVia.Builder]):
@@ -478,7 +482,7 @@ object networkmanager_ext:
       builder.via(args(argsBuilder).build)
 
     /**
-     * @param whenSentTo The destination segments for the `send-via` or `send-to` `action`.
+     * @param whenSentTo Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * @return builder
      */
     inline def whenSentTo(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo.Builder]):
@@ -497,7 +501,7 @@ object networkmanager_ext:
       builder.edgeLocationAssociation(args(argsBuilder).build)
 
     /**
-     * @param via The network function groups and any edge overrides associated with the action.
+     * @param via Network function groups and any edge overrides associated with the action. Detailed below.
      * @return builder
      */
     inline def via(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionViaArgs.Builder]):
@@ -506,7 +510,7 @@ object networkmanager_ext:
       builder.via(args(argsBuilder).build)
 
     /**
-     * @param whenSentTo The destination segments for the `send-via` or `send-to` `action`.
+     * @param whenSentTo Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * @return builder
      */
     inline def whenSentTo(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs.Builder]):
@@ -516,7 +520,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionVia.Builder)
     /**
-     * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+     * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
      * @return builder
      */
     inline def withEdgeOverrides(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride.Builder]*):
@@ -526,7 +530,7 @@ object networkmanager_ext:
 
   extension (builder: com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionViaArgs.Builder)
     /**
-     * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+     * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
      * @return builder
      */
     inline def withEdgeOverrides(args: Endofunction[com.pulumi.aws.networkmanager.inputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs.Builder]*):

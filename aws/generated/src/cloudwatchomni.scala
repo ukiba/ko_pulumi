@@ -47,6 +47,28 @@ object cloudwatchomni:
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
+  /**
+   * Manages an Amazon CloudWatch Omni alert.
+   * 
+   * An alert periodically evaluates a telemetry query in a space and sends notifications when its state changes.
+   */
+  inline def Alert(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.cloudwatchomni.AlertArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.cloudwatchomni.AlertArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.cloudwatchomni.Alert(name,
+        argsBuilder.build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
   /** Manages an Amazon CloudWatch Omni dashboard. */
   inline def Dashboard(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
       (args: Endofunction[com.pulumi.aws.cloudwatchomni.DashboardArgs.Builder] = identity)(using conf: KoPulumiConf) =
@@ -80,6 +102,34 @@ object cloudwatchomni:
       case None               =>
     com.pulumi.aws.cloudwatchomni.Domain(name,
         args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a CloudWatch Omni Organization Access Grant. An organization access grant gives a principal a permission across an organization domain.
+   * 
+   * &gt; **NOTE:** This resource must be managed from the organization&#39;s management account, in the organization domain&#39;s home Region. Trusted access for the `observabilityadmin.amazonaws.com` service principal must be enabled in AWS Organizations.
+   * 
+   * &gt; **NOTE:** CloudWatch Omni does not support updating an organization access grant, so changing any argument other than `tags` replaces it. Tags are updated in place.
+   * 
+   * &gt; **NOTE:** A principal can hold only one grant of each permission in an organization domain. Creating a duplicate returns `ConflictException`.
+   * 
+   * &gt; **NOTE:** CloudWatch Omni creates a service-managed grant for the creator alongside each organization domain. It cannot be deleted and is not managed by this resource.
+   */
+  inline def OrganizationAccessGrant(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.cloudwatchomni.OrganizationAccessGrantArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    var argsBuilder = com.pulumi.aws.cloudwatchomni.OrganizationAccessGrantArgs.builder
+    conf.logicalName2physicalName(name) match
+      case Some(physicalName) => argsBuilder = argsBuilder.name(physicalName)
+      case None               =>
+    argsBuilder = args(argsBuilder)
+    conf.logicalName2tagName(name) match
+      case Some(tagName) =>
+        argsBuilder = argsBuilder.tags:
+          transformOptOutputMap(argsBuilder.build.tags, map =>
+              if map.contains("Name") then map else map + ("Name" -> tagName))
+      case None =>
+    com.pulumi.aws.cloudwatchomni.OrganizationAccessGrant(name,
+        argsBuilder.build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
 
   /**

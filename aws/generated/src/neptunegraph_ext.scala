@@ -9,7 +9,7 @@ object neptunegraph_ext:
       builder.timeouts(args(argsBuilder).build)
 
     /**
-     * @param vectorSearchConfiguration Vector Search Configuration (see below for nested schema of vector_search_configuration)
+     * @param vectorSearchConfiguration Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
      * @return builder
      */
     inline def vectorSearchConfiguration(args: Endofunction[com.pulumi.aws.neptunegraph.inputs.GraphVectorSearchConfigurationArgs.Builder]):
@@ -30,7 +30,7 @@ object neptunegraph_ext:
       builder.timeouts(args(argsBuilder).build)
 
     /**
-     * @param vectorSearchConfiguration Vector Search Configuration (see below for nested schema of vector_search_configuration)
+     * @param vectorSearchConfiguration Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
      * @return builder
      */
     inline def vectorSearchConfiguration(args: Endofunction[com.pulumi.aws.neptunegraph.inputs.GraphVectorSearchConfigurationArgs.Builder]):

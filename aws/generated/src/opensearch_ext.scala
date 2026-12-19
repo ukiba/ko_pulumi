@@ -4,7 +4,7 @@ package aws
 object opensearch_ext:
   extension (builder: com.pulumi.aws.opensearch.ApplicationArgs.Builder)
     /**
-     * @param appConfigs Configuration block(s) for OpenSearch application settings. See App Config below.
+     * @param appConfigs Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * @return builder
      */
     inline def appConfigs(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationAppConfigArgs.Builder]*):
@@ -13,7 +13,7 @@ object opensearch_ext:
       builder.appConfigs(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * @return builder
      */
     inline def dataSources(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationDataSourceArgs.Builder]*):
@@ -22,7 +22,7 @@ object opensearch_ext:
       builder.dataSources(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * @return builder
      */
     inline def iamIdentityCenterOptions(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationIamIdentityCenterOptionsArgs.Builder]):
@@ -308,7 +308,7 @@ object opensearch_ext:
 
   extension (builder: com.pulumi.aws.opensearch.inputs.ApplicationState.Builder)
     /**
-     * @param appConfigs Configuration block(s) for OpenSearch application settings. See App Config below.
+     * @param appConfigs Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * @return builder
      */
     inline def appConfigs(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationAppConfigArgs.Builder]*):
@@ -317,7 +317,7 @@ object opensearch_ext:
       builder.appConfigs(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * @return builder
      */
     inline def dataSources(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationDataSourceArgs.Builder]*):
@@ -326,7 +326,7 @@ object opensearch_ext:
       builder.dataSources(args.map(_(argsBuilder).build)*)
 
     /**
-     * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * @return builder
      */
     inline def iamIdentityCenterOptions(args: Endofunction[com.pulumi.aws.opensearch.inputs.ApplicationIamIdentityCenterOptionsArgs.Builder]):
@@ -398,7 +398,7 @@ object opensearch_ext:
 
   extension (builder: com.pulumi.aws.opensearch.inputs.DomainAutoTuneOptionsArgs.Builder)
     /**
-     * @param maintenanceSchedules Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+     * @param maintenanceSchedules Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
      * 
      * **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
      * @return builder
@@ -457,6 +457,10 @@ object opensearch_ext:
       builder.nodeConfig(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsArgs.Builder)
+    /**
+     * @param offPeakWindow Configuration block for the off-peak window. Detailed below.
+     * @return builder
+     */
     inline def offPeakWindow(args: Endofunction[com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsOffPeakWindowArgs.Builder]):
         com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsArgs.Builder =
       val argsBuilder = com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsOffPeakWindowArgs.builder
@@ -464,7 +468,7 @@ object opensearch_ext:
 
   extension (builder: com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsOffPeakWindowArgs.Builder)
     /**
-     * @param windowStartTime 10h window for updates
+     * @param windowStartTime Configuration block for the 10-hour window for updates. Detailed below.
      * @return builder
      */
     inline def windowStartTime(args: Endofunction[com.pulumi.aws.opensearch.inputs.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs.Builder]):

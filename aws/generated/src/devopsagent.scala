@@ -35,3 +35,17 @@ object devopsagent:
     com.pulumi.aws.devopsagent.Asset(name,
         args(argsBuilder).build,
         resourceOptions(conf.customResourceOptionsBuilder).build)
+
+  /**
+   * Manages a file within an AWS DevOps Agent Asset.
+   * 
+   * &gt; **Note:** `metadata` is an input retained in Terraform state. Terraform does not detect out-of-band changes to it. `metadataActual` exposes the current metadata returned by AWS. Import cannot recover the original metadata input.
+   * 
+   * &gt; **Note:** Terraform serializes its own writes to files in the same asset. Concurrent writes to the same asset from outside a single Terraform run can cause AWS to drop a file from the asset&#39;s latest version.
+   */
+  inline def AssetFile(name: String, resourceOptions: Endofunction[CustomResourceOptions.Builder] = identity)
+      (args: Endofunction[com.pulumi.aws.devopsagent.AssetFileArgs.Builder] = identity)(using conf: KoPulumiConf) =
+    val argsBuilder = com.pulumi.aws.devopsagent.AssetFileArgs.builder
+    com.pulumi.aws.devopsagent.AssetFile(name,
+        args(argsBuilder).build,
+        resourceOptions(conf.customResourceOptionsBuilder).build)

@@ -170,7 +170,16 @@ object fsx_ext:
 
   extension (builder: com.pulumi.aws.fsx.S3AccessPointAttachmentArgs.Builder)
     /**
-     * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * @param ontapConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+     * @return builder
+     */
+    inline def ontapConfiguration(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.Builder]):
+        com.pulumi.aws.fsx.S3AccessPointAttachmentArgs.Builder =
+      val argsBuilder = com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.builder
+      builder.ontapConfiguration(args(argsBuilder).build)
+
+    /**
+     * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
      * @return builder
      */
     inline def openzfsConfiguration(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOpenzfsConfigurationArgs.Builder]):
@@ -664,9 +673,38 @@ object fsx_ext:
       def argsBuilder = com.pulumi.aws.fsx.inputs.OpenZfsVolumeUserAndGroupQuotaArgs.builder
       builder.userAndGroupQuotas(args.map(_(argsBuilder).build)*)
 
+  extension (builder: com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.Builder)
+    /**
+     * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+     * @return builder
+     */
+    inline def fileSystemIdentity(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.Builder]):
+        com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.Builder =
+      val argsBuilder = com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.builder
+      builder.fileSystemIdentity(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.Builder)
+    /**
+     * @param unixUser UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+     * @return builder
+     */
+    inline def unixUser(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs.Builder]):
+        com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.Builder =
+      val argsBuilder = com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs.builder
+      builder.unixUser(args(argsBuilder).build)
+
+    /**
+     * @param windowsUser Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+     * @return builder
+     */
+    inline def windowsUser(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs.Builder]):
+        com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.Builder =
+      val argsBuilder = com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs.builder
+      builder.windowsUser(args(argsBuilder).build)
+
   extension (builder: com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOpenzfsConfigurationArgs.Builder)
     /**
-     * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+     * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
      * @return builder
      */
     inline def fileSystemIdentity(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs.Builder]):
@@ -696,7 +734,16 @@ object fsx_ext:
 
   extension (builder: com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentState.Builder)
     /**
-     * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * @param ontapConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+     * @return builder
+     */
+    inline def ontapConfiguration(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.Builder]):
+        com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentState.Builder =
+      val argsBuilder = com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs.builder
+      builder.ontapConfiguration(args(argsBuilder).build)
+
+    /**
+     * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
      * @return builder
      */
     inline def openzfsConfiguration(args: Endofunction[com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOpenzfsConfigurationArgs.Builder]):

@@ -37,7 +37,7 @@ object workspaces_ext:
       builder.samlProperties(args(argsBuilder).build)
 
     /**
-     * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * @return builder
      */
     inline def selfServicePermissions(args: Endofunction[com.pulumi.aws.workspaces.inputs.DirectorySelfServicePermissionsArgs.Builder]):
@@ -46,7 +46,7 @@ object workspaces_ext:
       builder.selfServicePermissions(args(argsBuilder).build)
 
     /**
-     * @param workspaceAccessProperties Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * @param workspaceAccessProperties Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * @return builder
      */
     inline def workspaceAccessProperties(args: Endofunction[com.pulumi.aws.workspaces.inputs.DirectoryWorkspaceAccessPropertiesArgs.Builder]):
@@ -108,7 +108,7 @@ object workspaces_ext:
 
   extension (builder: com.pulumi.aws.workspaces.WorkspaceArgs.Builder)
     /**
-     * @param workspaceProperties The WorkSpace properties.
+     * @param workspaceProperties WorkSpace properties. Defined below.
      * @return builder
      */
     inline def workspaceProperties(args: Endofunction[com.pulumi.aws.workspaces.inputs.WorkspaceWorkspacePropertiesArgs.Builder]):
@@ -151,7 +151,7 @@ object workspaces_ext:
       builder.samlProperties(args(argsBuilder).build)
 
     /**
-     * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * @return builder
      */
     inline def selfServicePermissions(args: Endofunction[com.pulumi.aws.workspaces.inputs.DirectorySelfServicePermissionsArgs.Builder]):
@@ -160,7 +160,7 @@ object workspaces_ext:
       builder.selfServicePermissions(args(argsBuilder).build)
 
     /**
-     * @param workspaceAccessProperties Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * @param workspaceAccessProperties Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * @return builder
      */
     inline def workspaceAccessProperties(args: Endofunction[com.pulumi.aws.workspaces.inputs.DirectoryWorkspaceAccessPropertiesArgs.Builder]):
@@ -251,7 +251,7 @@ object workspaces_ext:
 
   extension (builder: com.pulumi.aws.workspaces.inputs.WorkspaceState.Builder)
     /**
-     * @param workspaceProperties The WorkSpace properties.
+     * @param workspaceProperties WorkSpace properties. Defined below.
      * @return builder
      */
     inline def workspaceProperties(args: Endofunction[com.pulumi.aws.workspaces.inputs.WorkspaceWorkspacePropertiesArgs.Builder]):

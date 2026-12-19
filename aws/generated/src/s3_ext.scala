@@ -1380,6 +1380,16 @@ object s3_ext:
       val argsBuilder = com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs.builder
       builder.defaultRetention(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs.Builder)
+    /**
+     * @param defaultEventHold Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * @return builder
+     */
+    inline def defaultEventHold(args: Endofunction[com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs.Builder]):
+        com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs.Builder =
+      val argsBuilder = com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs.builder
+      builder.defaultEventHold(args(argsBuilder).build)
+
   extension (builder: com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationState.Builder)
     /**
      * @param rule Configuration block for specifying the Object Lock rule for the specified object. See below.
@@ -1399,6 +1409,16 @@ object s3_ext:
         com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleArgs.Builder =
       val argsBuilder = com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleDefaultRetentionArgs.builder
       builder.defaultRetention(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleDefaultRetentionArgs.Builder)
+    /**
+     * @param defaultEventHold Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * @return builder
+     */
+    inline def defaultEventHold(args: Endofunction[com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs.Builder]):
+        com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleDefaultRetentionArgs.Builder =
+      val argsBuilder = com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs.builder
+      builder.defaultEventHold(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationV2State.Builder)
     /**
