@@ -88,17 +88,35 @@ pulumi-java and besom.
 
 1. Scala 3.10 or later
 
-1. Either GitHub CLI's token or a PAT ([personal access token](https://github.com/settings/tokens), classic),
-   with the `read:packages` scope,
-   since GitHub Packages requires it to download even public packages.
-
-    1. GitHub CLI's token: If `gh auth status` does not list `read:packages`, add it
-
-       ```sh
-       gh auth refresh -h github.com -s read:packages
-       ```
-
 ## mill 1.x
+
+`build.mill`
+
+```scala
+def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.58.0.2")
+```
+
+## sbt 2.x/1.x
+
+`build.sbt`
+
+```scala
+libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.58.0.2"
+```
+
+## GitHub Packages instead of Maven Central
+
+The modules are also published to GitHub Packages, which requires a token to download even public packages:
+either GitHub CLI's token or a PAT ([personal access token](https://github.com/settings/tokens), classic),
+with the `read:packages` scope.
+
+1. GitHub CLI's token: If `gh auth status` does not list `read:packages`, add it
+
+   ```sh
+   gh auth refresh -h github.com -s read:packages
+   ```
+
+### mill 1.x
 
 1. `build.mill`
 
@@ -126,7 +144,7 @@ pulumi-java and besom.
         github.password=<token>
         ```
 
-## sbt 2.x/1.x
+### sbt 2.x/1.x
 
 1. `build.sbt`
 

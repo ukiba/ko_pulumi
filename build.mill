@@ -41,7 +41,7 @@ def pomSettingsBase = PomSettings(
   url            = s"https://github.com/ukiba/$repoName/",
   licenses       = Seq(License.`Apache-2.0`),
   versionControl = VersionControl.github("ukiba", repoName),
-  developers     = Nil,
+  developers     = Seq(Developer("ken1ma", "Kenichi Masuko", "https://github.com/ken1ma")),  // for Maven Central
 )
 
 trait ScalaModuleEx extends ScalaModule:
@@ -135,9 +135,10 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
 /*
   A module's version is the version of the Pulumi package it wraps followed by versionSuffix,
   e.g. core 1.40.5.0 wraps com.pulumi:pulumi 1.40.5, and aws 7.55.0.0 wraps com.pulumi:aws 7.55.0.
-  1. Raise versionSuffix to publish a module whose wrapped version is the same as its last published version,
-     e.g. after a change in ko_pulumi's own code or a Scala upgrade: GitHub Packages refuses
-     an already published version.
+  1. Raise versionSuffix to publish a module that changed since its last published version but wraps the same version,
+     e.g. after a change in ko_pulumi's own code, a Scala upgrade or an update of core's version:
+     Maven Central and GitHub Packages refuse an already published version.
+      1. Publishing the same commit to the other repository keeps versionSuffix.
       1. A core change that breaks published providers needs every provider published again,
          since the providers' inline methods expand in the user's code and call core there.
       1. An update of a wrapped package changes the module's version without raising versionSuffix.
@@ -148,7 +149,7 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   it is shared by modules wrapping different packages, and a lower suffix on an already published wrapped version
   would lose to the published one when coursier or Gradle resolves the highest version.
 */
-val versionSuffix = ".1"
+val versionSuffix = ".2"
 
 object aws extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:aws:$pulumiAwsVersion")

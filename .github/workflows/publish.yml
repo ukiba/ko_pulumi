@@ -1,15 +1,26 @@
-# Publishes the checked modules to GitHub Packages.
+# Publishes the checked modules to the selected repository. doc/publish.md gives the steps.
 # Each module has its own version (see `publishVersion` in build.mill),
-# so check only the modules whose version has not been published yet.
+# so check only the modules whose version has not been published to that repository yet.
+# 1. Maven Central: the run only uploads the modules, as one deployment.
+#    mill returns before Maven Central validates it, so a green run does not mean that the deployment is valid.
+#    https://central.sonatype.com/publishing/deployments shows the result,
+#    and publishes the deployment when a person presses Publish there.
 # 1. GitHub Packages answers HTTP 409 to a version already published, which fails the run.
 #    mill uploads the files of all checked modules in one interleaved deploy,
 #    so the files of the other checked modules can be uploaded before the failure.
-# 1. To publish a module again, raise `versionSuffix` in build.mill, which changes the version of every module.
+# 1. To publish a changed module whose version is already published, raise `versionSuffix` in build.mill,
+#    which changes the version of every module.
 name: Publish
 
 on:
   workflow_dispatch:
     inputs:
+      repository:
+        type: choice
+        default: Maven Central
+        options:
+          - Maven Central
+          - GitHub Packages
       core:
         type: boolean
         default: false
@@ -68,15 +79,10 @@ jobs:
             !~/.cache/coursier/v1/https/repo1.maven.org/maven2/com/pulumi
           key: mill-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}
 
-      # mill downloads the JDK that `mill-jvm-version` in build.mill names and builds on it.
-      # On 2026-12-05, downloading Temurin 25.0.5 for x64 Linux took 2.3 seconds on ubuntu-latest.
-      # When glibc is older than 2.43, the mill script starts mill's JVM launcher on the runner's preinstalled `java`.
-      - name: Publish
+      - name: Select the modules
+        id: modules
         env:
           INPUTS: ${{ toJSON(inputs) }}
-          MILL_MAVEN_USERNAME: ${{ github.actor }}
-          MILL_MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-          REPOSITORY_URI: https://maven.pkg.github.com/${{ github.repository }}
         run: |
           modules=$(jq -r '[to_entries[] | select(.value == true) | .key] | join(",")' <<< "$INPUTS")
           if [ -z "$modules" ]; then
@@ -88,7 +94,36 @@ jobs:
           else
             selector="$modules.publishArtifacts"  # mill fails to parse a brace group with one name
           fi
+          echo "selector=$selector" >> "$GITHUB_OUTPUT"
+
+      # In both steps below, mill downloads the JDK that `mill-jvm-version` in build.mill names and builds on it.
+      # On 2026-12-05, downloading Temurin 25.0.5 for x64 Linux took 2.3 seconds on ubuntu-latest.
+      # When glibc is older than 2.43, the mill script starts mill's JVM launcher on the runner's preinstalled `java`.
+      - name: Upload to Maven Central
+        if: inputs.repository == 'Maven Central'
+        env:
+          SELECTOR: ${{ steps.modules.outputs.selector }}
+          MILL_SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          MILL_SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+          MILL_PGP_SECRET_BASE64: ${{ secrets.PUBLISH_PGP_SECRET_BASE64 }}
+          MILL_PGP_PASSPHRASE: ${{ secrets.PUBLISH_PGP_PASSPHRASE }}
+        run: |
+          # With --bundleName, mill refuses -SNAPSHOT versions, which it would publish without waiting for a person.
+          ./mill mill.javalib.SonatypeCentralPublishModule/ \
+              --publishArtifacts "$SELECTOR" \
+              --shouldRelease false \
+              --bundleName "ko_pulumi-run-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "Uploaded, not published yet: https://central.sonatype.com/publishing/deployments" \
+              >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to GitHub Packages
+        if: inputs.repository == 'GitHub Packages'
+        env:
+          SELECTOR: ${{ steps.modules.outputs.selector }}
+          MILL_MAVEN_USERNAME: ${{ github.actor }}
+          MILL_MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY_URI: https://maven.pkg.github.com/${{ github.repository }}
+        run: |
           ./mill mill.javalib.MavenPublishModule/ \
-              --publishArtifacts "$selector" \
+              --publishArtifacts "$SELECTOR" \
               --releaseUri "$REPOSITORY_URI" \
               --snapshotUri "$REPOSITORY_URI"
