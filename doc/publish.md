@@ -13,7 +13,7 @@ Publishing to Maven Central needs four organization secrets in GitHub:
        You cannot change or delete a published version.
     1. If the validation failed, or the deployment holds something wrong, press Drop,
        fix the cause and run the workflow again. You can retry with the same version.
-1. If you published `aws` to Maven Central, write its version in the Maven Central examples of
+1. If you published `aws` to Maven Central, write its version in the examples of
    [README.md](../README.md) once it can be downloaded.
 
 To publish a version to both repositories, run the workflow twice on the same commit.
@@ -29,4 +29,5 @@ The Usage Center in the Portal shows the limits and the current usage.
 1. Publishing all six modules once uploads 96 files, about 36 MB in total.
    aws and gcp make up most of it.
 1. Exceeding a limit starts a 30-day grace period.
-1. GitHub Packages remains a publishing target because these limits could block a release.
+1. The workflow keeps GitHub Packages as a fallback, because these limits could block a release.
+   `README.md` leaves it out, because downloading from it requires a GitHub token.
