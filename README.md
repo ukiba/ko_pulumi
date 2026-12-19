@@ -162,6 +162,19 @@ pulumi-java and besom.
     ./mill _.generate
     ./mill _.compile
 
+## Test
+
+    ./mill __.test
+
+1. `aws.test` and `gcp.test` deploy to an emulator, which they run in a container:
+   [Floci](https://github.com/floci-io/floci) for AWS and
+   [Floci GCP](https://github.com/floci-io/floci-gcp) for GCP.
+    1. They need `pulumi` on `PATH`, and podman, nerdctl or docker:
+       the first of the three whose `info` command succeeds runs the container.
+    1. The first run pulls the emulator's image and downloads the Pulumi plugins it needs
+       into `~/.pulumi/plugins`.
+    1. `flociAwsVersion` and `flociGcpVersion` in `build.mill` name the emulators' versions.
+
 ## Show the available dependency updates
 
     ./mill mill.scalalib.Dependency/showUpdates

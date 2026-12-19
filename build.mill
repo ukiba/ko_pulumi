@@ -28,6 +28,11 @@ val pulumiCloudflareVersion = "6.25.0"
 
 val pulumiPostgresqlVersion = "3.18.3"
 
+val munitVersion = "1.3.7"
+
+val flociAwsVersion = "2.7.0"   // cloud emulators
+val flociGcpVersion = "0.16.0"
+
 val repoName = "ko_pulumi"
 
 def pomSettingsBase = PomSettings(
@@ -76,6 +81,9 @@ trait ScalaModuleEx extends ScalaModule:
 
   def artifactName = (repoName +: moduleSegments.parts).mkString("-")
 
+trait MunitModuleEx extends TestModule.Munit:
+  def munitVersion = build.munitVersion  // `build.` tells the value above from this task
+
 trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   // Since we want to commit the generated files for easier review,
   // they are stored outside `out/` thus `generatedSources` is not used
@@ -113,6 +121,17 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
 
   def moduleDeps = Seq(core)
 
+  // Tests that deploy to the provider's emulator. They need `pulumi` and one of podman, nerdctl and docker
+  trait EmulatorTests extends ScalaTests with MunitModuleEx:
+    def emulatorVersion: String
+    def moduleDeps = super.moduleDeps :+ testkit
+    def forkEnv = super.forkEnv() ++ Map(
+      "KO_PULUMI_EMULATOR_VERSION" -> emulatorVersion,
+      // pulumi-java runs `pulumi version` outside the environment that testkit's TemporaryStack sets,
+      // where the update check would read the user's saved Pulumi login
+      "PULUMI_SKIP_UPDATE_CHECK" -> "true",
+    )
+
 /*
   A module's version is the version of the Pulumi package it wraps followed by versionSuffix,
   e.g. core 1.40.5.0 wraps com.pulumi:pulumi 1.40.5, and aws 7.55.0.0 wraps com.pulumi:aws 7.55.0.
@@ -135,9 +154,15 @@ object aws extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:aws:$pulumiAwsVersion")
   def publishVersion =               s"$pulumiAwsVersion$versionSuffix"
 
+  object test extends EmulatorTests:
+    def emulatorVersion = flociAwsVersion
+
 object gcp extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:gcp:$pulumiGcpVersion")
   def publishVersion =               s"$pulumiGcpVersion$versionSuffix"
+
+  object test extends EmulatorTests:
+    def emulatorVersion = flociGcpVersion
 
 object azure extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:azure:$pulumiAzureVersion")
@@ -156,8 +181,7 @@ object core extends ScalaModuleEx with PublishModule:
   def publishVersion                  = s"$pulumiJavaVersion$versionSuffix"
   def pomSettings = pomSettingsBase.copy(description = s"Helpers for Pulumi ${pomSettingsBase.description}")
 
-  object test extends ScalaTests with TestModule.Munit:
-    def mvnDeps = Seq(mvn"org.scalameta::munit::1.3.7")
+  object test extends ScalaTests with MunitModuleEx:
 
     // "/resources.index" is generated since mill keeps resources in their own classpath directory,
     // apart from the classes directory that protectionDomain.getCodeSource points to
@@ -173,6 +197,12 @@ object core extends ScalaModuleEx with PublishModule:
         .distinct.sorted
       os.write.over(Task.dest / "resources.index", entries.map(_ + "\n").mkString)
       Seq(PathRef(Task.dest))
+
+// What the tests of the provider modules share. Not published.
+object testkit extends ScalaModuleEx:
+  def mvnDeps = Seq(mvn"com.pulumi:pulumi:$pulumiJavaVersion")
+
+  object test extends ScalaTests with MunitModuleEx
 
 /*
   "-SNAPSHOT" can be appended to `versionSuffix`.
