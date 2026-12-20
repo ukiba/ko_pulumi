@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/mill-cache
+      - uses: pulumi/actions@v7  # only installs the latest Pulumi, which aws.test and gcp.test run
+
+      - run: ./mill __.test
+      - name: Check that the generated files are up to date
+        if: ${{ !cancelled() }}  # also when the tests fail
+        run: |
+          rm -r */generated  # the generator deletes only stale .scala files, of the providers it runs for
+          ./mill --jobs 1 _.generate  # all providers at once ran out of memory on an 11 GB machine
+          git add --all  # so that the diff includes new and deleted files
+          git diff --cached --exit-code --stat
