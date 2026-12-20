@@ -12,8 +12,7 @@ object route53recoveryreadiness:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.route53recoveryreadiness.Cell(name,
         argsBuilder.build,
@@ -27,8 +26,7 @@ object route53recoveryreadiness:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.route53recoveryreadiness.ReadinessCheck(name,
         argsBuilder.build,
@@ -42,8 +40,7 @@ object route53recoveryreadiness:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.route53recoveryreadiness.RecoveryGroup(name,
         argsBuilder.build,
@@ -57,8 +54,7 @@ object route53recoveryreadiness:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.route53recoveryreadiness.ResourceSet(name,
         argsBuilder.build,

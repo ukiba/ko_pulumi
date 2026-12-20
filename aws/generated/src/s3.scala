@@ -25,8 +25,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.AccessPoint(name,
         argsBuilder.build,
@@ -77,8 +76,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.Bucket(name,
         argsBuilder.build,
@@ -311,8 +309,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.BucketObject(name,
         argsBuilder.build,
@@ -354,8 +351,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.BucketObjectv2(name,
         argsBuilder.build,
@@ -485,8 +481,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.BucketV2(name,
         argsBuilder.build,
@@ -560,8 +555,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.DirectoryBucket(name,
         argsBuilder.build,
@@ -575,8 +569,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.FilesAccessPoint(name,
         argsBuilder.build,
@@ -590,8 +583,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.FilesFileSystem(name,
         argsBuilder.build,
@@ -640,8 +632,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.ObjectCopy(name,
         argsBuilder.build,
@@ -1044,8 +1035,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.VectorsIndex(name,
         argsBuilder.build,
@@ -1059,8 +1049,7 @@ object s3:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.s3.VectorsVectorBucket(name,
         argsBuilder.build,

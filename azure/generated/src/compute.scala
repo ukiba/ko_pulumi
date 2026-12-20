@@ -25,8 +25,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.AvailabilitySet(name,
         argsBuilder.build,
@@ -43,8 +42,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.BastionHost(name,
         argsBuilder.build,
@@ -61,8 +59,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.CapacityReservation(name,
         argsBuilder.build,
@@ -79,8 +76,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.CapacityReservationGroup(name,
         argsBuilder.build,
@@ -448,8 +444,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.DedicatedHost(name,
         argsBuilder.build,
@@ -466,8 +461,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.DedicatedHostGroup(name,
         argsBuilder.build,
@@ -484,8 +478,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.DiskAccess(name,
         argsBuilder.build,
@@ -506,8 +499,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.DiskEncryptionSet(name,
         argsBuilder.build,
@@ -531,8 +523,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.Extension(name,
         argsBuilder.build,
@@ -549,8 +540,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.GalleryApplication(name,
         argsBuilder.build,
@@ -579,8 +569,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.GalleryApplicationVersion(name,
         argsBuilder.build,
@@ -597,8 +586,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.Image(name,
         argsBuilder.build,
@@ -644,8 +632,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.LinuxVirtualMachine(name,
         argsBuilder.build,
@@ -668,8 +655,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.LinuxVirtualMachineScaleSet(name,
         argsBuilder.build,
@@ -686,8 +672,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.ManagedDisk(name,
         argsBuilder.build,
@@ -728,8 +713,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.OrchestratedVirtualMachineScaleSet(name,
         argsBuilder.build,
@@ -768,8 +752,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.RestorePointCollection(name,
         argsBuilder.build,
@@ -786,8 +769,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.RunCommand(name,
         argsBuilder.build,
@@ -804,8 +786,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.ScaleSet(name,
         argsBuilder.build,
@@ -836,8 +817,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.ScaleSetStandbyPool(name,
         argsBuilder.build,
@@ -854,8 +834,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.SharedImage(name,
         argsBuilder.build,
@@ -872,8 +851,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.SharedImageGallery(name,
         argsBuilder.build,
@@ -890,8 +868,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.SharedImageVersion(name,
         argsBuilder.build,
@@ -908,8 +885,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.Snapshot(name,
         argsBuilder.build,
@@ -926,8 +902,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.SshPublicKey(name,
         argsBuilder.build,
@@ -952,8 +927,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.VirtualMachine(name,
         argsBuilder.build,
@@ -999,8 +973,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.WindowsVirtualMachine(name,
         argsBuilder.build,
@@ -1029,8 +1002,7 @@ object compute:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.compute.WindowsVirtualMachineScaleSet(name,
         argsBuilder.build,

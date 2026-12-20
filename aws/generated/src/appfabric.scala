@@ -12,8 +12,7 @@ object appfabric:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.appfabric.AppAuthorization(name,
         argsBuilder.build,
@@ -35,8 +34,7 @@ object appfabric:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.appfabric.AppBundle(name,
         argsBuilder.build,
@@ -50,8 +48,7 @@ object appfabric:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.appfabric.Ingestion(name,
         argsBuilder.build,
@@ -65,8 +62,7 @@ object appfabric:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.aws.appfabric.IngestionDestination(name,
         argsBuilder.build,

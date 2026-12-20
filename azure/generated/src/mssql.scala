@@ -21,8 +21,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.Database(name,
         argsBuilder.build,
@@ -59,8 +58,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.ElasticPool(name,
         argsBuilder.build,
@@ -77,8 +75,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.FailoverGroup(name,
         argsBuilder.build,
@@ -117,8 +114,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.JobAgent(name,
         argsBuilder.build,
@@ -180,8 +176,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.ManagedDatabase(name,
         argsBuilder.build,
@@ -204,8 +199,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.ManagedInstance(name,
         argsBuilder.build,
@@ -387,8 +381,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.Server(name,
         argsBuilder.build,
@@ -471,8 +464,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.VirtualMachine(name,
         argsBuilder.build,
@@ -500,8 +492,7 @@ object mssql:
     conf.logicalName2tagName(name) match
       case Some(tagName) =>
         argsBuilder = argsBuilder.tags:
-          transformOptOutputMap(argsBuilder.build.tags, map =>
-              if map.contains("Name") then map else map + ("Name" -> tagName))
+          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
       case None =>
     com.pulumi.azure.mssql.VirtualMachineGroup(name,
         argsBuilder.build,

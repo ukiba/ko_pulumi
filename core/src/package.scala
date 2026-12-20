@@ -187,3 +187,8 @@ def transformOptOutputMap[A, B](orig: JOptional[Output[JMap[A, B]]], fn: Map[A, 
 def transformOptOutputMap[A, B](orig: Output[JMap[A, B]], fn: Map[A, B] => Map[A, B]):
     Output[JMap[A, B]] =
   orig.map(value => fn(value.asScala.toMap).asJava)
+
+// Called from the generated inline methods, and not inline itself: Scala 3.9 compiles `->` to `ArrowAssoc`,
+// which would give users on Scala 3.10 or later a deprecation warning where their code creates a resource
+def withNameTag(tagName: String)(tags: Map[String, String]): Map[String, String] =
+  if tags.contains("Name") then tags else tags + ("Name" -> tagName)

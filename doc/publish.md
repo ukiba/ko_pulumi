@@ -15,6 +15,8 @@ Publishing to Maven Central needs four organization secrets in GitHub:
        fix the cause and run the workflow again. You can retry with the same version.
 1. If you published `aws` to Maven Central, write its version in the examples of
    [README.md](../README.md) once it can be downloaded.
+1. If [CHANGELOG.md](../CHANGELOG.md) says "not released" for the version,
+   replace that with the date.
 
 To publish a version to both repositories, run the workflow twice on the same commit.
 Otherwise the same version can have different contents or dependencies in each repository.

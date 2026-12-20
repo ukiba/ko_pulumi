@@ -46,7 +46,7 @@ def pomSettingsBase = PomSettings(
 )
 
 trait ScalaModuleEx extends ScalaModule:
-  def scalaVersion = "3.10.1"
+  def scalaVersion = "3.9.0"  // latest LTS
   def scalacOptions = Seq(
     "-Wunused:all",
 
@@ -70,14 +70,14 @@ trait ScalaModuleEx extends ScalaModule:
     "-unchecked",
     "-encoding", "UTF-8",
 
-    // Silences (`:s`) deprecation warnings in the generated syntax/all.scala files.
+    // Uncomment for Scala 3.10.1: silences (`:s`) deprecation warnings in the generated syntax/all.scala files.
     // Scala 3.10.1 warns where they export an `inline` method marked @deprecated and nothing in the module calls it
     // (3.10.0 does not; 3.10.2-RC2 still does), e.g.
     //     [warn] postgresql/generated/src/syntax/all.scala:8:44
     //     export ko_pulumi.postgresql.postgresql_ext.policies
     //     method policies in object postgresql_ext is deprecated: Use postgresql.Grant resource instead ...
     // The exported methods stay deprecated: code calling one still gets the warning.
-    "-Wconf:cat=deprecation&src=.*/generated/src/syntax/all\\.scala:s",
+    //"-Wconf:cat=deprecation&src=.*/generated/src/syntax/all\\.scala:s",
   )
 
   def artifactName = (repoName +: moduleSegments.parts).mkString("-")
@@ -152,7 +152,7 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   it is shared by modules wrapping different packages, and a lower suffix on an already published wrapped version
   would lose to the published one when coursier or Gradle resolves the highest version.
 */
-val versionSuffix = ".2"
+val versionSuffix = ".3"
 
 object aws extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:aws:$pulumiAwsVersion")

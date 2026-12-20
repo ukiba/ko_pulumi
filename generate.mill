@@ -263,8 +263,7 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
           conf.logicalName2tagName(name) match
             case Some(tagName) =>
               argsBuilder = argsBuilder.tags:
-                transformOptOutputMap(argsBuilder.build.tags, map =>
-                    if map.contains("Name") then map else map + ("Name" -> tagName))
+                transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
             case None =>
           com.pulumi.aws.ec2.SecurityGroup(name,
               argsBuilder.build,
@@ -328,8 +327,7 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
           |    conf.logicalName2tagName(name) match
           |      case Some(tagName) =>
           |        argsBuilder = argsBuilder.tags:
-          |          transformOptOutputMap(argsBuilder.build.tags, map =>
-          |              if map.contains("Name") then map else map + ("Name" -> tagName))
+          |          transformOptOutputMap(argsBuilder.build.tags, withNameTag(tagName))
           |      case None =>""".stripMargin, calls = Seq(setter, getter))
         .toSeq
 

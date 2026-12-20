@@ -28,8 +28,8 @@
        about 250 of the 1,800 in AWS. Their pulumi-java constructor takes `@Nullable` args.
        The others keep the `()`: `iam.Role("app")` would look complete, but fail at run time
        because the role has no `assumeRolePolicy`.
-    1. In a small model with Scala 3.10.1, these overloads compile together, each with and without
-       `resourceOptions`: no second list, `()`, and `(args)`.
+    1. In a small model with Scala 3.9.0 and 3.10.1, these overloads compile together, each with and
+       without `resourceOptions`: no second list, `()`, and `(args)`.
        Existing calls with `()` still compile.
         1. They need `@targetName`, since some have the same erased signature.
         1. No parameter can have a default value, since only one overload may define defaults.
