@@ -1,66 +1,80 @@
 Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java).
 
-1. Scala syntaxes (methods and extensions) are generated for the following providers:
+1. Scala methods and extension methods (syntax) are generated for the following providers:
     1. [pulumi-aws](https://github.com/pulumi/pulumi-aws)
     1. [pulumi-gcp](https://github.com/pulumi/pulumi-gcp)
     1. [pulumi-azure](https://github.com/pulumi/pulumi-azure)
     1. [pulumi-cloudflare](https://github.com/pulumi/pulumi-cloudflare)
     1. [pulumi-postgresql](https://github.com/pulumi/pulumi-postgresql)
 
-1. The syntax and implicit conversions are provided to make the code concise.
-    1. Pulumi Java types are used as is, so existing pulumi-java docs and examples carry over.
+1. Pulumi Java types are used as is, so existing pulumi-java docs and examples carry over.
 
 
 # Usage
 
 ## Example
 
-Subscribe an SQS worker queue to an SNS topic
+Serve a static website from a private S3 bucket through CloudFront
 
 ```scala
-import org.ukiba.ko_pulumi.*, syntax.all.{*, given}, aws.syntax.all.*
-import org.ukiba.ko_pulumi.aws.{sns, sqs}
+import org.ukiba.ko_pulumi.aws.{cloudfront, s3}
+import org.ukiba.ko_pulumi.aws.syntax.all.*  // extension methods and IamFunctions
+import org.ukiba.ko_pulumi.KoPulumiConf
+import org.ukiba.ko_pulumi.syntax.all.{*, given}
 
 import scala.language.implicitConversions
 
-// propagate the logical name (e.g. `order-events`) to physical name and Name tag,
+// propagate the logical name (`website`) to physical name and Name tag,
 // when the builder has `name` and `tags` setter methods.  Also protects resources by default.
 given KoPulumiConf = KoPulumiConf.PropagateLogicalNameAll.copy(defaultProtect = Some(true))
 
-val topic = sns.Topic("order-events"):
-  _.displayName("Order events")
+val bucket = s3.Bucket("website")()
 
-val queue = sqs.Queue("order-worker"):
-  _.visibilityTimeoutSeconds(300)
+val oac = cloudfront.OriginAccessControl("website"):
+  _ .originAccessControlOriginType("s3")
+    .signingBehavior("always")
+    .signingProtocol("sigv4")
 
+val cdn = cloudfront.Distribution("website"):
+  _ .enabled(true)
+    .defaultRootObject("index.html")
+    .origins:
+      _ .originId("s3")
+        .domainName(bucket.bucketRegionalDomainName)
+        .originAccessControlId(oac.id)
+    .defaultCacheBehavior:
+      _ .targetOriginId("s3")
+        .viewerProtocolPolicy("redirect-to-https")
+        .allowedMethods("GET", "HEAD")
+        .cachedMethods ("GET", "HEAD")
+        .cachePolicyId("658327ea-f89d-4fab-a63d-7e88639e58f6")  // Managed-CachingOptimized
+    .restrictions:
+      _.geoRestriction:
+        _.restrictionType("none")
+    .viewerCertificate:
+      _.cloudfrontDefaultCertificate(true)
+
+// let only this distribution read the bucket
 val policyDoc = IamFunctions.getPolicyDocument:
   _.statements:
-    _ .effect("Allow")
+    _ .actions("s3:GetObject")
+      .resources(bucket.arn.map(arn => s"$arn/*"))
       .principals:
-        _ .`type`("Service")
-          .identifiers("sns.amazonaws.com")
-      .actions("sqs:SendMessage")
-      .resources(queue.arn)
+        _.`type`("Service").identifiers("cloudfront.amazonaws.com")
       .conditions:
-        _ .test("ArnEquals")
-          .variable("aws:SourceArn")
-          .values(topic.arn)
+        _.test("StringEquals").variable("AWS:SourceArn").values(cdn.arn)
 
-val queuePolicy = sqs.QueuePolicy("order-worker-policy"):
-  _ .queueUrl(queue.url)
+val bucketPolicy = s3.BucketPolicy("website"):
+  _ .bucket(bucket.id)
     .policy(policyDoc.map(doc => Left(doc.json)))
-
-val sub = sns.TopicSubscription("order-worker-sub", _.dependsOn(queuePolicy)):
-  _ .topic(topic.arn)
-    .protocol("sqs")
-    .endpoint(queue.arn)
 ```
 
-1. All the extension methods are thin wrappers for the Java methods of the same name,
-   so the provider's Java API docs apply.
-
-See [Comparisons with alternatives](doc/comparison-with-alternatives.md) for the same program written with
-pulumi-java and besom.
+1. The code runs inside `Pulumi.run`, as in pulumi-java.
+   The site is empty until `index.html` is uploaded to the bucket.
+    1. [StaticWebsiteSuite](aws/test/src/StaticWebsiteSuite.scala) deploys the example
+       to an emulator and reads a page through CloudFront.
+1. See [Comparisons with alternatives](doc/comparison-with-alternatives.md)
+   for the same program written with pulumi-java and besom.
 
 
 ## Known limitations
@@ -105,7 +119,7 @@ libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.58.0.2"
 ```
 
 
-# Build
+# Development
 
 ## Build environment
 

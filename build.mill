@@ -29,6 +29,7 @@ val pulumiCloudflareVersion = "6.25.0"
 val pulumiPostgresqlVersion = "3.18.3"
 
 val munitVersion = "1.3.7"
+val slf4jVersion = "2.0.20"
 
 val flociAwsVersion = "2.7.0"   // cloud emulators
 val flociGcpVersion = "0.16.0"
@@ -125,6 +126,8 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   trait EmulatorTests extends ScalaTests with MunitModuleEx:
     def emulatorVersion: String
     def moduleDeps = super.moduleDeps :+ testkit
+    // without a logging backend, SLF4J, which pulumi-java depends on, prints a warning
+    def runMvnDeps = super.runMvnDeps() ++ Seq(mvn"org.slf4j:slf4j-simple:$slf4jVersion")
     def forkEnv = super.forkEnv() ++ Map(
       "KO_PULUMI_EMULATOR_VERSION" -> emulatorVersion,
       // pulumi-java runs `pulumi version` outside the environment that testkit's TemporaryStack sets,
@@ -157,6 +160,8 @@ object aws extends PulumiProviderModule:
 
   object test extends EmulatorTests:
     def emulatorVersion = flociAwsVersion
+    // lets the JDK's HttpClient set the Host header, by which Floci selects a CloudFront distribution
+    def forkArgs = super.forkArgs() :+ "-Djdk.httpclient.allowRestrictedHeaders=host"
 
 object gcp extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:gcp:$pulumiGcpVersion")

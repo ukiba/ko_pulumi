@@ -21,3 +21,16 @@
        [Floci Azure's Terraform guide](https://github.com/floci-io/floci-az/blob/main/docs/terraform.md)
        gives the provider settings.
         1. Is `SSL_CERT_FILE` enough on Linux, where every Go version reads it? Not run yet.
+
+1. Try letting `s3.Bucket("website")` omit the `()` that Scala requires after it: the settings are
+   a second parameter list, whose default value does not make the list itself optional.
+    1. Generate overloads without that list only for the resources whose settings are all optional,
+       about 250 of the 1,800 in AWS. Their pulumi-java constructor takes `@Nullable` args.
+       The others keep the `()`: `iam.Role("app")` would look complete, but fail at run time
+       because the role has no `assumeRolePolicy`.
+    1. In a small model with Scala 3.10.1, these overloads compile together, each with and without
+       `resourceOptions`: no second list, `()`, and `(args)`.
+       Existing calls with `()` still compile.
+        1. They need `@targetName`, since some have the same erased signature.
+        1. No parameter can have a default value, since only one overload may define defaults.
+    1. How much do the overloads add to the compile time and the jar size?

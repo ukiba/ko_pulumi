@@ -4,6 +4,7 @@ import scala.annotation.tailrec
 import scala.concurrent.duration.*
 import scala.util.Using
 import java.net.{InetAddress, ServerSocket, URI}
+import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.util.UUID
 import java.util.concurrent.{ExecutionException, TimeoutException}
@@ -19,8 +20,10 @@ object FlociContainer:
    * and removes the container when `body` returns or throws.
    *
    * @param image with its registry, e.g. `docker.io/floci/floci:2.7.0`, so that every CLI pulls from the same one
+   * @param environment variables for Floci
    */
-  def use[A](image: String, containerPort: Int, readyWithin: FiniteDuration = 1.minute)(body: URI => A): A =
+  def use[A](image: String, containerPort: Int, environment: Map[String, String] = Map.empty,
+      readyWithin: FiniteDuration = 1.minute)(body: URI => A): A =
     val cli = ContainerCli.firstAvailable()
 
     // Pulled before the host port is chosen, so that the download is not part of the time
@@ -40,7 +43,8 @@ object FlociContainer:
       val _ = cli("rm", "--force", "--volumes", containerName)  // --volumes: the images declare one for their data
     guarantee(remove()):
       val published = s"127.0.0.1:$hostPort:$containerPort"
-      val _ = cli("run", "--detach", "--name", containerName, "--publish", published, image)
+      val variables = environment.toSeq.flatMap((name, value) => Seq("--env", s"$name=$value"))
+      val _ = cli(Seq("run", "--detach", "--name", containerName, "--publish", published) ++ variables :+ image*)
       val endpoint = URI(s"http://127.0.0.1:$hostPort")
       if !isReadyWithin(endpoint, readyWithin) then
         throw IllegalStateException(s"$image is not ready after $readyWithin: ${cli("logs", containerName)}")
@@ -52,7 +56,8 @@ object FlociContainer:
     @tailrec def poll(): Boolean =
       val isReady =
         try
-          val response = Http.get(endpoint.resolve("/_floci/init"), BodyHandlers.ofString, 3.seconds)
+          val request = HttpRequest.newBuilder(endpoint.resolve("/_floci/init"))
+          val response = Http.send(request, BodyHandlers.ofString, 3.seconds)
           response.statusCode == 200 && response.body.contains("\"ready\":true")
         // the connection is refused or reset until Floci listens
         catch case _: (ExecutionException | TimeoutException) => false
