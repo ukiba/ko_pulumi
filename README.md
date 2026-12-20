@@ -101,14 +101,14 @@ import scala.language.implicitConversions
         1. Mac: `brew upgrade pulumi`
         1. Windows: `winget upgrade --exact --id Pulumi.Pulumi`
 
-1. Scala 3.10 or later
+1. Scala 3.9 LTS or later
 
 ## mill 1.x
 
 `build.mill`
 
 ```scala
-def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.58.0.2")
+def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.58.0.3")
 ```
 
 `Pulumi.yaml`, next to `build.mill`
@@ -126,7 +126,7 @@ runtime:
 `build.sbt`
 
 ```scala
-libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.58.0.2"
+libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.58.0.3"
 ```
 
 `Pulumi.yaml`, next to `build.sbt`
