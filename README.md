@@ -73,6 +73,7 @@ import scala.language.implicitConversions
 1. The site is empty until `index.html` is uploaded to the bucket.
 1. [StaticWebsiteSuite](aws/test/src/StaticWebsiteSuite.scala) deploys the example
    to an emulator and reads a page through CloudFront.
+1. See [Generated syntax](doc/generated-syntax.md) for settings that take several values or a map.
 1. See [Comparisons with alternatives](doc/comparison-with-alternatives.md)
    for the same program written with pulumi-java and besom.
 

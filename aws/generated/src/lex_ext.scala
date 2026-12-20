@@ -173,6 +173,15 @@ object lex_ext:
       builder.voiceSettings(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.lex.V2modelsBotVersionArgs.Builder)
+    /**
+     * @param localeSpecification Specifies the locales that Amazon Lex adds to this version. You can choose the draft version or any other previously published version for each locale. When you specify a source version, the locale data is copied from the source version to the new version.
+     * @return builder
+     */
+    inline def localeSpecification(
+        entries: Endofunction[MapEntries[com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs.Builder, com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs]]):
+        com.pulumi.aws.lex.V2modelsBotVersionArgs.Builder =
+      builder.localeSpecification(entries(MapEntries.empty(args => args(com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs.builder).build)).asJava)
+
     inline def timeouts(args: Endofunction[com.pulumi.aws.lex.inputs.V2modelsBotVersionTimeoutsArgs.Builder]):
         com.pulumi.aws.lex.V2modelsBotVersionArgs.Builder =
       val argsBuilder = com.pulumi.aws.lex.inputs.V2modelsBotVersionTimeoutsArgs.builder
@@ -659,6 +668,15 @@ object lex_ext:
       builder.timeouts(args(argsBuilder).build)
 
   extension (builder: com.pulumi.aws.lex.inputs.V2modelsBotVersionState.Builder)
+    /**
+     * @param localeSpecification Specifies the locales that Amazon Lex adds to this version. You can choose the draft version or any other previously published version for each locale. When you specify a source version, the locale data is copied from the source version to the new version.
+     * @return builder
+     */
+    inline def localeSpecification(
+        entries: Endofunction[MapEntries[com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs.Builder, com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs]]):
+        com.pulumi.aws.lex.inputs.V2modelsBotVersionState.Builder =
+      builder.localeSpecification(entries(MapEntries.empty(args => args(com.pulumi.aws.lex.inputs.V2modelsBotVersionLocaleSpecificationArgs.builder).build)).asJava)
+
     inline def timeouts(args: Endofunction[com.pulumi.aws.lex.inputs.V2modelsBotVersionTimeoutsArgs.Builder]):
         com.pulumi.aws.lex.inputs.V2modelsBotVersionState.Builder =
       val argsBuilder = com.pulumi.aws.lex.inputs.V2modelsBotVersionTimeoutsArgs.builder

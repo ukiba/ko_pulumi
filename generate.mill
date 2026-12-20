@@ -9,7 +9,7 @@ import com.sun.source.util.{DocTrees, TreePathScanner, JavacTask}
 import scala.jdk.StreamConverters.*
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
-import javax.lang.model.`type`.{TypeMirror, ArrayType}
+import javax.lang.model.`type`.{TypeMirror, ArrayType, DeclaredType}
 import javax.lang.model.element.{Element, ElementKind, TypeElement, ExecutableElement, AnnotationValue, Modifier}
 import javax.lang.model.util.{Elements, Types}
 import javax.tools.{ToolProvider, DiagnosticCollector, Diagnostic, JavaFileObject}
@@ -232,6 +232,19 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
     )
     def isArgsType(typeMirror: TypeMirror) = argsSuperclasses.exists(types.isSubtype(typeMirror, _))
 
+    // how a setter takes the Args
+    enum ArgsShape:
+      case Single, Vararg, MapValue
+
+    // matches java.util.Map<String, V>, and extracts V
+    object StringMapOf:
+      def unapply(typeMirror: TypeMirror): Option[TypeMirror] = typeMirror match
+        case declared: DeclaredType if types.isSameType(types.erasure(declared), types.erasure(stringMapType)) =>
+          declared.getTypeArguments.asScala.toSeq match
+            case Seq(keyType, valueType) if types.isSameType(keyType, stringType) => Some(valueType)
+            case _                                                              => None
+        case _ => None
+
     // super.visitClass is not called, so nested classes (e.g. Builder) are not visited;
     // they are reached through their enclosing class instead (see builderOf)
     override def visitClass(cls: ClassTree, param: Unit) =
@@ -363,6 +376,12 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
             builder.inlinePolicies(args.map(_(argsBuilder).build)*)
           ...
 
+      and for a setting that takes a map. It does not take pairs like `"key" -> (_.value("value"))`:
+      Scala tries pulumi-java's methods of the same name first, and then cannot infer the type of `_`
+
+          inline def envVars(entries: Endofunction[MapEntries[EnvVarsArgs.Builder, EnvVarsArgs]]): PreviewArgs.Builder =
+            builder.envVars(entries(MapEntries.empty(args => args(EnvVarsArgs.builder).build)).asJava)
+
       from the pattern
 
         public class RoleArgs extends com.pulumi.resources.ResourceArgs {
@@ -371,6 +390,9 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
             ...
             public Builder inlinePolicies(RoleInlinePolicyArgs... inlinePolicies) {
                 return inlinePolicies(List.of(inlinePolicies));
+            }
+            public Builder envVars(Map<String, EnvVarsArgs> envVars) {
+                return envVars(Output.of(envVars));
             }
             ...
           }
@@ -386,15 +408,17 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
           (method, method.parameters.head.asType)
       .collect:
         case (method, paramType: ArrayType) if isArgsType(paramType.componentType) =>
-          (method = method, argsType = paramType.componentType, isVararg = true)
+          (method = method, argsType = paramType.componentType, shape = ArgsShape.Vararg)
+        case (method, StringMapOf(valueType)) if isArgsType(valueType) =>
+          (method = method, argsType = valueType, shape = ArgsShape.MapValue)
         case (method, paramType) if isArgsType(paramType) =>
-          (method = method, argsType = paramType, isVararg = false)
+          (method = method, argsType = paramType, shape = ArgsShape.Single)
 
       if argsBuilderMethods.nonEmpty then
         val packageCompsWithoutInputs = packageComps.last match
           case "inputs" => packageComps.init
           case _        => packageComps
-        val extMethods = argsBuilderMethods.map: (method, argsType, isVararg) =>
+        val extMethods = argsBuilderMethods.map: (method, argsType, shape) =>
           val methodName = escapeScalaKeyword(method.simpleName.toString)
 
           val methodDoc = scaladocOf(method, indent = "    ")
@@ -403,19 +427,24 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
 
           val argsTypeName = renderScalaType(argsType)
           val argsFuncType = s"Endofunction[$argsTypeName.Builder]"
-          if !isVararg then
-            s"""
+          shape match
+            case ArgsShape.Single => s"""
               |    ${methodDoc}${deprecated}inline def $methodName(args: $argsFuncType):
               |        ${renderScalaType(method.returnType)} =
               |      val argsBuilder = $argsTypeName.builder
               |      builder.$methodName(args(argsBuilder).build)
               |""".stripMargin
-          else
-            s"""
+            case ArgsShape.Vararg => s"""
               |    ${methodDoc}${deprecated}inline def $methodName(args: $argsFuncType*):
               |        ${renderScalaType(method.returnType)} =
               |      def argsBuilder = $argsTypeName.builder
               |      builder.$methodName(args.map(_(argsBuilder).build)*)
+              |""".stripMargin
+            case ArgsShape.MapValue => s"""
+              |    ${methodDoc}${deprecated}inline def $methodName(
+              |        entries: Endofunction[MapEntries[$argsTypeName.Builder, $argsTypeName]]):
+              |        ${renderScalaType(method.returnType)} =
+              |      builder.$methodName(entries(MapEntries.empty(args => args($argsTypeName.builder).build)).asJava)
               |""".stripMargin
         .mkString
 

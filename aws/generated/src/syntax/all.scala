@@ -2997,6 +2997,7 @@ export ko_pulumi.aws.lex_ext.inputContexts
 export ko_pulumi.aws.lex_ext.intent
 export ko_pulumi.aws.lex_ext.intents
 export ko_pulumi.aws.lex_ext.kendraConfiguration
+export ko_pulumi.aws.lex_ext.localeSpecification
 export ko_pulumi.aws.lex_ext.logSettings
 export ko_pulumi.aws.lex_ext.members
 export ko_pulumi.aws.lex_ext.message

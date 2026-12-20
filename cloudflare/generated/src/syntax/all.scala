@@ -16,9 +16,11 @@ export ko_pulumi.cloudflare.cloudflare_ext.adaptiveRouting
 export ko_pulumi.cloudflare.cloudflare_ext.additionalRoutes
 export ko_pulumi.cloudflare.cloudflare_ext.agents
 export ko_pulumi.cloudflare.cloudflare_ext.aiAgents
+export ko_pulumi.cloudflare.cloudflare_ext.aiBindings
 export ko_pulumi.cloudflare.cloudflare_ext.aiGatewayProvider
 export ko_pulumi.cloudflare.cloudflare_ext.algorithms
 export ko_pulumi.cloudflare.cloudflare_ext.allowed
+export ko_pulumi.cloudflare.cloudflare_ext.analyticsEngineDatasets
 export ko_pulumi.cloudflare.cloudflare_ext.annotations
 export ko_pulumi.cloudflare.cloudflare_ext.anthropic
 export ko_pulumi.cloudflare.cloudflare_ext.anthropicAdminApiKey
@@ -42,6 +44,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.autominify
 export ko_pulumi.cloudflare.cloudflare_ext.aws
 export ko_pulumi.cloudflare.cloudflare_ext.awsIamRole
 export ko_pulumi.cloudflare.cloudflare_ext.azureAd
+export ko_pulumi.cloudflare.cloudflare_ext.behaviors
 export ko_pulumi.cloudflare.cloudflare_ext.bgp
 export ko_pulumi.cloudflare.cloudflare_ext.bgpStatus
 export ko_pulumi.cloudflare.cloudflare_ext.bindings
@@ -55,6 +58,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.boxServerAuthentication
 export ko_pulumi.cloudflare.cloudflare_ext.browserExtensionConfig
 export ko_pulumi.cloudflare.cloudflare_ext.browserIsolation
 export ko_pulumi.cloudflare.cloudflare_ext.browserTtl
+export ko_pulumi.cloudflare.cloudflare_ext.browsers
 export ko_pulumi.cloudflare.cloudflare_ext.buildConfig
 export ko_pulumi.cloudflare.cloudflare_ext.buildImageAutoUpgrade
 export ko_pulumi.cloudflare.cloudflare_ext.cache
@@ -117,6 +121,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.customMetadatas
 export ko_pulumi.cloudflare.cloudflare_ext.customPages
 export ko_pulumi.cloudflare.cloudflare_ext.customRemoteIdentities
 export ko_pulumi.cloudflare.cloudflare_ext.d1
+export ko_pulumi.cloudflare.cloudflare_ext.d1Databases
 export ko_pulumi.cloudflare.cloudflare_ext.data
 export ko_pulumi.cloudflare.cloudflare_ext.dataset
 export ko_pulumi.cloudflare.cloudflare_ext.dcvDelegationRecords
@@ -143,6 +148,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.dnsSearchSuffixes
 export ko_pulumi.cloudflare.cloudflare_ext.doh
 export ko_pulumi.cloudflare.cloudflare_ext.domains
 export ko_pulumi.cloudflare.cloudflare_ext.dot
+export ko_pulumi.cloudflare.cloudflare_ext.durableObjectNamespaces
 export ko_pulumi.cloudflare.cloudflare_ext.durableObjects
 export ko_pulumi.cloudflare.cloudflare_ext.dynamicClientRegistration
 export ko_pulumi.cloudflare.cloudflare_ext.edgeIps
@@ -157,6 +163,8 @@ export ko_pulumi.cloudflare.cloudflare_ext.emailsProcessed
 export ko_pulumi.cloudflare.cloudflare_ext.endpoints
 export ko_pulumi.cloudflare.cloudflare_ext.enterpriseZoneQuota
 export ko_pulumi.cloudflare.cloudflare_ext.entries
+export ko_pulumi.cloudflare.cloudflare_ext.env
+export ko_pulumi.cloudflare.cloudflare_ext.envVars
 export ko_pulumi.cloudflare.cloudflare_ext.error
 export ko_pulumi.cloudflare.cloudflare_ext.errorDetails
 export ko_pulumi.cloudflare.cloudflare_ext.everyone
@@ -164,6 +172,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.exclude
 export ko_pulumi.cloudflare.cloudflare_ext.excludedRecipients
 export ko_pulumi.cloudflare.cloudflare_ext.excludes
 export ko_pulumi.cloudflare.cloudflare_ext.expiration
+export ko_pulumi.cloudflare.cloudflare_ext.exports
 export ko_pulumi.cloudflare.cloudflare_ext.exportsReconciliation
 export ko_pulumi.cloudflare.cloudflare_ext.exposedCredentialCheck
 export ko_pulumi.cloudflare.cloudflare_ext.extendedEmailMatching
@@ -209,6 +218,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.hostname
 export ko_pulumi.cloudflare.cloudflare_ext.http
 export ko_pulumi.cloudflare.cloudflare_ext.httpConfig
 export ko_pulumi.cloudflare.cloudflare_ext.hybridAndImplicitOptions
+export ko_pulumi.cloudflare.cloudflare_ext.hyperdriveBindings
 export ko_pulumi.cloudflare.cloudflare_ext.immutable
 export ko_pulumi.cloudflare.cloudflare_ext.include
 export ko_pulumi.cloudflare.cloudflare_ext.includes
@@ -229,6 +239,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.issues
 export ko_pulumi.cloudflare.cloudflare_ext.items
 export ko_pulumi.cloudflare.cloudflare_ext.keylessServer
 export ko_pulumi.cloudflare.cloudflare_ext.keys
+export ko_pulumi.cloudflare.cloudflare_ext.kvNamespaces
 export ko_pulumi.cloudflare.cloudflare_ext.l4
 export ko_pulumi.cloudflare.cloudflare_ext.l4override
 export ko_pulumi.cloudflare.cloudflare_ext.lan1
@@ -274,6 +285,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.mobileReport
 export ko_pulumi.cloudflare.cloudflare_ext.model
 export ko_pulumi.cloudflare.cloudflare_ext.modules
 export ko_pulumi.cloudflare.cloudflare_ext.mtls
+export ko_pulumi.cloudflare.cloudflare_ext.mtlsCertificates
 export ko_pulumi.cloudflare.cloudflare_ext.mustRevalidate
 export ko_pulumi.cloudflare.cloudflare_ext.mustUnderstand
 export ko_pulumi.cloudflare.cloudflare_ext.name
@@ -352,7 +364,9 @@ export ko_pulumi.cloudflare.cloudflare_ext.public_
 export ko_pulumi.cloudflare.cloudflare_ext.quarantine
 export ko_pulumi.cloudflare.cloudflare_ext.query
 export ko_pulumi.cloudflare.cloudflare_ext.queryString
+export ko_pulumi.cloudflare.cloudflare_ext.queueProducers
 export ko_pulumi.cloudflare.cloudflare_ext.queues
+export ko_pulumi.cloudflare.cloudflare_ext.r2Buckets
 export ko_pulumi.cloudflare.cloudflare_ext.randomSteering
 export ko_pulumi.cloudflare.cloudflare_ext.rateLimit
 export ko_pulumi.cloudflare.cloudflare_ext.ratePlan
@@ -367,6 +381,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.referencedBy
 export ko_pulumi.cloudflare.cloudflare_ext.references
 export ko_pulumi.cloudflare.cloudflare_ext.refreshTokenOptions
 export ko_pulumi.cloudflare.cloudflare_ext.region
+export ko_pulumi.cloudflare.cloudflare_ext.regions
 export ko_pulumi.cloudflare.cloudflare_ext.registrationInfo
 export ko_pulumi.cloudflare.cloudflare_ext.remediationTypes
 export ko_pulumi.cloudflare.cloudflare_ext.remoteSubnets
@@ -415,6 +430,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.serviceModeV2
 export ko_pulumi.cloudflare.cloudflare_ext.serviceToken
 export ko_pulumi.cloudflare.cloudflare_ext.serviceTokenInactivity
 export ko_pulumi.cloudflare.cloudflare_ext.serviceTokenTag
+export ko_pulumi.cloudflare.cloudflare_ext.services
 export ko_pulumi.cloudflare.cloudflare_ext.sessionAffinityAttributes
 export ko_pulumi.cloudflare.cloudflare_ext.settings
 export ko_pulumi.cloudflare.cloudflare_ext.settingsByRuleType
@@ -493,6 +509,7 @@ export ko_pulumi.cloudflare.cloudflare_ext.validationRecords
 export ko_pulumi.cloudflare.cloudflare_ext.value
 export ko_pulumi.cloudflare.cloudflare_ext.variant
 export ko_pulumi.cloudflare.cloudflare_ext.vary
+export ko_pulumi.cloudflare.cloudflare_ext.vectorizeBindings
 export ko_pulumi.cloudflare.cloudflare_ext.verification
 export ko_pulumi.cloudflare.cloudflare_ext.verificationData
 export ko_pulumi.cloudflare.cloudflare_ext.version

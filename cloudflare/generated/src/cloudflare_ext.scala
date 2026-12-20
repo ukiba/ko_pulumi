@@ -1347,6 +1347,16 @@ object cloudflare_ext:
       val argsBuilder = com.pulumi.cloudflare.inputs.RecordSettingsArgs.builder
       builder.settings(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.cloudflare.RiskBehaviorArgs.Builder)
+    /**
+     * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+     * @return builder
+     */
+    inline def behaviors(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs.Builder, com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs]]):
+        com.pulumi.cloudflare.RiskBehaviorArgs.Builder =
+      builder.behaviors(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs.builder).build)).asJava)
+
   extension (builder: com.pulumi.cloudflare.RulesetArgs.Builder)
     /**
      * @param rules The list of rules in the ruleset.
@@ -1742,6 +1752,24 @@ object cloudflare_ext:
       builder.codeUpdateStrategy(args(argsBuilder).build)
 
     /**
+     * @param exports Per-entrypoint export configuration. Keys are the export names; values describe the entrypoint&#39;s kind and per-entrypoint cache behavior.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs]]):
+        com.pulumi.cloudflare.WorkerScriptArgs.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs.builder).build)).asJava)
+
+    /**
+     * @param files Additional modules and data files to include in the multipart Worker upload. Map keys are multipart part names referenced by binding `part` values and module imports.
+     * @return builder
+     */
+    inline def files(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs.Builder, com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs]]):
+        com.pulumi.cloudflare.WorkerScriptArgs.Builder =
+      builder.files(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs.builder).build)).asJava)
+
+    /**
      * @param limits Limits to apply for this Worker.
      * @return builder
      */
@@ -1846,6 +1874,20 @@ object cloudflare_ext:
         com.pulumi.cloudflare.WorkerVersionArgs.Builder =
       def argsBuilder = com.pulumi.cloudflare.inputs.WorkerVersionContainerArgs.builder
       builder.containers(args.map(_(argsBuilder).build)*)
+
+    /**
+     * @param exports Declarative exports for the version, including Durable Object
+     * classes (with their `storage` backend) and named Worker
+     * entrypoints. On reads, tombstoned lifecycle entries are
+     * omitted, so only live exports (`created` and
+     * `expecting-transfer`) are returned. `exports` and `migrations`
+     * are mutually exclusive on upload.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs]]):
+        com.pulumi.cloudflare.WorkerVersionArgs.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs.builder).build)).asJava)
 
     /**
      * @param limits Resource limits enforced at runtime.
@@ -1984,6 +2026,24 @@ object cloudflare_ext:
         com.pulumi.cloudflare.WorkersScriptArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.WorkersScriptCodeUpdateStrategyArgs.builder
       builder.codeUpdateStrategy(args(argsBuilder).build)
+
+    /**
+     * @param exports Per-entrypoint export configuration. Keys are the export names; values describe the entrypoint&#39;s kind and per-entrypoint cache behavior.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs]]):
+        com.pulumi.cloudflare.WorkersScriptArgs.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs.builder).build)).asJava)
+
+    /**
+     * @param files Additional modules and data files to include in the multipart Worker upload. Map keys are multipart part names referenced by binding `part` values and module imports.
+     * @return builder
+     */
+    inline def files(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs.Builder, com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs]]):
+        com.pulumi.cloudflare.WorkersScriptArgs.Builder =
+      builder.files(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs.builder).build)).asJava)
 
     /**
      * @param limits Limits to apply for this Worker.
@@ -2803,6 +2863,16 @@ object cloudflare_ext:
         com.pulumi.cloudflare.ZeroTrustOrganizationArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustOrganizationServiceTokenInactivityArgs.builder
       builder.serviceTokenInactivity(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.cloudflare.ZeroTrustRiskBehaviorArgs.Builder)
+    /**
+     * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+     * @return builder
+     */
+    inline def behaviors(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs.Builder, com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs]]):
+        com.pulumi.cloudflare.ZeroTrustRiskBehaviorArgs.Builder =
+      builder.behaviors(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs.builder).build)).asJava)
 
   extension (builder: com.pulumi.cloudflare.ZeroTrustTunnelCloudflaredConfigArgs.Builder)
     /**
@@ -4988,6 +5058,11 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleAiGatewayProviderArgs.builder
       builder.aiGatewayProvider(args(argsBuilder).build)
+
+    inline def metadata(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleMetadataArgs.Builder, com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleMetadataArgs]]):
+        com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleArgs.Builder =
+      builder.metadata(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleMetadataArgs.builder).build)).asJava)
 
     inline def model(args: Endofunction[com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleModelArgs.Builder]):
         com.pulumi.cloudflare.inputs.AiGatewaySpendLimitsRuleArgs.Builder =
@@ -8064,6 +8139,15 @@ object cloudflare_ext:
       builder.deploymentTrigger(args(argsBuilder).build)
 
     /**
+     * @param envVars Environment variables used for builds and Pages Functions.
+     * @return builder
+     */
+    inline def envVars(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectCanonicalDeploymentEnvVarsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectCanonicalDeploymentEnvVarsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectCanonicalDeploymentArgs.Builder =
+      builder.envVars(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectCanonicalDeploymentEnvVarsArgs.builder).build)).asJava)
+
+    /**
      * @param latestStage The status of the deployment.
      * @return builder
      */
@@ -8127,6 +8211,78 @@ object cloudflare_ext:
 
   extension (builder: com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder)
     /**
+     * @param aiBindings Constellation bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def aiBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAiBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAiBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.aiBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAiBindingsArgs.builder).build)).asJava)
+
+    /**
+     * @param analyticsEngineDatasets Analytics Engine bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def analyticsEngineDatasets(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAnalyticsEngineDatasetsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAnalyticsEngineDatasetsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.analyticsEngineDatasets(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewAnalyticsEngineDatasetsArgs.builder).build)).asJava)
+
+    /**
+     * @param browsers Browser bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def browsers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewBrowsersArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewBrowsersArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.browsers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewBrowsersArgs.builder).build)).asJava)
+
+    /**
+     * @param d1Databases D1 databases used for Pages Functions.
+     * @return builder
+     */
+    inline def d1Databases(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewD1DatabasesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewD1DatabasesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.d1Databases(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewD1DatabasesArgs.builder).build)).asJava)
+
+    /**
+     * @param durableObjectNamespaces Durable Object namespaces used for Pages Functions.
+     * @return builder
+     */
+    inline def durableObjectNamespaces(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewDurableObjectNamespacesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewDurableObjectNamespacesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.durableObjectNamespaces(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewDurableObjectNamespacesArgs.builder).build)).asJava)
+
+    /**
+     * @param envVars Environment variables used for builds and Pages Functions.
+     * @return builder
+     */
+    inline def envVars(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewEnvVarsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewEnvVarsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.envVars(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewEnvVarsArgs.builder).build)).asJava)
+
+    /**
+     * @param hyperdriveBindings Hyperdrive bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def hyperdriveBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewHyperdriveBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewHyperdriveBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.hyperdriveBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewHyperdriveBindingsArgs.builder).build)).asJava)
+
+    /**
+     * @param kvNamespaces KV namespaces used for Pages Functions.
+     * @return builder
+     */
+    inline def kvNamespaces(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewKvNamespacesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewKvNamespacesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.kvNamespaces(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewKvNamespacesArgs.builder).build)).asJava)
+
+    /**
      * @param limits Limits for Pages Functions.
      * @return builder
      */
@@ -8134,6 +8290,15 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewLimitsArgs.builder
       builder.limits(args(argsBuilder).build)
+
+    /**
+     * @param mtlsCertificates mTLS bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def mtlsCertificates(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewMtlsCertificatesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewMtlsCertificatesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.mtlsCertificates(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewMtlsCertificatesArgs.builder).build)).asJava)
 
     /**
      * @param placement Placement setting used for Pages Functions.
@@ -8144,7 +8309,115 @@ object cloudflare_ext:
       val argsBuilder = com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewPlacementArgs.builder
       builder.placement(args(argsBuilder).build)
 
+    /**
+     * @param queueProducers Queue Producer bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def queueProducers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewQueueProducersArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewQueueProducersArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.queueProducers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewQueueProducersArgs.builder).build)).asJava)
+
+    /**
+     * @param r2Buckets R2 buckets used for Pages Functions.
+     * @return builder
+     */
+    inline def r2Buckets(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewR2BucketsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewR2BucketsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.r2Buckets(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewR2BucketsArgs.builder).build)).asJava)
+
+    /**
+     * @param services Services used for Pages Functions.
+     * @return builder
+     */
+    inline def services(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewServicesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewServicesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.services(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewServicesArgs.builder).build)).asJava)
+
+    /**
+     * @param vectorizeBindings Vectorize bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def vectorizeBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewVectorizeBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewVectorizeBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewArgs.Builder =
+      builder.vectorizeBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsPreviewVectorizeBindingsArgs.builder).build)).asJava)
+
   extension (builder: com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder)
+    /**
+     * @param aiBindings Constellation bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def aiBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAiBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAiBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.aiBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAiBindingsArgs.builder).build)).asJava)
+
+    /**
+     * @param analyticsEngineDatasets Analytics Engine bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def analyticsEngineDatasets(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAnalyticsEngineDatasetsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAnalyticsEngineDatasetsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.analyticsEngineDatasets(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionAnalyticsEngineDatasetsArgs.builder).build)).asJava)
+
+    /**
+     * @param browsers Browser bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def browsers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionBrowsersArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionBrowsersArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.browsers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionBrowsersArgs.builder).build)).asJava)
+
+    /**
+     * @param d1Databases D1 databases used for Pages Functions.
+     * @return builder
+     */
+    inline def d1Databases(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionD1DatabasesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionD1DatabasesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.d1Databases(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionD1DatabasesArgs.builder).build)).asJava)
+
+    /**
+     * @param durableObjectNamespaces Durable Object namespaces used for Pages Functions.
+     * @return builder
+     */
+    inline def durableObjectNamespaces(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionDurableObjectNamespacesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionDurableObjectNamespacesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.durableObjectNamespaces(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionDurableObjectNamespacesArgs.builder).build)).asJava)
+
+    /**
+     * @param envVars Environment variables used for builds and Pages Functions.
+     * @return builder
+     */
+    inline def envVars(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionEnvVarsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionEnvVarsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.envVars(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionEnvVarsArgs.builder).build)).asJava)
+
+    /**
+     * @param hyperdriveBindings Hyperdrive bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def hyperdriveBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionHyperdriveBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionHyperdriveBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.hyperdriveBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionHyperdriveBindingsArgs.builder).build)).asJava)
+
+    /**
+     * @param kvNamespaces KV namespaces used for Pages Functions.
+     * @return builder
+     */
+    inline def kvNamespaces(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionKvNamespacesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionKvNamespacesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.kvNamespaces(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionKvNamespacesArgs.builder).build)).asJava)
+
     /**
      * @param limits Limits for Pages Functions.
      * @return builder
@@ -8155,6 +8428,15 @@ object cloudflare_ext:
       builder.limits(args(argsBuilder).build)
 
     /**
+     * @param mtlsCertificates mTLS bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def mtlsCertificates(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionMtlsCertificatesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionMtlsCertificatesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.mtlsCertificates(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionMtlsCertificatesArgs.builder).build)).asJava)
+
+    /**
      * @param placement Placement setting used for Pages Functions.
      * @return builder
      */
@@ -8162,6 +8444,42 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionPlacementArgs.builder
       builder.placement(args(argsBuilder).build)
+
+    /**
+     * @param queueProducers Queue Producer bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def queueProducers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionQueueProducersArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionQueueProducersArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.queueProducers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionQueueProducersArgs.builder).build)).asJava)
+
+    /**
+     * @param r2Buckets R2 buckets used for Pages Functions.
+     * @return builder
+     */
+    inline def r2Buckets(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionR2BucketsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionR2BucketsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.r2Buckets(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionR2BucketsArgs.builder).build)).asJava)
+
+    /**
+     * @param services Services used for Pages Functions.
+     * @return builder
+     */
+    inline def services(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionServicesArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionServicesArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.services(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionServicesArgs.builder).build)).asJava)
+
+    /**
+     * @param vectorizeBindings Vectorize bindings used for Pages Functions.
+     * @return builder
+     */
+    inline def vectorizeBindings(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionVectorizeBindingsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionVectorizeBindingsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionArgs.Builder =
+      builder.vectorizeBindings(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectDeploymentConfigsProductionVectorizeBindingsArgs.builder).build)).asJava)
 
   extension (builder: com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentArgs.Builder)
     /**
@@ -8181,6 +8499,15 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentDeploymentTriggerArgs.builder
       builder.deploymentTrigger(args(argsBuilder).build)
+
+    /**
+     * @param envVars Environment variables used for builds and Pages Functions.
+     * @return builder
+     */
+    inline def envVars(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentEnvVarsArgs.Builder, com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentEnvVarsArgs]]):
+        com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentArgs.Builder =
+      builder.envVars(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.PagesProjectLatestDeploymentEnvVarsArgs.builder).build)).asJava)
 
     /**
      * @param latestStage The status of the deployment.
@@ -8726,6 +9053,16 @@ object cloudflare_ext:
       val argsBuilder = com.pulumi.cloudflare.inputs.RecordSettingsArgs.builder
       builder.settings(args(argsBuilder).build)
 
+  extension (builder: com.pulumi.cloudflare.inputs.RiskBehaviorState.Builder)
+    /**
+     * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+     * @return builder
+     */
+    inline def behaviors(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs.Builder, com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs]]):
+        com.pulumi.cloudflare.inputs.RiskBehaviorState.Builder =
+      builder.behaviors(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.RiskBehaviorBehaviorsArgs.builder).build)).asJava)
+
   extension (builder: com.pulumi.cloudflare.inputs.RulesetRuleActionParametersArgs.Builder)
     /**
      * @param algorithms Custom order for compression algorithms.
@@ -8807,6 +9144,15 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.RulesetRuleActionParametersArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.RulesetRuleActionParametersFromValueArgs.builder
       builder.fromValue(args(argsBuilder).build)
+
+    /**
+     * @param headers A map of headers to rewrite.
+     * @return builder
+     */
+    inline def headers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.RulesetRuleActionParametersHeadersArgs.Builder, com.pulumi.cloudflare.inputs.RulesetRuleActionParametersHeadersArgs]]):
+        com.pulumi.cloudflare.inputs.RulesetRuleActionParametersArgs.Builder =
+      builder.headers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.RulesetRuleActionParametersHeadersArgs.builder).build)).asJava)
 
     /**
      * @param immutable Set the immutable cache control directive.
@@ -9194,6 +9540,15 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryDefaultArgs.builder
       builder.default_(args(argsBuilder).build)
+
+    /**
+     * @param headers A mapping of lowercase request header names to their vary configuration.
+     * @return builder
+     */
+    inline def headers(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryHeadersArgs.Builder, com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryHeadersArgs]]):
+        com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryArgs.Builder =
+      builder.headers(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.RulesetRuleActionParametersVaryHeadersArgs.builder).build)).asJava)
 
   extension (builder: com.pulumi.cloudflare.inputs.RulesetRuleArgs.Builder)
     /**
@@ -9606,6 +9961,15 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.TeamsAccountSettingsArgs.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.TeamsAccountSettingsProtocolDetectionArgs.builder
       builder.protocolDetection(args(argsBuilder).build)
+
+    /**
+     * @param regions Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * @return builder
+     */
+    inline def regions(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs.Builder, com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs]]):
+        com.pulumi.cloudflare.inputs.TeamsAccountSettingsArgs.Builder =
+      builder.regions(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs.builder).build)).asJava)
 
     /**
      * @param sandbox Specify whether to enable the sandbox.
@@ -10187,6 +10551,15 @@ object cloudflare_ext:
       builder.cacheOptions(args(argsBuilder).build)
 
     /**
+     * @param env Bindings used when creating new Previews, keyed by binding name.
+     * @return builder
+     */
+    inline def env(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigEnvArgs.Builder, com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigEnvArgs]]):
+        com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigArgs.Builder =
+      builder.env(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigEnvArgs.builder).build)).asJava)
+
+    /**
      * @param limits Resource limits enforced at runtime for newly created Previews.
      * @return builder
      */
@@ -10526,6 +10899,24 @@ object cloudflare_ext:
       builder.codeUpdateStrategy(args(argsBuilder).build)
 
     /**
+     * @param exports Per-entrypoint export configuration. Keys are the export names; values describe the entrypoint&#39;s kind and per-entrypoint cache behavior.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs]]):
+        com.pulumi.cloudflare.inputs.WorkerScriptState.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerScriptExportsArgs.builder).build)).asJava)
+
+    /**
+     * @param files Additional modules and data files to include in the multipart Worker upload. Map keys are multipart part names referenced by binding `part` values and module imports.
+     * @return builder
+     */
+    inline def files(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs.Builder, com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs]]):
+        com.pulumi.cloudflare.inputs.WorkerScriptState.Builder =
+      builder.files(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerScriptFilesArgs.builder).build)).asJava)
+
+    /**
      * @param limits Limits to apply for this Worker.
      * @return builder
      */
@@ -10849,6 +11240,20 @@ object cloudflare_ext:
       builder.containers(args.map(_(argsBuilder).build)*)
 
     /**
+     * @param exports Declarative exports for the version, including Durable Object
+     * classes (with their `storage` backend) and named Worker
+     * entrypoints. On reads, tombstoned lifecycle entries are
+     * omitted, so only live exports (`created` and
+     * `expecting-transfer`) are returned. `exports` and `migrations`
+     * are mutually exclusive on upload.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs]]):
+        com.pulumi.cloudflare.inputs.WorkerVersionState.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkerVersionExportsArgs.builder).build)).asJava)
+
+    /**
      * @param exportsReconciliation Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary.
      * @return builder
      */
@@ -11155,6 +11560,24 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.WorkersScriptState.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.WorkersScriptCodeUpdateStrategyArgs.builder
       builder.codeUpdateStrategy(args(argsBuilder).build)
+
+    /**
+     * @param exports Per-entrypoint export configuration. Keys are the export names; values describe the entrypoint&#39;s kind and per-entrypoint cache behavior.
+     * @return builder
+     */
+    inline def exports(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs.Builder, com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs]]):
+        com.pulumi.cloudflare.inputs.WorkersScriptState.Builder =
+      builder.exports(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkersScriptExportsArgs.builder).build)).asJava)
+
+    /**
+     * @param files Additional modules and data files to include in the multipart Worker upload. Map keys are multipart part names referenced by binding `part` values and module imports.
+     * @return builder
+     */
+    inline def files(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs.Builder, com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs]]):
+        com.pulumi.cloudflare.inputs.WorkersScriptState.Builder =
+      builder.files(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.WorkersScriptFilesArgs.builder).build)).asJava)
 
     /**
      * @param limits Limits to apply for this Worker.
@@ -14179,6 +14602,15 @@ object cloudflare_ext:
       builder.protocolDetection(args(argsBuilder).build)
 
     /**
+     * @param regions Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * @return builder
+     */
+    inline def regions(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs.Builder, com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs]]):
+        com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsArgs.Builder =
+      builder.regions(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs.builder).build)).asJava)
+
+    /**
      * @param sandbox Specify whether to enable the sandbox.
      * @return builder
      */
@@ -14278,6 +14710,16 @@ object cloudflare_ext:
         com.pulumi.cloudflare.inputs.ZeroTrustOrganizationState.Builder =
       val argsBuilder = com.pulumi.cloudflare.inputs.ZeroTrustOrganizationServiceTokenInactivityArgs.builder
       builder.serviceTokenInactivity(args(argsBuilder).build)
+
+  extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorState.Builder)
+    /**
+     * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+     * @return builder
+     */
+    inline def behaviors(
+        entries: Endofunction[MapEntries[com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs.Builder, com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs]]):
+        com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorState.Builder =
+      builder.behaviors(entries(MapEntries.empty(args => args(com.pulumi.cloudflare.inputs.ZeroTrustRiskBehaviorBehaviorsArgs.builder).build)).asJava)
 
   extension (builder: com.pulumi.cloudflare.inputs.ZeroTrustTunnelCloudflaredConfigConfigArgs.Builder)
     /**
