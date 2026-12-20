@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/mill-cache
-      - uses: pulumi/actions@v7  # only installs the latest Pulumi, which aws.test and gcp.test run
+      - uses: pulumi/actions@v7  # only installs the latest Pulumi, which the emulator tests run
 
       - run: ./mill __.test
       - name: Check that the generated files are up to date

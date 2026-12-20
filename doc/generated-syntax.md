@@ -25,6 +25,20 @@ that takes functions on the builder of `XxxArgs`.
 )
 ```
 
+### One of two types
+
+Where pulumi-java accepts either of two `XxxArgs` types, nothing is added, because Scala could not
+infer the type of `_`. Pass the pulumi-java value, whose own settings have the generated syntax:
+
+```scala
+import com.pulumi.azurenative.cosmosdb.inputs.PeriodicModeBackupPolicyArgs
+
+.backupPolicy:
+  PeriodicModeBackupPolicyArgs.builder
+    .periodicModeProperties(_.backupIntervalInMinutes(240))
+    .build
+```
+
 ### A map
 
 Where pulumi-java takes a `Map<String, XxxArgs>`, chain an `entry` call for each key:

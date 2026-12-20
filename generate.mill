@@ -398,12 +398,17 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
           }
           ...
         }
+
+      No code is generated for a setting that takes one of two types, e.g. azure-native's
+      billingbenefits.DiscountArgs.Builder.properties, which pulumi-java overloads for two Args types.
+      Scala cannot infer the type of `_` when the generated method is overloaded too, so the caller
+      would have to name the type, as pulumi-java's method already requires.
     */
     def genResourceArgs(argsType: TypeElement, packageComps: Seq[String]) =
       val argsBuilderType = builderOf(argsType)
 
       val argsBuilderMembers = argsBuilderType.enclosedElements  // directly declared and mandated
-      val argsBuilderMethods = argsBuilderMembers.collect:
+      val argsSetters = argsBuilderMembers.collect:
         case method: ExecutableElement if method.getKind == ElementKind.METHOD && method.parameters.length == 1 =>
           (method, method.parameters.head.asType)
       .collect:
@@ -413,6 +418,10 @@ class PulumiProviderAdapterGenerator(dstRoot: Path, packageName: String, classpa
           (method = method, argsType = valueType, shape = ArgsShape.MapValue)
         case (method, paramType) if isArgsType(paramType) =>
           (method = method, argsType = paramType, shape = ArgsShape.Single)
+      val overloadCounts = argsSetters.groupMapReduce(setter =>
+          (setter.method.simpleName.toString, setter.shape))(_ => 1)(_ + _)
+      val argsBuilderMethods = argsSetters.filter: setter =>
+        overloadCounts((setter.method.simpleName.toString, setter.shape)) == 1
 
       if argsBuilderMethods.nonEmpty then
         val packageCompsWithoutInputs = packageComps.last match

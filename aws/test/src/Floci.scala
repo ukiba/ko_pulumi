@@ -22,6 +22,7 @@ object Floci:
     "AWS_REGION"                  -> "us-east-1",
     "AWS_ACCESS_KEY_ID"           -> "test",  // the only key that Floci accepts without creating one in its IAM
     "AWS_SECRET_ACCESS_KEY"       -> "test",
+    "AWS_SESSION_TOKEN"           -> "",  // a token in the developer's shell would be sent with the key above
   )
 
   /**

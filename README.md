@@ -3,7 +3,7 @@ Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java)
 1. Scala methods and extension methods (syntax) are generated for the following providers:
     1. [pulumi-aws](https://github.com/pulumi/pulumi-aws)
     1. [pulumi-gcp](https://github.com/pulumi/pulumi-gcp)
-    1. [pulumi-azure](https://github.com/pulumi/pulumi-azure)
+    1. [pulumi-azure-native](https://github.com/pulumi/pulumi-azure-native)
     1. [pulumi-cloudflare](https://github.com/pulumi/pulumi-cloudflare)
     1. [pulumi-postgresql](https://github.com/pulumi/pulumi-postgresql)
 
@@ -170,14 +170,19 @@ Pulumi compiles and runs the program with mill or sbt, from `PATH` or from a lau
 
     ./mill __.test
 
-1. `aws.test` and `gcp.test` deploy to an emulator, which they run in a container:
-   [Floci](https://github.com/floci-io/floci) for AWS and
-   [Floci GCP](https://github.com/floci-io/floci-gcp) for GCP.
+1. `aws.test`, `gcp.test` and `azure-native.test` deploy to an emulator,
+   which they run in a container:
+   [Floci](https://github.com/floci-io/floci) for AWS,
+   [Floci GCP](https://github.com/floci-io/floci-gcp) for GCP and
+   [Floci Azure](https://github.com/floci-io/floci-az) for Azure.
+    1. `azure-native.test` skips `StorageSuite`, which deploys, on systems other than Linux:
+       [TODO.md](doc/TODO.md) says why.
     1. They need `pulumi` on `PATH`, and podman, nerdctl or docker:
        the first of the three whose `info` command succeeds runs the container.
     1. The first run pulls the emulator's image and downloads the Pulumi plugins it needs
        into `~/.pulumi/plugins`.
-    1. `flociAwsVersion` and `flociGcpVersion` in `build.mill` name the emulators' versions.
+    1. `flociAwsVersion`, `flociGcpVersion` and `flociAzureVersion` in `build.mill` name
+       the emulators' versions.
 
 ## Show the available dependency updates
 

@@ -28,8 +28,8 @@ Maven Central limits the files, the bytes and the releases that an organization 
 ([limits](https://central.sonatype.org/publish/maven-central-publishing-limits/)).
 The Usage Center in the Portal shows the limits and the current usage.
 
-1. Publishing all six modules once uploads 96 files, about 36 MB in total.
-   aws and gcp make up most of it.
+1. Publishing all six modules once uploads 96 files, about 49 MB in total.
+   aws, gcp and azure-native make up most of it.
 1. Exceeding a limit starts a 30-day grace period.
 1. The workflow keeps GitHub Packages as a fallback, because these limits could block a release.
    `README.md` leaves it out, because downloading from it requires a GitHub token.

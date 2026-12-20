@@ -19,20 +19,24 @@ package build
 
 import mill.*, scalalib.*, publish.*
 
-val pulumiJavaVersion       = "1.40.7"
+import scala.util.Using
+import java.nio.file.FileSystems
 
-val pulumiAwsVersion        = "7.58.0"
-val pulumiGcpVersion        = "10.6.0"
-val pulumiAzureVersion      = "6.40.2"
-val pulumiCloudflareVersion = "6.25.0"
+val pulumiJavaVersion        = "1.40.7"
 
-val pulumiPostgresqlVersion = "3.18.3"
+val pulumiAwsVersion         = "7.58.0"
+val pulumiGcpVersion         = "10.6.0"
+val pulumiAzureNativeVersion = "3.32.2"
+val pulumiCloudflareVersion  = "6.25.0"
+
+val pulumiPostgresqlVersion  = "3.18.3"
 
 val munitVersion = "1.3.7"
 val slf4jVersion = "2.0.20"
 
-val flociAwsVersion = "2.7.0"   // cloud emulators
-val flociGcpVersion = "0.16.0"
+val flociAwsVersion   = "2.7.0"   // cloud emulators
+val flociGcpVersion   = "0.16.0"
+val flociAzureVersion = "0.20.0"
 
 val repoName = "ko_pulumi"
 
@@ -90,16 +94,16 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   // they are stored outside `out/` thus `generatedSources` is not used
   def generatedDir = moduleDir / "generated" / "src"
   def generate() = Task.Command:
-    PulumiProviderAdapterGenerator(generatedDir.toNIO,
-        moduleSegments.parts.last,
+    val generator = PulumiProviderAdapterGenerator(generatedDir.toNIO,
+        moduleSegments.parts.last.replace("-", ""),  // as pulumi-java names the package: com.pulumi.azurenative
         pulumiProviderJars().map(_.toString))
-        .processDirectory(pulumiProviderSrc().toNIO)
+    // Not unpacked: azure-native has StorageAutoGrow.java and StorageAutogrow.java in one package,
+    // and one overwrites the other on the case-insensitive file systems of macOS and Windows
+    Using.resource(FileSystems.newFileSystem(pulumiProviderSrcJar().path.toNIO)): srcJar =>
+      generator.processDirectory(srcJar.getPath("/"))
   def generatedDirAsSrc = Task.Source(generatedDir)
   override def sources = Task:
     super.sources() :+ generatedDirAsSrc()
-
-  def pulumiProviderSrc = Task:
-    os.unzip(pulumiProviderSrcJar().path, Task.dest)
 
   def pulumiProviderSrcJar = Task:
     defaultResolver().classpath(
@@ -170,9 +174,12 @@ object gcp extends PulumiProviderModule:
   object test extends EmulatorTests:
     def emulatorVersion = flociGcpVersion
 
-object azure extends PulumiProviderModule:
-  def mvnDeps = Seq(mvn"com.pulumi:azure:$pulumiAzureVersion")
-  def publishVersion =                 s"$pulumiAzureVersion$versionSuffix"
+object `azure-native` extends PulumiProviderModule:
+  def mvnDeps = Seq(mvn"com.pulumi:azure-native:$pulumiAzureNativeVersion")
+  def publishVersion =                        s"$pulumiAzureNativeVersion$versionSuffix"
+
+  object test extends EmulatorTests:
+    def emulatorVersion = flociAzureVersion
 
 object cloudflare extends PulumiProviderModule:
   def mvnDeps = Seq(mvn"com.pulumi:cloudflare:$pulumiCloudflareVersion")

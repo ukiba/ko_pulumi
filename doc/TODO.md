@@ -1,26 +1,39 @@
 # TODO
 
-1. Add `azure.test`, which deploys a resource group to
-   [Floci Azure](https://github.com/floci-io/floci-az), once the macOS `pulumi-resource-azure`
-   plugin is built with the Go 1.27 toolchain or later.
-    1. The plugin connects to the emulator over HTTPS only, so it must trust the emulator's CA:
-       azurerm builds the metadata URL as `"https://" + metadataHost`
-       ([provider.go](https://github.com/hashicorp/terraform-provider-azurerm/blob/main/internal/provider/provider.go)).
-    1. On macOS, a plugin built with an older Go ignores `SSL_CERT_FILE` and trusts only the
-       Keychain, which the test would have to change
+1. Run `StorageSuite` of `azure-native.test` on macOS too, once the plugin
+   `pulumi-resource-azure-native` is built with the Go 1.27 toolchain or later.
+   It runs on Linux only.
+    1. On macOS and Windows, a plugin built with an older Go ignores `SSL_CERT_DIR`, by which the
+       test makes it trust the emulator's CA, and trusts only the system's certificate store
        ([`SystemCertPool`](https://github.com/golang/go/blob/master/src/crypto/x509/cert_pool.go)).
-       The darwin-arm64 plugin of pulumi-azure 6.40.2 is built with Go 1.26.10.
-        1. `go version ~/.pulumi/plugins/resource-azure-v<version>/pulumi-resource-azure`
+       The darwin-arm64 plugin of pulumi-azure-native 3.32.2 is built with Go 1.26.10.
+        1. `go version ~/.pulumi/plugins/resource-azure-native-v<version>/pulumi-resource-*`
            prints the Go version of an installed plugin.
-    1. The test passes the plugin `GODEBUG=x509sslcertoverrideplatform=1`: a plugin whose `go.mod`
-       declares an older Go keeps ignoring `SSL_CERT_FILE` on macOS without it
+    1. Pass the plugin `GODEBUG=x509sslcertoverrideplatform=1` then: a plugin whose `go.mod`
+       declares an older Go keeps ignoring `SSL_CERT_DIR` on macOS without it
        ([GODEBUG defaults](https://go.dev/doc/godebug#default)).
-    1. The test then starts the emulator with `FLOCI_AZ_TLS_ENABLED=true`, reads its CA from
-       `GET /_floci/tls-cert`, and passes `pulumi` an `SSL_CERT_FILE` that holds that CA besides
-       the public roots, which `pulumi` needs to download the plugin.
-       [Floci Azure's Terraform guide](https://github.com/floci-io/floci-az/blob/main/docs/terraform.md)
-       gives the provider settings.
-        1. Is `SSL_CERT_FILE` enough on Linux, where every Go version reads it? Not run yet.
+    1. How does the test give `pulumi` the public roots, which it needs to download the plugin?
+       On macOS, a program built with Go 1.27 that gets only `SSL_CERT_DIR` trusts only the
+       certificates there ([no default paths](https://github.com/golang/go/blob/go1.27.0/src/crypto/x509/root_darwin.go)).
+
+1. Make `KoPulumiConf` propagate the logical name to the physical name in azure-native.
+    1. The generator sets only a setting called `name`, which 365 of the 2,289 resources have.
+       Others use their own setting, such as `accountName` of `storage.StorageAccount`,
+       so Pulumi generates their physical names.
+    1. `name` can also mean the parent: in `web.WebAppApplicationSettings` it is the app's name.
+       When the program omits it, the logical name is used instead of pulumi-java reporting
+       the missing property.
+    1. Which setting names the resource itself? `resourceGroupName` does in
+       `resources.ResourceGroup`, but names the parent group in most other resources.
+
+1. Support Kubernetes: add a `kubernetes` module that wraps
+   [pulumi-kubernetes](https://github.com/pulumi/pulumi-kubernetes).
+   The generator needs these changes, according to `com.pulumi:kubernetes:4.35.1`:
+    1. It names each file and object by the last package component, and refuses packages that share
+       one. `v1` is the last component of 21 packages, such as `apps.v1` and `core.v1`.
+    1. It generates no method for a subclass of `ComponentResource`, such as `helm.v4.Chart`.
+    1. `KoPulumiConf` cannot propagate the logical name, since the physical name is the nested
+       `metadata.name`.
 
 1. Try letting `s3.Bucket("website")` omit the `()` that Scala requires after it: the settings are
    a second parameter list, whose default value does not make the list itself optional.

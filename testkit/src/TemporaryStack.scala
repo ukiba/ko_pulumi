@@ -5,9 +5,7 @@ import com.pulumi.automation.{CommandRunOptions, ConfigValue, LocalPulumiCommand
 
 import scala.jdk.CollectionConverters.*
 import scala.jdk.FunctionConverters.*
-import scala.util.Using
-import java.nio.file.{Files, Path}
-import java.util.Comparator
+import java.nio.file.Files
 
 object TemporaryStack:
   /**
@@ -24,8 +22,7 @@ object TemporaryStack:
    */
   def use[A](projectName: String, environment: Map[String, String], config: Map[String, String])
       (program: Context => Unit)(body: Map[String, String] => A): A =
-    val tempDir = Files.createTempDirectory("ko_pulumi-stack-").nn
-    guarantee(deleteRecursively(tempDir)):
+    TemporaryDirectory.use("ko_pulumi-stack-"): tempDir =>
       def subdirectory(name: String) = Files.createDirectory(tempDir.resolve(name)).nn
       val projectDir = subdirectory("project")
       val pulumiEnvironment = (environment ++ Map(
@@ -51,7 +48,3 @@ object TemporaryStack:
           val _ = stack.destroy()
         guarantee(destroy()):
           body(stack.up().outputs.asScala.view.mapValues(_.value.toString).toMap)
-
-  private def deleteRecursively(dir: Path): Unit =
-    Using.resource(Files.walk(dir).nn): paths =>
-      paths.sorted(Comparator.reverseOrder[Path]).forEach(Files.delete(_))

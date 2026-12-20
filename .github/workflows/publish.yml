@@ -30,7 +30,7 @@ on:
       gcp:
         type: boolean
         default: false
-      azure:
+      azure-native:
         type: boolean
         default: false
       cloudflare:
