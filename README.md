@@ -24,55 +24,55 @@ import org.ukiba.ko_pulumi.syntax.all.{*, given}
 
 import scala.language.implicitConversions
 
-// propagate the logical name (`website`) to physical name and Name tag,
-// when the builder has `name` and `tags` setter methods.  Also protects resources by default.
-given KoPulumiConf = KoPulumiConf.PropagateLogicalNameAll.copy(defaultProtect = Some(true))
+@main def run() = com.pulumi.Pulumi.run: ctx =>
+  // propagate the logical name (`website`) to physical name and Name tag,
+  // when the builder has `name` and `tags` setter methods.  Also protects resources by default.
+  given KoPulumiConf = KoPulumiConf.PropagateLogicalNameAll.copy(defaultProtect = Some(true))
 
-val bucket = s3.Bucket("website")()
+  val bucket = s3.Bucket("website")()
 
-val oac = cloudfront.OriginAccessControl("website"):
-  _ .originAccessControlOriginType("s3")
-    .signingBehavior("always")
-    .signingProtocol("sigv4")
+  val oac = cloudfront.OriginAccessControl("website"):
+    _ .originAccessControlOriginType("s3")
+      .signingBehavior("always")
+      .signingProtocol("sigv4")
 
-val cdn = cloudfront.Distribution("website"):
-  _ .enabled(true)
-    .defaultRootObject("index.html")
-    .origins:
-      _ .originId("s3")
-        .domainName(bucket.bucketRegionalDomainName)
-        .originAccessControlId(oac.id)
-    .defaultCacheBehavior:
-      _ .targetOriginId("s3")
-        .viewerProtocolPolicy("redirect-to-https")
-        .allowedMethods("GET", "HEAD")
-        .cachedMethods ("GET", "HEAD")
-        .cachePolicyId("658327ea-f89d-4fab-a63d-7e88639e58f6")  // Managed-CachingOptimized
-    .restrictions:
-      _.geoRestriction:
-        _.restrictionType("none")
-    .viewerCertificate:
-      _.cloudfrontDefaultCertificate(true)
+  val cdn = cloudfront.Distribution("website"):
+    _ .enabled(true)
+      .defaultRootObject("index.html")
+      .origins:
+        _ .originId("s3")
+          .domainName(bucket.bucketRegionalDomainName)
+          .originAccessControlId(oac.id)
+      .defaultCacheBehavior:
+        _ .targetOriginId("s3")
+          .viewerProtocolPolicy("redirect-to-https")
+          .allowedMethods("GET", "HEAD")
+          .cachedMethods ("GET", "HEAD")
+          .cachePolicyId("658327ea-f89d-4fab-a63d-7e88639e58f6")  // Managed-CachingOptimized
+      .restrictions:
+        _.geoRestriction:
+          _.restrictionType("none")
+      .viewerCertificate:
+        _.cloudfrontDefaultCertificate(true)
 
-// let only this distribution read the bucket
-val policyDoc = IamFunctions.getPolicyDocument:
-  _.statements:
-    _ .actions("s3:GetObject")
-      .resources(bucket.arn.map(arn => s"$arn/*"))
-      .principals:
-        _.`type`("Service").identifiers("cloudfront.amazonaws.com")
-      .conditions:
-        _.test("StringEquals").variable("AWS:SourceArn").values(cdn.arn)
+  // let only this distribution read the bucket
+  val policyDoc = IamFunctions.getPolicyDocument:
+    _.statements:
+      _ .actions("s3:GetObject")
+        .resources(bucket.arn.map(arn => s"$arn/*"))
+        .principals:
+          _.`type`("Service").identifiers("cloudfront.amazonaws.com")
+        .conditions:
+          _.test("StringEquals").variable("AWS:SourceArn").values(cdn.arn)
 
-val bucketPolicy = s3.BucketPolicy("website"):
-  _ .bucket(bucket.id)
-    .policy(policyDoc.map(doc => Left(doc.json)))
+  val bucketPolicy = s3.BucketPolicy("website"):
+    _ .bucket(bucket.id)
+      .policy(policyDoc.map(doc => Left(doc.json)))
 ```
 
-1. The code runs inside `Pulumi.run`, as in pulumi-java.
-   The site is empty until `index.html` is uploaded to the bucket.
-    1. [StaticWebsiteSuite](aws/test/src/StaticWebsiteSuite.scala) deploys the example
-       to an emulator and reads a page through CloudFront.
+1. The site is empty until `index.html` is uploaded to the bucket.
+1. [StaticWebsiteSuite](aws/test/src/StaticWebsiteSuite.scala) deploys the example
+   to an emulator and reads a page through CloudFront.
 1. See [Comparisons with alternatives](doc/comparison-with-alternatives.md)
    for the same program written with pulumi-java and besom.
 
@@ -88,7 +88,7 @@ val bucketPolicy = s3.BucketPolicy("website"):
 
 ## Prerequisites
 
-1. Pulumi (last tested with 3.281.0)
+1. Pulumi (last tested with 3.281.0); mill needs 3.247.0 or later
 
     1. The recommended installation
 
@@ -110,6 +110,16 @@ val bucketPolicy = s3.BucketPolicy("website"):
 def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.58.0.2")
 ```
 
+`Pulumi.yaml`, next to `build.mill`
+
+```yaml
+name: website
+runtime:
+  name: java
+  options:
+    mill-module: app  # the module in build.mill that contains the program
+```
+
 ## sbt 2.x/1.x
 
 `build.sbt`
@@ -117,6 +127,30 @@ def mvnDeps = Seq(mvn"org.ukiba::ko_pulumi-aws:7.58.0.2")
 ```scala
 libraryDependencies += "org.ukiba" %% "ko_pulumi-aws" % "7.58.0.2"
 ```
+
+`Pulumi.yaml`, next to `build.sbt`
+
+```yaml
+name: website
+runtime: java
+```
+
+## Run
+
+Pulumi compiles and runs the program with mill or sbt, from `PATH` or from a launcher script
+(`mill` or `sbt`) next to `Pulumi.yaml`:
+
+    pulumi stack init dev
+    pulumi config set aws:region us-east-1
+    pulumi up
+
+1. `pulumi up` needs
+   [AWS credentials](https://www.pulumi.com/registry/packages/aws/installation-configuration/#credentials).
+1. `pulumi destroy` refuses to delete the example's resources, which are protected.
+   To delete them, empty the bucket and run
+
+       pulumi state unprotect --all
+       pulumi destroy
 
 
 # Development
