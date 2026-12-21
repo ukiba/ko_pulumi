@@ -15,7 +15,7 @@ object TemporaryStack:
    * so the `pulumi` on PATH needs no login and does not use an existing one.
    *
    * `program` can export only strings: `up` throws on an output of another type, since
-   * pulumi-java 1.40.7 reads the outputs as a `Map<String, String>` (`LocalWorkspace.getStackOutputs`).
+   * pulumi-java reads the outputs as a `Map<String, String>` (`LocalWorkspace.getStackOutputs`).
    *
    * @param environment variables for `pulumi` and the provider plugins, added to those of this JVM
    * @param config      stack configuration, e.g. `aws:region`

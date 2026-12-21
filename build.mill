@@ -22,7 +22,7 @@ import mill.*, scalalib.*, publish.*
 import scala.util.Using
 import java.nio.file.FileSystems
 
-val pulumiJavaVersion        = "1.40.7"
+val pulumiJavaVersion        = "1.41.0"
 
 val pulumiAwsVersion         = "7.58.0"
 val pulumiGcpVersion         = "10.6.0"

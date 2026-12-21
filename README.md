@@ -89,7 +89,7 @@ import scala.language.implicitConversions
 
 ## Prerequisites
 
-1. Pulumi (last tested with 3.281.0); mill needs 3.247.0 or later
+1. Pulumi (last tested with 3.282.0); mill needs 3.247.0 or later
 
     1. The recommended installation
 

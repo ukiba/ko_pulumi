@@ -16,9 +16,9 @@ the release, so that `main` never names a version that cannot be downloaded yet.
    https://repo1.maven.org/maven2/org/ukiba/ko_pulumi-aws_3/ lists `7.58.0.3`.
 1. Move `main` to `release`, and tag each published module with `<module>/<version>`:
 
-       git tag -a core/1.40.7.3 -m "Published to Maven Central" release &&
+       git tag -a core/1.41.0.3 -m "Published to Maven Central" release &&
          git tag -a aws/7.58.0.3 -m "Published to Maven Central" release &&
-         git push --atomic origin release:main core/1.40.7.3 aws/7.58.0.3
+         git push --atomic origin release:main core/1.41.0.3 aws/7.58.0.3
 
 Publishing to Maven Central needs four organization secrets in GitHub:
 `PUBLISH_PGP_SECRET_BASE64`, `PUBLISH_PGP_PASSPHRASE`, `SONATYPE_USERNAME` and `SONATYPE_PASSWORD`.
