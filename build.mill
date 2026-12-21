@@ -145,7 +145,6 @@ trait PulumiProviderModule extends ScalaModuleEx with PublishModule:
   1. Raise versionSuffix to publish a module that changed since its last published version but wraps the same version,
      e.g. after a change in ko_pulumi's own code, a Scala upgrade or an update of core's version:
      Maven Central and GitHub Packages refuse an already published version.
-      1. Publishing the same commit to the other repository keeps versionSuffix.
       1. A core change that breaks published providers needs every provider published again,
          since the providers' inline methods expand in the user's code and call core there.
       1. An update of a wrapped package changes the module's version without raising versionSuffix.

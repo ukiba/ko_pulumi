@@ -1,6 +1,4 @@
 # Publishes the checked modules to the selected repository. doc/publish.md gives the steps.
-# Each module has its own version (see `publishVersion` in build.mill),
-# so check only the modules whose version has not been published to that repository yet.
 # 1. Maven Central: the run only uploads the modules, as one deployment.
 #    mill returns before Maven Central validates it, so a green run does not mean that the deployment is valid.
 #    https://central.sonatype.com/publishing/deployments shows the result,
@@ -8,8 +6,6 @@
 # 1. GitHub Packages answers HTTP 409 to a version already published, which fails the run.
 #    mill uploads the files of all checked modules in one interleaved deploy,
 #    so the files of the other checked modules can be uploaded before the failure.
-# 1. To publish a changed module whose version is already published, raise `versionSuffix` in build.mill,
-#    which changes the version of every module.
 name: Publish
 
 on:

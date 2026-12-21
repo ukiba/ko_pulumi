@@ -180,8 +180,8 @@ Stack(bucketPolicy)
 ## Trade-offs
 
 1. ko_pulumi uses the Pulumi Java types directly, so the provider's Java API doc applies as is.
-   besom generates its own Scala types.
+    1. besom generates its own Scala types.
 1. Since `com.pulumi.core.Output` represents an already-running computation,
    converting `cats.effect.IO` into it breaks referential transparency
    (see [Known limitations](../README.md#known-limitations)).
-   besom evaluates lazily and does not have this problem.
+    1. besom evaluates lazily and does not have this problem.

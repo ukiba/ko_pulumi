@@ -17,6 +17,7 @@ jobs:
       - uses: ./.github/actions/mill-cache
       - uses: pulumi/actions@v7  # only installs the latest Pulumi, which the emulator tests run
 
+      - run: ./mill __.compile  # `__.test` compiles only the modules that have tests
       - run: ./mill __.test
       - name: Check that the generated files are up to date
         if: ${{ !cancelled() }}  # also when the tests fail
