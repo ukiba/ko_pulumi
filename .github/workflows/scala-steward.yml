@@ -1,0 +1,30 @@
+# Opens pull requests for dependency updates, as .github/.scala-steward.conf configures.
+# doc/scala-steward.md describes SCALA_STEWARD_TOKEN.
+name: Scala Steward
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'  # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scala-steward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7  # for the local action below
+      - uses: ./.github/actions/mill-cache
+      # The action looks up the token account's public email, which a private email setting hides.
+      # Its noreply address attributes the commits to the account without revealing an email.
+      - id: author
+        env:
+          GH_TOKEN: ${{ secrets.SCALA_STEWARD_TOKEN }}
+        run: |
+          email=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')
+          echo "email=$email" >> "$GITHUB_OUTPUT"
+      - uses: scala-steward-org/scala-steward-action@v2
+        with:
+          github-token: ${{ secrets.SCALA_STEWARD_TOKEN }}
+          author-email: ${{ steps.author.outputs.email }}
