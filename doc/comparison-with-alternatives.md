@@ -1,6 +1,6 @@
 # Comparisons with alternatives
 
-The [example in README.md](../README.md#example) is written below with pulumi-java and besom.
+The [example in README.md](../README.md#aws-example) is written below with pulumi-java and besom.
 Every resource is protected, and its logical name is also used as its `name` property
 and `Name` tag, where the resource type has them.
 

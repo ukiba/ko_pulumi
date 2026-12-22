@@ -2,8 +2,9 @@ Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java)
 
 1. Scala methods and extension methods (syntax) are generated for the following providers:
     1. [pulumi-aws](https://github.com/pulumi/pulumi-aws)
-    1. [pulumi-gcp](https://github.com/pulumi/pulumi-gcp)
+    1. [pulumi-gcp](https://github.com/pulumi/pulumi-gcp) ([example](doc/gcp-example.md))
     1. [pulumi-azure-native](https://github.com/pulumi/pulumi-azure-native)
+       ([example](doc/azure-example.md))
     1. [pulumi-cloudflare](https://github.com/pulumi/pulumi-cloudflare)
     1. [pulumi-postgresql](https://github.com/pulumi/pulumi-postgresql)
 
@@ -12,7 +13,7 @@ Scala wrapper libraries for [pulumi-java](https://github.com/pulumi/pulumi-java)
 
 # Usage
 
-## Example
+## AWS example
 
 Serve a static website from a private S3 bucket through CloudFront
 
