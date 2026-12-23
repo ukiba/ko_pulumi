@@ -1,0 +1,10 @@
+# Nothing builds this file: the tests read only its FROM and ENV lines, as testkit/src/Containerfile.scala says,
+# and Dependabot updates the tag in its FROM line.
+FROM docker.io/floci/floci-az:0.20.0
+
+# serves HTTPS besides HTTP, since the Azure SDK refuses to send a token over HTTP.
+# Floci.use makes the plugin trust the certificate.
+ENV FLOCI_AZ_TLS_ENABLED=true
+# by default Floci answers unsigned storage requests with 200, even for a missing container,
+# so StorageSuite could not tell that the container is public
+ENV FLOCI_AZ_PARITY_OVERRIDES_STRICT_STORAGE_ACCESS=true

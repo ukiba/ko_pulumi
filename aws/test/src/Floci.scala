@@ -1,17 +1,13 @@
 package org.ukiba.ko_pulumi.aws
 
-import org.ukiba.ko_pulumi.testkit.FlociContainer
+import org.ukiba.ko_pulumi.testkit.{Containerfile, FlociContainer}
 
 import java.net.URI
 
-/** The AWS emulator, in the version that `flociAwsVersion` in build.mill names */
+/** The AWS emulator, as resources/Containerfile configures it */
 object Floci:
-  private val image = s"docker.io/floci/floci:${sys.env("KO_PULUMI_EMULATOR_VERSION")}"
-
   def use[A](body: URI => A): A =
-    FlociContainer.use(image, containerPort = 4566, environment = Map(
-      "FLOCI_SERVICES_S3_ENFORCE_AUTH" -> "true",  // by default Floci ignores bucket policies and serves every object
-    ))(body)
+    FlociContainer.use(Containerfile.read(), containerPort = 4566)(body)
 
   /** The variables that make pulumi-aws send every service's requests to `endpoint` */
   def environment(endpoint: URI): Map[String, String] = Map(

@@ -1,19 +1,15 @@
 package org.ukiba.ko_pulumi.gcp
 
-import org.ukiba.ko_pulumi.testkit.{FlociContainer, Http}
+import org.ukiba.ko_pulumi.testkit.{Containerfile, FlociContainer, Http}
 
 import java.net.URI
 
-/** The GCP emulator, in the version that `flociGcpVersion` in build.mill names */
+/** The GCP emulator, as resources/Containerfile configures it */
 object Floci:
-  private val image = s"docker.io/floci/floci-gcp:${sys.env("KO_PULUMI_EMULATOR_VERSION")}"
-
   val project = "test-project"
 
   def use[A](body: URI => A): A =
-    FlociContainer.use(image, containerPort = 4588, environment = Map(
-      "FLOCI_GCP_SERVICES_IAM_AUTHORIZATION_MODE" -> "enforce",  // by default Floci ignores IAM policies
-    ))(body)
+    FlociContainer.use(Containerfile.read(), containerPort = 4588)(body)
 
   def environment(endpoint: URI): Map[String, String] = Map(
     "GOOGLE_OAUTH_ACCESS_TOKEN"          -> accessToken(endpoint),

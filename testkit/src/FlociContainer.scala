@@ -16,14 +16,11 @@ import java.util.concurrent.{ExecutionException, TimeoutException}
  */
 object FlociContainer:
   /**
-   * Starts a container of `image`, passes `body` the URI that reaches `containerPort` once Floci is ready,
-   * and removes the container when `body` returns or throws.
-   *
-   * @param image with its registry, e.g. `docker.io/floci/floci:2.7.0`, so that every CLI pulls from the same one
-   * @param environment variables for Floci
+   * Starts a container of `stage`'s image with its variables, passes `body` the URI that reaches `containerPort`
+   * once Floci is ready, and removes the container when `body` returns or throws.
    */
-  def use[A](image: String, containerPort: Int, environment: Map[String, String] = Map.empty,
-      readyWithin: FiniteDuration = 1.minute)(body: URI => A): A =
+  def use[A](stage: ContainerStage, containerPort: Int, readyWithin: FiniteDuration = 1.minute)(body: URI => A): A =
+    import stage.{image, environment}
     val cli = ContainerCli.firstAvailable()
 
     // Pulled before the host port is chosen, so that the download is not part of the time

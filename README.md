@@ -182,8 +182,8 @@ Pulumi compiles and runs the program with mill or sbt, from `PATH` or from a lau
        the first of the three whose `info` command succeeds runs the container.
     1. The first run pulls the emulator's image and downloads the Pulumi plugins it needs
        into `~/.pulumi/plugins`.
-    1. `flociAwsVersion`, `flociGcpVersion` and `flociAzureVersion` in `build.mill` name
-       the emulators' versions.
+    1. Each module's `test/resources/Containerfile` names its emulator's image and settings,
+       for example [aws/test/resources/Containerfile](aws/test/resources/Containerfile).
 
 ## Show the available dependency updates
 

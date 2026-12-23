@@ -1,0 +1,12 @@
+# Opens pull requests for updates of the emulators' images, as doc/dependency-updates.md describes.
+# Scala Steward updates the other dependencies, so no other ecosystem is listed.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories:
+      - /aws/test/resources
+      - /gcp/test/resources
+      - /azure-native/test/resources
+    schedule:
+      interval: weekly
+      day: monday

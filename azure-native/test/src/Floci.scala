@@ -1,27 +1,21 @@
 package org.ukiba.ko_pulumi.azurenative
 
-import org.ukiba.ko_pulumi.testkit.{FlociContainer, Http, TemporaryDirectory}
+import org.ukiba.ko_pulumi.testkit.{Containerfile, FlociContainer, Http, TemporaryDirectory}
 
 import java.net.URI
 import java.nio.file.Files
 
-/** The Azure emulator, in the version that `flociAzureVersion` in build.mill names */
+/** The Azure emulator, as resources/Containerfile configures it */
 object Floci:
-  private val image = s"docker.io/floci/floci-az:${sys.env("KO_PULUMI_EMULATOR_VERSION")}"
-
   val subscription = "00000000-0000-0000-0000-000000000001"
 
   /**
    * Passes `body` the endpoint, and the variables that make pulumi-azure-native trust its certificate
    * and log in only as `config` says.
-   * The plugin needs HTTPS, since the Azure SDK refuses to send a token over HTTP. The endpoint serves both.
+   * The endpoint serves both HTTP and HTTPS: resources/Containerfile says why.
    */
   def use[A](body: (URI, Map[String, String]) => A): A =
-    FlociContainer.use(image, containerPort = 4577, environment = Map(
-      "FLOCI_AZ_TLS_ENABLED" -> "true",
-      // by default Floci answers unsigned storage requests with 200, even for a missing container
-      "FLOCI_AZ_PARITY_OVERRIDES_STRICT_STORAGE_ACCESS" -> "true",
-    )): endpoint =>
+    FlociContainer.use(Containerfile.read(), containerPort = 4577): endpoint =>
       TemporaryDirectory.use("ko_pulumi-floci-ca-"): caDir =>
         val _ = Files.writeString(caDir.resolve("floci-az.crt"), Http.get(endpoint.resolve("/_floci/tls-cert")).body)
         body(endpoint, Map(

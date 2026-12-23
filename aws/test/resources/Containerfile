@@ -1,0 +1,7 @@
+# Nothing builds this file: the tests read only its FROM and ENV lines, as testkit/src/Containerfile.scala says,
+# and Dependabot updates the tag in its FROM line.
+FROM docker.io/floci/floci:2.7.0
+
+# by default Floci ignores bucket policies and serves every object,
+# which StaticWebsiteSuite expects the bucket to refuse
+ENV FLOCI_SERVICES_S3_ENFORCE_AUTH=true

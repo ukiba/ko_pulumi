@@ -1,0 +1,6 @@
+# Nothing builds this file: the tests read only its FROM and ENV lines, as testkit/src/Containerfile.scala says,
+# and Dependabot updates the tag in its FROM line.
+FROM docker.io/floci/floci-gcp:0.16.0
+
+# by default Floci ignores IAM policies, which StaticWebsiteSuite expects to refuse everyone the bucket's metadata
+ENV FLOCI_GCP_SERVICES_IAM_AUTHORIZATION_MODE=enforce
