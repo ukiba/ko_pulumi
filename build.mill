@@ -1,4 +1,4 @@
-//| mill-version: 1.4.1
+//| mill-version: 1.4.2
 //| mill-jvm-version: temurin:25  # latest in the range in coursier/jvm-index
 //| mill-jvm-index-version: github  # https://github.com/coursier/jvm-index
 /*
